@@ -20,6 +20,7 @@ var D={
     'login-trust':'Your secure space',
     /* ── Header / nav ── */
     'hdr-nav-home':'Home','hdr-nav-services':'Services','hdr-nav-about':'About',
+    'hdr-nav-maquettes':"Mock-ups",
     'hdr-nav-pricing':'Pricing','hdr-nav-faq':'FAQ','hdr-nav-contact':"Location",
     'hdr-nav-rdv':"Book a call",'hdr-nav-team':"The team",'hdr-nav-reviews':'Reviews',
     'hdr-cta':"Request a quote",
@@ -1315,6 +1316,7 @@ var D={
     'login-trust':'Votre espace sécurisé',
     /* ── Header / nav ── */
     'hdr-nav-home':'Accueil','hdr-nav-services':'Services','hdr-nav-about':'À propos',
+    'hdr-nav-maquettes':"Maquettes",
     'hdr-nav-pricing':'Tarifs','hdr-nav-faq':'FAQ','hdr-nav-contact':"Localisation",
     'hdr-nav-rdv':"Rendez-vous",'hdr-nav-team':"L'équipe",'hdr-nav-reviews':'Avis',
     'hdr-cta':"Demander un devis",
