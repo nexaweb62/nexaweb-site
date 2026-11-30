@@ -63,3 +63,23 @@
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://js.hcaptcha.com https://*.hcaptcha.com https://assets.calendly.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://assets.calendly.com https://*.hcaptcha.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://abbplzlczwpqmyelopxo.supabase.co wss://abbplzlczwpqmyelopxo.supabase.co https://*.hcaptcha.com https://*.spline.design https://www.gstatic.com https://unpkg.com https://cdn.jsdelivr.net; frame-src https://calendly.com https://*.calendly.com https://challenges.cloudflare.com https://*.hcaptcha.com; worker-src 'self' blob:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+
+# ── LES VISITES 3D ────────────────────────────────────────────────────
+# Chaque maquette ouvre sa visite dans une iframe du MÊME site
+# (/maquettes/visite-salon/visite.html, visite-cabine, visite-voiture,
+# visite-c3). La règle /* ci-dessus interdit tout cadrage, y compris par
+# soi-même : X-Frame-Options: DENY et frame-ancestors 'none'. Le
+# navigateur refusait donc d'afficher la visite.
+#
+# On n'assouplit QUE /maquettes/*, et seulement pour le cadrage par le
+# site lui-même. Les autres protections de /* continuent de s'appliquer
+# ici : les règles de ce fichier s'ajoutent, elles ne se remplacent pas.
+# C'est précisément pour cela que les trois lignes « ! » sont
+# nécessaires : sans elles, les deux valeurs se cumuleraient et la plus
+# stricte l'emporterait.
+/maquettes/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  ! Content-Security-Policy-Report-Only
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'
