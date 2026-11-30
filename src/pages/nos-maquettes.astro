@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import InteractiveButton from '../components/ui/InteractiveButton.astro';
+import '../styles/global.css';
+
+/* Les maquettes : des commerces imaginés à Carvin. Deux familles :
+   celles qui ont une visite 3D (on entre dans la cabine, le salon,
+   la voiture) et les mêmes sites sans visite, pour un client qui
+   n'en a pas besoin. Les fichiers vivent dans /public/maquettes/. */
+const avec = [
+  { img:'institut',   nom:'Institut Ambre',            metier:'Institut de beauté',            k:'maq-institut', visite:'la cabine de soin',  href:'/maquettes/institut-ambre.html' },
+  { img:'coiffure',   nom:'Atelier Lila',              metier:'Salon de coiffure',             k:'maq-coiffure', visite:'le salon',           href:'/maquettes/coiffure-atelier-lila.html' },
+  { img:'auto-ecole', nom:'Auto-école du Rond-Point',  metier:'Auto-école',                    k:'maq-auto',     visite:'la Clio et la C3',   href:'/maquettes/auto-ecole-rond-point.html' },
+];
+const sans = [
+  { img:'institut',   nom:'Institut Ambre',            metier:'Institut de beauté',            k:'maq-institut', href:'/maquettes/sans-visite-3d/institut-ambre.html' },
+  { img:'coiffure',   nom:'Atelier Lila',              metier:'Salon de coiffure',             k:'maq-coiffure', href:'/maquettes/sans-visite-3d/coiffure-atelier-lila.html' },
+  { img:'onglerie',   nom:'Studio Nacre',              metier:'Prothésiste ongulaire',         k:'maq-onglerie', href:'/maquettes/sans-visite-3d/onglerie-studio-nacre.html' },
+  { img:'barbier',    nom:'Maison Sabri',              metier:'Barbier',                       k:'maq-barbier',  href:'/maquettes/sans-visite-3d/barbier-maison-sabri-v2.html' },
+  { img:'auto-ecole', nom:'Auto-école du Rond-Point',  metier:'Auto-école',                    k:'maq-auto',     href:'/maquettes/sans-visite-3d/auto-ecole-rond-point.html' },
+];
+---
+<BaseLayout title="Nos maquettes — Nexa Web" description="Des sites de commerces imaginés à Carvin par Nexa Web : institut de beauté, coiffeur, onglerie, barbier, auto-école. Avec ou sans visite 3D.">
+<style>
+.s-mq-hero{padding:calc(var(--hdr) + clamp(48px,8vh,96px)) 0 clamp(32px,5vh,56px)}
+.mq-sub{font-size:var(--fs-body);line-height:1.6;color:var(--text-muted);max-width:560px;margin-top:22px}
+.mq-filtres{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.mq-f{font:inherit;font-size:15px;font-weight:var(--w-bold,700);padding:11px 18px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer}
+.mq-f span{font-weight:400;color:var(--text-muted);margin-left:6px}
+.mq-f[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.mq-f[aria-pressed="true"] span{color:inherit;opacity:.7}
+.mq-f:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+.s-mq{padding:0 0 clamp(80px,12vw,150px)}
+.mq-cat{margin-top:clamp(40px,6vw,72px)}
+.mq-cat[hidden]{display:none}
+.mq-cat-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.mq-cat-h h2{margin:0;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.02em}
+.mq-cat-h p{margin:0;color:var(--text-muted);font-size:15px;max-width:520px}
+.mq-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mq-carte{background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;min-width:0}
+.mq-ecran{display:block;border-bottom:1px solid var(--border);background:var(--surface-2);overflow:hidden}
+.mq-barre{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--border)}
+.mq-barre span{width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
+.mq-ecran img{display:block;width:100%;height:auto;aspect-ratio:1400/715;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover) and (pointer:fine){ .mq-carte:hover .mq-ecran img{transform:scale(1.03)} }
+.mq-corps{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mq-badge{align-self:flex-start;font-size:12px;font-weight:var(--w-bold,700);padding:4px 9px;border:1px solid var(--border-strong);color:var(--text);margin-bottom:6px}
+.mq-corps h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.mq-metier{margin:0;color:var(--text-muted);font-size:15px}
+.mq-visite{margin:4px 0 0;font-size:14px;color:var(--text-muted)}
+.mq-lien{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:var(--w-bold,700);color:var(--text);text-decoration:none}
+.mq-lien:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){ .mq-lien:hover{text-decoration:underline;text-underline-offset:4px} }
+.mq-note{margin-top:clamp(48px,6vw,72px);padding:clamp(24px,3vw,40px);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mq-note p{margin:0;font-size:clamp(18px,1.4vw,22px);font-weight:var(--w-bold,700);max-width:620px}
+@media (max-width:980px){ .mq-grille{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .mq-grille{grid-template-columns:minmax(0,1fr)} }
+</style>
+
+<Header />
+
+<main id="main-content" tabindex="-1">
+  <section class="s-mq-hero" aria-labelledby="mq-h">
+    <div class="wrap">
+      <h1 class="h-xl" id="mq-h" data-i18n="maq-h">Nos maquettes</h1>
+      <p class="mq-sub" data-i18n="maq-sub">Des sites de commerces imaginés à Carvin, pour vous montrer ce qu'on peut faire pour le vôtre. Ouvrez-les : on clique, on réserve, tout fonctionne.</p>
+      <div class="mq-filtres" role="group" aria-label="Filtrer les maquettes" data-i18n-aria="maq-filtrer">
+        <button type="button" class="mq-f" data-f="tout" aria-pressed="true"><b data-i18n="maq-f-tout">Toutes</b><span>{avec.length + sans.length}</span></button>
+        <button type="button" class="mq-f" data-f="avec" aria-pressed="false"><b data-i18n="maq-f-avec">Avec visite 3D</b><span>{avec.length}</span></button>
+        <button type="button" class="mq-f" data-f="sans" aria-pressed="false"><b data-i18n="maq-f-sans">Sans visite 3D</b><span>{sans.length}</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-mq" aria-label="Les maquettes" data-i18n-aria="maq-liste">
+    <div class="wrap">
+
+      <div class="mq-cat" data-cat="avec">
+        <div class="mq-cat-h">
+          <h2 data-i18n="maq-avec-h">Avec visite 3D</h2>
+          <p data-i18n="maq-avec-p">Le client entre dans le commerce avant de venir : on tourne autour, on clique sur les éléments, chacun est expliqué.</p>
+        </div>
+        <div class="mq-grille">
+          {avec.map((m) => (
+            <article class="mq-carte">
+              <a class="mq-ecran" href={m.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <div class="mq-barre"><span></span><span></span><span></span></div>
+                <picture>
+                  <source srcset={`/img/realisations/maquette-${m.img}-ordinateur.webp`} type="image/webp" />
+                  <img src={`/img/realisations/maquette-${m.img}-ordinateur.jpg`} width="1400" height="715" alt="" loading="lazy" decoding="async" />
+                </picture>
+              </a>
+              <div class="mq-corps">
+                <span class="mq-badge" data-i18n="maq-badge-3d">Visite 3D</span>
+                <h3>{m.nom}</h3>
+                <p class="mq-metier" data-i18n={`${m.k}-metier`}>{m.metier}</p>
+                <p class="mq-visite"><span data-i18n="maq-visite">À visiter :</span> {m.visite}</p>
+                <a class="mq-lien" href={m.href} target="_blank" rel="noopener"><span data-i18n="maq-ouvrir">Ouvrir la maquette</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="mq-cat" data-cat="sans">
+        <div class="mq-cat-h">
+          <h2 data-i18n="maq-sans-h">Sans visite 3D</h2>
+          <p data-i18n="maq-sans-p">Les mêmes sites, plus légers : réservation, tarifs, contact. Pour les commerces qui n'ont pas besoin de visite.</p>
+        </div>
+        <div class="mq-grille">
+          {sans.map((m) => (
+            <article class="mq-carte">
+              <a class="mq-ecran" href={m.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <div class="mq-barre"><span></span><span></span><span></span></div>
+                <picture>
+                  <source srcset={`/img/realisations/maquette-${m.img}-ordinateur.webp`} type="image/webp" />
+                  <img src={`/img/realisations/maquette-${m.img}-ordinateur.jpg`} width="1400" height="715" alt="" loading="lazy" decoding="async" />
+                </picture>
+              </a>
+              <div class="mq-corps">
+                <span class="mq-badge" data-i18n="maq-badge-sans">Sans visite</span>
+                <h3>{m.nom}</h3>
+                <p class="mq-metier" data-i18n={`${m.k}-metier`}>{m.metier}</p>
+                <a class="mq-lien" href={m.href} target="_blank" rel="noopener"><span data-i18n="maq-ouvrir">Ouvrir la maquette</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="mq-note">
+        <p data-i18n="maq-note">Votre commerce n'est pas dans la liste ? On vous prépare une maquette à votre nom.</p>
+        <InteractiveButton text="Demander un devis" href="/devis" variant="gold" data-i18n="maq-cta" />
+      </div>
+    </div>
+  </section>
+</main>
+
+<Footer />
+
+<script is:inline>
+(function(){
+  var bt=[].slice.call(document.querySelectorAll('.mq-f')),cats=[].slice.call(document.querySelectorAll('.mq-cat'));
+  function voir(f){
+    bt.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===f?'true':'false')});
+    cats.forEach(function(c){c.hidden=!(f==='tout'||c.getAttribute('data-cat')===f)});
+    try{history.replaceState(null,'',f==='tout'?location.pathname:location.pathname+'#'+f)}catch(e){}
+  }
+  bt.forEach(function(b){b.addEventListener('click',function(){voir(b.getAttribute('data-f'))})});
+  var h=(location.hash||'').slice(1);if(h==='avec'||h==='sans')voir(h);
+})();
+</script>
+</BaseLayout>

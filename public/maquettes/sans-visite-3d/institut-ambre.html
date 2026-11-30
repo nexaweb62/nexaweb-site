@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Institut Ambre · Esthétique à Carvin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&family=Italiana&family=Marcellus&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b1f2b;--plum2:#55303f;--blush:#f4e6df;--rose:#e9cfc4;--gold:#b8925a;--ink:#2a1a20;--mut:#8b7a7f;--ln:#e5d3cb;--s:"Marcellus",Georgia,serif;--b:"Lora",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--blush);color:var(--ink);font:16px/1.6 var(--b)}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}.w{width:min(1160px,92vw);margin:auto}
+h1,h2,h3{font-family:var(--s);font-weight:200;line-height:1.05;text-transform:uppercase;letter-spacing:.06em}
+h1 i,h2 i{font-family:var(--b);text-transform:none;letter-spacing:0;font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:var(--plum);color:var(--blush);text-decoration:none;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:13px;border:0}
+.btn.l{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}.btn:disabled{opacity:.3;pointer-events:none}
+header .w{display:flex;justify-content:space-between;align-items:center;height:84px;border-bottom:1px solid var(--ln)}
+.logo{font-family:var(--s);font-size:32px;text-decoration:none;letter-spacing:.02em}.logo i{color:var(--gold)}
+nav{display:flex;gap:30px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}nav a{text-decoration:none;color:var(--mut)}nav a.on,nav a:hover{color:var(--plum)}
+.page{display:none}.page.on{display:block;animation:i .5s}@keyframes i{from{opacity:0}}
+.hero{padding:70px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;text-align:left}
+.hero h1{font-size:clamp(44px,6vw,92px);color:var(--plum)}.hero h1 i{color:var(--gold)}
+.hero p{max-width:42ch;margin:26px 0 34px;color:#5d4a51;font-size:18px}
+.arch{width:100%;aspect-ratio:3/4;margin:0;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 30%,#fff6f1,var(--rose) 60%,#d9b3a5);position:relative;overflow:hidden}
+.arch::after{content:"";position:absolute;inset:18px 18px 0;border:1px solid rgba(184,146,90,.6);border-bottom:0;border-radius:999px 999px 0 0}
+.arch span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--b);font-style:italic;font-size:30px;color:var(--plum2)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.cats a{padding:34px 24px;text-decoration:none;border-right:1px solid var(--ln)}.cats a:last-child{border:0}.cats a:hover{background:#efdcd3}
+.cats h3{font-size:34px;color:var(--plum)}.cats p{font-size:14px;color:var(--mut)}
+.sec{padding:90px 0}
+.soins{display:grid;grid-template-columns:240px 1fr;gap:56px;padding:60px 0 90px}
+.flt{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+.flt button{text-align:left;background:none;border:0;border-left:2px solid transparent;padding:10px 0 10px 14px;font-family:var(--s);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.flt button.on{color:var(--plum);border-left-color:var(--gold)}
+.it{display:grid;grid-template-columns:1fr auto auto;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln)}
+.it h3{font-size:28px;color:var(--plum)}.it p{font-size:14px;color:var(--mut)}.it .p{font-family:var(--s);font-size:28px}
+.it button{background:none;border:1px solid var(--plum);width:38px;height:38px;border-radius:0;font-size:20px;color:var(--plum)}.it button.on{background:var(--plum);color:var(--blush)}
+.bag{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);background:var(--plum);color:var(--blush);padding:14px 16px 14px 24px;display:flex;gap:22px;align-items:center;transition:.35s;z-index:20;box-shadow:0 20px 40px -10px rgba(59,31,43,.5)}
+.bag.on{transform:translate(-50%,0)}.bag b{font-family:var(--s);font-size:26px;font-weight:400}.bag .pr{font-size:13px;color:var(--gold)}
+.bag .btn{background:var(--gold);color:var(--plum)}
+/* gift */
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:60px 0 90px;align-items:center}
+.gc{aspect-ratio:1.6;background:linear-gradient(135deg,var(--plum),#6b3a4d);color:var(--blush);padding:34px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -20px rgba(59,31,43,.6);position:relative;overflow:hidden}
+.gc::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:0;border:1px solid rgba(184,146,90,.5)}
+.gc .am{font-family:var(--s);font-size:64px;color:var(--gold)}.gc .ms{font-family:var(--b);font-style:italic;font-size:20px;max-width:28ch}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}.amts button{padding:10px 18px;border:1px solid var(--plum);background:none}.amts button.on{background:var(--plum);color:var(--blush)}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+input,textarea{width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--ln);background:#fffaf7;font:inherit;color:var(--ink);text-transform:none;letter-spacing:0}
+/* rdv */
+.rv{max-width:760px;margin:auto;padding:50px 0 100px}
+.rv h1{font-size:64px;color:var(--plum);text-align:center}
+.sum{background:#fffaf7;border:1px solid var(--ln);padding:24px;margin:30px 0}
+.sum div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}.sum .t{border-top:1px solid var(--ln);margin-top:8px;padding-top:12px;font-family:var(--s);font-size:26px}
+.disc{color:#3b8a5a}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sl button{padding:12px;border:1px solid var(--ln);background:#fffaf7}.sl button.on{background:var(--plum);color:var(--blush);border-color:var(--plum)}
+.au p{padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}.au b{color:var(--gold)}
+footer{background:var(--plum);color:#c9b3ba;padding:44px 0;font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}footer b{font-family:var(--s);font-size:26px;font-weight:400;color:var(--blush)}
+.demo{position:fixed;right:14px;top:14px;background:var(--gold);color:var(--plum);font-size:11px;font-weight:600;letter-spacing:.08em;padding:7px 12px;z-index:30}
+@media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cats>a{min-width:0}.cats h3{font-size:clamp(19px,5.6vw,30px)}.soins,.gift{grid-template-columns:1fr}.flt{position:static;flex-direction:row;flex-wrap:wrap;gap:16px}.it{grid-template-columns:1fr auto}.it .p{display:none}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:90px 0 0}.duo .pics{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:end}.duo img{width:100%;display:block;object-fit:cover}.duo .a{aspect-ratio:4/5}.duo .b{aspect-ratio:1}.duo h2{font-size:clamp(30px,3.6vw,48px);color:var(--plum)}.duo p{color:#5d4a51;margin-top:18px;max-width:44ch}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+
+/* Visite 3D : l'arche s'agrandit en plein écran */
+.arch{cursor:zoom-in}
+.arch:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.v3d-tag{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(59,31,43,.78));color:var(--blush);font-family:var(--s);font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;transition:padding .4s ease}
+.arch:hover .v3d-tag{padding-bottom:22px}
+.v3d{position:fixed;z-index:300;overflow:hidden;background:var(--plum)}
+.v3d>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v3d-scene{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}.v3d-scene:has(model-viewer),.v3d-scene:has(iframe){background:var(--plum)}
+.v3d-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.v3d.avec-visite .v3d-t,.v3d.avec-visite .v3d-x{display:none}
+.v3d.pret .v3d-scene{opacity:1}
+.v3d-scene model-viewer{width:100%;height:100%;--poster-color:transparent}
+.v3d-ui{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s ease .2s}
+.v3d.pret .v3d-ui{opacity:1}
+.v3d-ui>*{pointer-events:auto}
+.v3d-x{position:absolute;top:20px;right:20px;background:var(--blush);color:var(--plum);border:0;padding:12px 18px;font-family:var(--s);font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.v3d-x:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.v3d-t{position:absolute;left:28px;bottom:26px;color:var(--blush);max-width:420px}
+.v3d-t h2{font-size:clamp(26px,3vw,40px);color:var(--blush);margin-bottom:8px}
+.v3d-t p{font-size:14px;color:#e7cfc6}
+.v3d-vide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--blush);background:linear-gradient(rgba(59,31,43,.35),rgba(59,31,43,.6))}
+.v3d-vide p{font-family:var(--s);letter-spacing:.2em;text-transform:uppercase;font-size:13px;padding:0 24px}
+@media (max-width:640px){.v3d-t{left:18px;right:18px;bottom:18px}.v3d-x{top:14px;right:14px}}
+
+/* accueil fait main : triptyque autour de l'arche, carte des soins façon menu */
+.bag{width:max-content;max-width:calc(100vw - 24px)}
+.tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:end;padding:48px 0 80px}
+.tri-g h1{font-size:clamp(40px,4.6vw,72px)}
+.tri-g p{margin-top:22px;color:var(--mut);max-width:28ch}
+.tri-c .arch{max-height:74vh;aspect-ratio:3/4.3}
+.tri-d{border-top:1px solid var(--gold);padding-top:18px}
+.tri-l{margin-bottom:14px;color:var(--ink)}.tri-l b{font-weight:600}
+.tri-d .btn{margin-top:14px}
+.tri-lien{display:block;margin-top:16px;font-family:var(--s);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);text-underline-offset:5px}
+.carte2{padding:0 0 100px}
+.carte2 h2{font-size:clamp(30px,3.4vw,46px);text-align:center;margin-bottom:34px}
+.carte2-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;border-top:1px solid var(--plum)}
+.carte2-g a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ln);text-decoration:none;color:var(--ink)}
+.carte2-g span{font-family:var(--s);font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.carte2-g em{grid-column:1/3;grid-row:2;color:var(--mut);font-size:15px}
+.carte2-g b{grid-column:3;grid-row:1;font-weight:600;color:var(--plum);white-space:nowrap}
+.carte2-g a:hover span{color:var(--gold)}
+.epil{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:start;padding:100px 0 110px;border-top:1px solid var(--ln)}
+.epil h2{font-size:clamp(34px,4.2vw,56px);color:var(--plum)}
+.epil-d p{color:var(--mut);margin-bottom:22px}
+.epil-ex{background:#fff;border:1px solid var(--ln);padding:20px 24px}
+.li2{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dotted var(--ln)}
+.li2.tot{border:0;border-top:1px solid var(--plum);margin-top:6px;padding-top:12px;font-weight:600;color:var(--plum)}
+.li2 s{color:var(--mut);font-weight:400;margin-right:6px}
+@media (max-width:900px){
+ .tri{grid-template-columns:1fr;gap:28px;padding:28px 0 56px}
+ .tri-c .arch{max-height:none;width:100%}
+ .carte2-g{grid-template-columns:1fr}.carte2{padding-bottom:64px}
+ .epil{grid-template-columns:1fr;gap:28px;padding:64px 0 72px}
+}
+</style>
+<style id="nx-anim">
+/* Animations Nexa Web : textes et photos qui apparaissent au défilement */
+.nx-h .nx-w,.nx-h .nx-w>span{background:none}
+.nx-h .nx-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .04em .12em;margin:-.2em -.04em -.12em}
+.nx-h .nx-w>span{display:inline-block;will-change:transform}
+html.nx-on .nx-h .nx-w>span{transform:translateY(105%);transition:transform var(--nx-d,1s) var(--nx-e,cubic-bezier(.16,1,.3,1)),opacity var(--nx-d,1s),filter var(--nx-d,1s),letter-spacing var(--nx-d,1s)}
+html.nx-on .nx-h.nx-blur .nx-w>span{transform:translateY(30%);opacity:0;filter:blur(10px)}
+html.nx-on .nx-h.nx-track .nx-w>span{transform:none;opacity:0;letter-spacing:.35em}
+html.nx-on .nx-h.is .nx-w>span{transform:none;opacity:1;filter:none;letter-spacing:inherit}
+html.nx-on .nx-up{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s var(--nx-e,cubic-bezier(.16,1,.3,1))}
+html.nx-on .nx-up.is{opacity:1;transform:none}
+html.nx-on .nx-img{overflow:hidden}
+html.nx-on img.nx-img{clip-path:var(--nx-clip,inset(100% 0 0 0));opacity:0;transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),opacity 1s ease}
+html.nx-on img.nx-img.is{opacity:1}
+html.nx-on .nx-img>img{clip-path:var(--nx-clip,inset(100% 0 0 0));transform:scale(1.12);transition:transform 1.8s cubic-bezier(.16,1,.3,1),clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.nx-on .nx-img.is>img,html.nx-on img.nx-img.is{clip-path:inset(0 0 0 0);transform:none}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transform:none!important;opacity:1}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transition:clip-path 1.6s cubic-bezier(.65,0,.25,1)!important}
+html.nx-on .nx-line{position:relative}
+html.nx-on .nx-line::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.07em;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1) .9s}
+html.nx-on .nx-h.is .nx-line::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){html.nx-on *{transition:none!important;clip-path:none!important;transform:none!important;opacity:1!important;filter:none!important}}
+
+/* menu visible sur téléphone : une ligne qu'on fait glisser */
+@media(max-width:900px){
+ header .w{flex-wrap:wrap!important;height:auto!important;row-gap:0;padding-top:10px!important}
+ header nav{display:flex!important;position:static!important;flex-direction:row!important;order:9;width:100%;gap:22px!important;overflow-x:auto;white-space:nowrap;padding:11px 0 10px!important;margin:8px 0 0!important;border:0!important;border-top:1px solid rgba(128,128,128,.25)!important;background:none!important;font-size:14px!important;scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{display:inline-block!important;flex:none;padding:0!important}
+ header .burger{display:none!important}
+}
+
+/* --- refonte fait-main : titres gravés en casse normale, plus de capitales espacées --- */
+h1,h2,h3,.logo{font-family:var(--s)!important;font-weight:400!important;text-transform:none!important;letter-spacing:0!important}
+h1 i,h2 i{font-style:normal}
+.tri-g h1{font-size:clamp(44px,5vw,76px);line-height:1.02;max-width:9ch}
+nav a,.btn,button,.lbl,.tag,small,label,.carte2 a b,.carte2-g a b{text-transform:none!important;letter-spacing:.01em!important}
+nav a{font-size:15px}
+.btn{font-size:14px;font-family:var(--b)}
+.logo i{font-style:normal}
+/* l'arche s'éclaire comme une porte qu'on entrouvre, une seule fois au chargement */
+@keyframes lueur{from{clip-path:inset(0 50% 0 50%);filter:brightness(.6)}to{clip-path:inset(0 0 0 0);filter:none}}
+#arche img,.arch img{animation:lueur 1.6s cubic-bezier(.65,0,.2,1) .2s both}
+@media (prefers-reduced-motion:reduce){#arche img,.arch img{animation:none}}
+.demo{text-transform:none!important;letter-spacing:0!important;top:auto!important;bottom:14px!important;right:14px!important}
+*{text-transform:none!important}
+.carte2-g a b,.carte2 b{font-family:var(--s);font-weight:400;font-size:22px;letter-spacing:0!important}
+.v3d-tag{letter-spacing:.02em!important;font-size:13px!important}
+@media(max-width:900px){.demo{top:auto!important;bottom:12px!important;right:12px!important}}
+.nx-up{opacity:1!important;transform:none!important}
+
+/* mise en page décalée, à la main : un bloc à gauche, le suivant à droite */
+@media(min-width:1000px){
+.w.carte2{margin-left:auto!important;margin-right:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;width:min(980px,88vw)!important}
+.w.carte2 h2{text-align:left!important}
+.w.duo{margin-left:0!important;margin-right:auto!important;width:min(1240px,88vw)!important}
+.w.epil{margin-left:auto!important;margin-right:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;width:min(900px,88vw)!important}
+}
+h1,h2,h3,.logo{font-family:'Italiana',Georgia,serif!important;font-weight:400!important}
+.tri-g h1{font-size:clamp(52px,6vw,92px)!important;line-height:1!important}
+h2{font-size:clamp(40px,4.4vw,64px)!important}
+
+/* polices et couleurs du métier, v3 */
+:root{--b:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{font-family:var(--b)!important;font-weight:400;letter-spacing:.01em}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:300!important;letter-spacing:.005em!important}
+.tri-g h1{font-size:clamp(56px,6.4vw,100px)!important;line-height:.98!important}
+h2{font-size:clamp(42px,4.6vw,68px)!important;line-height:1.02!important}
+b,strong{font-weight:500}
+
+h2 i{font-family:inherit!important;font-weight:inherit!important;font-style:normal!important;text-transform:none}
+</style>
+</head><body>
+<header><div class="w"><a class="logo" href="#/">Institut <i>Ambre</i></a><nav><a href="#/">L'institut</a><a href="#/soins">Les soins</a><a href="#/cadeau">Carte cadeau</a></nav><a class="btn" href="#/soins">Réserver</a></div></header>
+<main>
+<section class="page" data-p="/"><div class="w tri">
+<div class="tri-g"><h1>Une heure rien qu'à vous.</h1><p>Soins du visage, épilation, modelages et beauté des mains, à Carvin.</p></div>
+<div class="tri-c"><div class="arch" id="arche" style="cursor:default"><span>Soin éclat</span><img src="../images/institut-accueil.jpg" alt="Cabine de soin de l'institut" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1"></div></div>
+<div class="tri-d"><p class="tri-l"><b>Une seule cabine.</b> Une seule esthéticienne, une seule cliente à la fois, et tout le temps qu'il faut.</p><p class="tri-l"><b>Du mardi au samedi,</b> sur rendez-vous.</p><a class="btn" href="#/soins">Voir les soins</a><a class="tri-lien" href="#/cadeau">Offrir une carte cadeau</a></div>
+</div>
+<div class="w carte2"><h2>La carte des soins</h2>
+<div class="carte2-g">
+<a href="#/soins" data-f="Visage"><span>Visage</span><em>nettoyage, éclat, anti-âge</em><b>dès 39 €</b></a>
+<a href="#/soins" data-f="Épilation"><span>Épilation</span><em>cire tiède, forfaits combinés</em><b>dès 8 €</b></a>
+<a href="#/soins" data-f="Corps"><span>Corps</span><em>modelage, gommage</em><b>dès 35 €</b></a>
+<a href="#/soins" data-f="Mains"><span>Mains & pieds</span><em>manucure, beauté des pieds</em><b>dès 28 €</b></a>
+</div></div>
+<div class="w duo"><div class="pics"><img class="a" src="../images/institut-soin.jpg" alt="Soin du visage en cabine"><img class="b" src="../images/institut-produits.jpg" alt="Produits de soin sur l'étagère"></div><div><h2>Ici, vous n'entendez pas la cliente d'à côté.</h2><p>Pas de musique trop forte, pas de soin expédié entre deux rendez-vous. On prend le temps du diagnostic de peau avant chaque soin du visage, et on vous explique quoi faire chez vous après.</p><a class="btn" href="#/soins" style="margin-top:26px">Réserver un soin</a></div></div>
+<div class="w epil"><h2>Épilation : plus vous combinez, moins vous payez.</h2>
+<div class="epil-d"><p>−10 % dès 3 zones, −15 % dès 4 zones. La remise se calcule toute seule quand vous réservez.</p>
+<div class="epil-ex"><div class="li2"><span>Jambes complètes</span><b>28 €</b></div><div class="li2"><span>Aisselles</span><b>12 €</b></div><div class="li2"><span>Maillot classique</span><b>15 €</b></div><div class="li2 tot"><span>3 zones, −10 %</span><b><s>55 €</s> 49,50 €</b></div></div></div></div>
+</section>
+<section class="page" data-p="/soins"><div class="w soins"><div class="flt" id="flt"></div><div id="list"></div></div></section>
+<section class="page" data-p="/cadeau"><div class="w gift">
+ <div><h1 style="font-size:clamp(48px,6vw,84px);color:var(--plum);margin:14px 0 24px">À offrir, ou à s'offrir.</h1>
+ <label>Montant</label><div class="amts" id="amts"><button data-a="30">30 €</button><button data-a="50" class="on">50 €</button><button data-a="80">80 €</button><button data-a="120">120 €</button></div>
+ <label>Pour<input id="gto" placeholder="Prénom" value="Maman"></label><label>Votre message<textarea id="gms" rows="2">Pour toi, un moment rien qu'à toi.</textarea></label>
+ <label>Envoyer par mail le<input id="gdt" type="date"></label><button class="btn" id="gok">Préparer la carte</button><p id="gres" style="margin-top:14px;color:#3b8a5a;font-size:14px"></p></div>
+ <div class="gc"><div style="display:flex;justify-content:space-between"><span style="font-family:var(--s);font-size:22px">Institut Ambre</span><span style="font-size:11px;letter-spacing:.15em">CARTE CADEAU</span></div><div><div class="ms" id="pms"></div><div class="am" id="pam">50 €</div><span style="font-size:13px" id="pto"></span></div></div>
+</div></section>
+<section class="page" data-p="/rdv"><div class="rv" id="rv"></div></section>
+</main>
+<div class="bag" id="bag"><div><b id="bn"></b><div class="pr" id="bp"></div></div><a class="btn" href="#/rdv">Réserver</a></div>
+<footer><div class="w"><b>Institut Ambre</b><span>Adresse fictive · 62220 Carvin · sur rendez-vous</span><span>Site : Nexa Web</span></div></footer>
+<span class="demo">Maquette Nexa Web, institut fictif</span>
+<script>
+const SO=[["Visage","Soin nettoyant","Démaquillage, gommage, extraction, masque",45,39],["Visage","Soin éclat","Pour un teint fatigué",60,55],["Visage","Soin anti-âge","Modelage liftant et sérum",75,69],["Épilation","Sourcils","Restructuration à la pince et cire",15,12],["Épilation","Lèvre","",10,8],["Épilation","Aisselles","",15,12],["Épilation","Maillot classique","",20,15],["Épilation","Demi-jambes","",25,18],["Épilation","Jambes complètes","",40,28],["Corps","Modelage relaxant","Huile chaude, dos et jambes",60,59],["Corps","Gommage corps","Grain fin, hydratation",30,35],["Mains","Manucure","Limage, cuticules, vernis classique",40,28],["Mains","Beauté des pieds","Bain, gommage, vernis",50,35]].map((s,i)=>({id:i,c:s[0],n:s[1],d:s[2],t:s[3],p:s[4]}));
+const $=q=>document.querySelector(q);let F="Visage",sel=[];
+const cats=["Visage","Épilation","Corps","Mains"];
+function calc(){const it=sel.map(i=>SO[i]),ep=it.filter(s=>s.c==="Épilation"),sub=it.reduce((a,s)=>a+s.p,0),es=ep.reduce((a,s)=>a+s.p,0),r=ep.length>=4?.15:ep.length>=3?.10:0;return{it,sub,disc:Math.round(es*r),r,t:it.reduce((a,s)=>a+s.t,0)}}
+function list(){$("#flt").innerHTML=cats.map(c=>`<button class="${F===c?"on":""}" data-c="${c}">${c==="Mains"?"Mains & pieds":c}</button>`).join("");
+ $("#list").innerHTML=`<h1 style="font-size:64px;color:var(--plum);margin-bottom:10px">${F==="Mains"?"Mains & pieds":F}</h1>${F==="Épilation"?`<p style="color:#3b8a5a;margin-bottom:10px">Ajoutez 3 zones ou plus : la remise s'applique toute seule.</p>`:""}`+SO.filter(s=>s.c===F).map(s=>`<div class="it"><div><h3>${s.n}</h3><p>${s.t} min${s.d?" · "+s.d:""}</p></div><span class="p">${s.p} €</span><button class="${sel.includes(s.id)?"on":""}" data-id="${s.id}" aria-label="Ajouter">${sel.includes(s.id)?"✓":"+"}</button></div>`).join("");bag()}
+function bag(){const c=calc();$("#bag").classList.toggle("on",sel.length>0&&(location.hash.slice(1)||"/")!=="/rdv");$("#bn").textContent=sel.length+" soin"+(sel.length>1?"s":"")+" · "+(c.sub-c.disc)+" €";$("#bp").textContent=c.disc?"Remise épilation −"+c.r*100+" % appliquée":c.t+" min"}
+$("#flt").onclick=e=>{const b=e.target.closest("button");if(b){F=b.dataset.c;list()}};
+$("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;const i=+b.dataset.id,k=sel.indexOf(i);k<0?sel.push(i):sel.splice(k,1);list()};
+document.querySelectorAll(".cats a,.carte2-g a").forEach(a=>a.onclick=()=>{F=a.dataset.f});
+/* gift */
+let ga=50;const d0=new Date();d0.setDate(d0.getDate()+3);$("#gdt").value=d0.toISOString().slice(0,10);
+function gp(){$("#pam").textContent=ga+" €";$("#pms").textContent="« "+$("#gms").value+" »";$("#pto").textContent="Pour "+($("#gto").value||"…")}
+$("#amts").onclick=e=>{const b=e.target.closest("button");if(!b)return;ga=+b.dataset.a;document.querySelectorAll("#amts button").forEach(x=>x.classList.toggle("on",x===b));gp()};
+["#gto","#gms"].forEach(q=>$(q).oninput=gp);gp();
+$("#gok").onclick=()=>{const d=new Date($("#gdt").value+"T09:00");$("#gres").textContent="✓ Carte prête (simulation, aucun paiement). Elle partira automatiquement par mail le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à 9h, avec un code unique valable 1 an."};
+/* rdv */
+let R={};
+function rv(){const c=calc();if(!sel.length){$("#rv").innerHTML=`<h1>Votre rendez-vous</h1><p style="text-align:center;color:var(--mut);margin:20px 0">Choisissez d'abord vos soins.</p><p style="text-align:center"><a class="btn" href="#/soins">Voir les soins</a></p>`;return}
+ if(R.ok){$("#rv").innerHTML=`<h1>À bientôt, <i>${R.n}</i></h1><div class="sum">${c.it.map(s=>`<div><span>${s.n}</span><span>${s.p} €</span></div>`).join("")}<div class="t"><span>${R.sl}</span><span>${c.sub-c.disc} €</span></div></div><div class="au"><p><b>✓</b> SMS de confirmation (simulé)</p><p><b>✓</b> Rappel la veille, avec les conseils avant le soin</p><p><b>✓</b> ${c.it.some(s=>s.c==="Épilation")?"Dans 4 semaines : rappel pour la prochaine épilation":"Dans 1 mois : proposition du prochain soin"}</p></div>`;return}
+ const o=[],d=new Date();for(let i=1;o.length<9;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===0||x.getDay()===1)continue;[9.5,14,16].forEach((h,k)=>{if((i+k)%3&&o.length<9)o.push(x.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})+" · "+Math.floor(h)+"h"+(h%1?"30":"00"))})}
+ $("#rv").innerHTML=`<h1>Votre rendez-vous</h1><div class="sum">${c.it.map(s=>`<div><span>${s.n} <small style="color:var(--mut)">${s.t} min</small></span><span>${s.p} €</span></div>`).join("")}${c.disc?`<div class="disc"><span>Remise épilation −${c.r*100} %</span><span>−${c.disc} €</span></div>`:""}<div class="t"><span>Total · ${c.t} min</span><span>${c.sub-c.disc} €</span></div></div>
+ <label>Créneau</label><div class="sl">${o.map(s=>`<button class="${R.sl===s?"on":""}" data-sl="${s}">${s}</button>`).join("")}</div>
+ <form id="f" style="margin-top:26px"><label>Prénom<input name="n" required></label><label>Téléphone<input name="t" type="tel" required></label><button class="btn" ${R.sl?"":"disabled"}>Confirmer</button></form>`}
+$("#rv").onclick=e=>{const b=e.target.closest("[data-sl]");if(b){R.sl=b.dataset.sl;rv()}};
+document.addEventListener("submit",e=>{if(e.target.id!=="f")return;e.preventDefault();R.n=new FormData(e.target).get("n");R.ok=1;rv()});
+function route(){const p=location.hash.slice(1)||"/";document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.p===p));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+p));if(p==="/soins")list();if(p==="/rdv")rv();bag();scrollTo(0,0)}
+addEventListener("hashchange",route);if(!document.querySelector(`.page[data-p="${location.hash.slice(1)||"/"}"]`))location.hash="#/";route();
+</script>
+
+
+<script id="nx-anim-js">
+(function(){
+ var CFG={"heads": "h1, h2", "h1mode": "blur", "step": 110, "dur": "1.4s", "ease": "cubic-bezier(.25,.8,.25,1)", "ups": "p, h3, .carte2-g a, .li2", "imgs": ".arch, .pics img", "clip": "inset(0 0 100% 0)", "skip": "#list,#amts,#gres,#bag,#f,#flt", "nozoom": true};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+ var root=document.documentElement;root.classList.add("nx-on");
+ if(CFG.ease)root.style.setProperty("--nx-e",CFG.ease);
+ if(CFG.dur)root.style.setProperty("--nx-d",CFG.dur);
+ if(CFG.clip)root.style.setProperty("--nx-clip",CFG.clip);
+ var skip=CFG.skip||"";
+ function ok(el){if(!el||el.closest(".nx-h"))return false;if(skip&&el.closest(skip))return false;return el.closest("nav,header,footer,form,dialog,details")==null}
+ function split(h){
+  var k=0;
+  (function walk(n){
+   [].slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){
+     var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+     parts.forEach(function(p){
+      if(!p)return;
+      if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+      var w=document.createElement("span");w.className="nx-w";
+      var i=document.createElement("span");i.textContent=p;i.style.transitionDelay=(k++*CFG.step)+"ms";
+      w.appendChild(i);f.appendChild(w)});
+     c.parentNode.replaceChild(f,c);
+    }else if(c.nodeType===1&&c.tagName!=="BR")walk(c);
+   });
+  })(h);
+  h.classList.add("nx-h");if(CFG.h1mode)h.classList.add("nx-"+CFG.h1mode);
+  return k;
+ }
+ var io=new IntersectionObserver(function(es){
+  var i=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);
+   var d=t.classList.contains("nx-h")?0:Math.min(i++,6)*90;
+   (t.__nx||[t]).forEach(function(x,k){setTimeout(function(){x.classList.add("is")},d+k*180)})});
+ },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+ document.querySelectorAll(CFG.heads).forEach(function(h){if(!ok(h))return;
+  if(h.tagName==="H1"&&CFG.line){var em=h.querySelector(CFG.line);if(em)em.classList.add("nx-line")}
+  split(h);io.observe(h)});
+ document.querySelectorAll(CFG.ups).forEach(function(el){if(!ok(el)||el.classList.contains("nx-img"))return;
+  if(el.tagName==="P"&&el.textContent.trim().length<25)return;
+  el.classList.add("nx-up");io.observe(el)});
+ document.querySelectorAll(CFG.imgs).forEach(function(el){if(!ok(el))return;
+  el.classList.add("nx-img");if(CFG.nozoom)el.classList.add("nx-nz");
+  if(el.tagName==="IMG"){var w=el.parentElement;w.__nx=(w.__nx||[]).concat(el);if(!w.__nxo){w.__nxo=1;io.observe(w)}}else io.observe(el)});
+})();
+</script>
+<a href="/nos-maquettes" id="nx-retour" style="position:fixed;left:14px;bottom:14px;z-index:250;background:#121214;color:#F7F5F0;font:700 13px/1 Arial,sans-serif;padding:11px 14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">← Toutes les maquettes Nexa Web</a></body></html>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Lila · Coiffure à Carvin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5f1ea;--sand:#ebe3d6;--sage:#3f5446;--sage2:#5c7464;--leaf:#c9d6c4;--clay:#b5654a;--ink:#1f2620;--muted:#7a8178;--line:#dcd4c6;
+--s:"Bricolage Grotesque",Georgia,serif;--b:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.6 var(--b)}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--sand)}
+.w{width:min(1180px,92vw);margin:auto}
+h1,h2,h3{font-family:var(--s);font-weight:400;line-height:1;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:0;border:1.5px solid var(--sage);font-weight:600;font-size:15px;text-decoration:none;background:transparent}
+.btn.f{background:var(--sage);color:var(--cream)}.btn.f:hover{background:var(--ink)}.btn:disabled{opacity:.35;pointer-events:none}
+header .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{font-family:var(--s);font-size:30px;text-decoration:none}.logo i{color:var(--clay)}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}nav a{text-decoration:none;color:var(--muted)}nav a:hover,nav a.on{color:var(--ink)}
+.page{display:none}.page.on{display:block;animation:in .4s ease}@keyframes in{from{opacity:0}}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 0 80px}
+.hero .t{background:var(--sage);color:var(--cream);border-radius:0;padding:56px;display:flex;flex-direction:column;justify-content:space-between;min-height:600px}
+.hero h1{font-size:clamp(56px,7vw,100px)}.hero h1 i{color:var(--leaf)}
+.hero p{color:#d7e0d3;font-size:18px;max-width:34ch;margin-top:22px}
+.hero .ph{border-radius:0;overflow:hidden;position:relative}
+.chip{position:absolute;left:20px;bottom:20px;background:var(--cream);border-radius:0;padding:10px 16px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.chip i{width:8px;height:8px;border-radius:0;background:#3d9a5b}
+.hero .btn{border-color:var(--cream);color:var(--cream)}.hero .btn.f{background:var(--cream);color:var(--sage)}
+.sec{padding:40px 0 100px}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.intro h2{font-size:clamp(40px,5vw,64px)}.intro h2 i{color:var(--clay)}
+.intro p{color:#4a524a;margin-bottom:14px;font-size:17px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.team div{background:var(--sand);border-radius:0;padding:24px}
+.team .av{width:56px;height:56px;border-radius:0;background:var(--leaf);display:grid;place-items:center;font-family:var(--s);font-size:26px;color:var(--sage);margin-bottom:14px}
+.team h3{font-size:28px}.team p{font-size:14px;color:var(--muted)}
+.duo{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;height:440px;margin-top:16px}.duo div{border-radius:0;overflow:hidden}
+
+/* tarifs */
+.th{padding:40px 0 30px}.th h1{font-size:clamp(56px,7vw,96px)}
+.len{display:inline-flex;background:var(--sand);border-radius:0;padding:5px;margin-top:26px}
+.len button{border:0;background:transparent;padding:10px 20px;border-radius:0;font-weight:600;font-size:14px;color:var(--muted)}
+.len button.on{background:var(--sage);color:var(--cream)}
+.tg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:80px;margin-top:30px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:0;padding:28px}
+.tc h2{font-size:36px;margin-bottom:12px}
+.tr{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}.tr:last-child{border:0}
+.tr b{font-family:var(--s);font-size:24px;font-weight:400;white-space:nowrap}
+.tr small{display:block;color:var(--muted);font-size:13px}
+
+/* resa */
+.rs{display:grid;grid-template-columns:1fr 340px;gap:40px;padding:30px 0 100px}
+.rs h2{font-size:46px}.rs .sub{color:var(--muted);margin:6px 0 22px}
+.svc{display:grid;gap:8px}
+.sv{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:0;padding:16px 18px}
+.sv:hover{border-color:var(--sage2)}.sv.on{border-color:var(--sage);background:#eef3ec}
+.sv .ck{width:22px;height:22px;border-radius:0;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;font-size:13px}
+.sv.on .ck{background:var(--sage);border-color:var(--sage);color:#fff}
+.sv b{display:block}.sv small{color:var(--muted);font-size:13px}.sv .p{font-family:var(--s);font-size:22px;white-space:nowrap}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--sage2);margin:22px 0 8px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.d{flex:0 0 70px;border-radius:0;border:1.5px solid var(--line);background:#fff;padding:10px 0;text-align:center}
+.d small{display:block;font-size:12px;color:var(--muted)}.d b{font-family:var(--s);font-size:26px;font-weight:400}
+.d.on{background:var(--sage);color:#fff;border-color:var(--sage)}.d.on small{color:var(--leaf)}.d:disabled{opacity:.35}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:16px}
+.s{border-radius:0;border:1.5px solid var(--line);background:#fff;padding:10px 0;font-weight:600}
+.s.on{background:var(--sage);color:#fff;border-color:var(--sage)}.s:disabled{opacity:.3;text-decoration:line-through}
+.wait{margin-top:18px;background:#fbefe9;border-radius:0;padding:16px 18px;font-size:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.wait button{border:0;background:var(--clay);color:#fff;border-radius:0;padding:8px 14px;font-weight:600;font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+input{width:100%;margin-top:6px;padding:13px 16px;border-radius:0;border:1.5px solid var(--line);background:#fff;font:inherit}
+input:focus{outline:none;border-color:var(--sage)}
+.nav2{display:flex;gap:10px;margin-top:24px}
+.cart{background:var(--sage);color:var(--cream);border-radius:0;padding:26px;position:sticky;top:20px;align-self:start}
+.cart h3{font-size:30px;margin-bottom:14px}
+.cart ul{list-style:none;font-size:14px}.cart li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.cart .tot{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--s);font-size:30px}
+.cart small{display:block;color:#c3cfc0;font-size:12px;margin-top:4px}
+.ok{background:#fff;border-radius:0;padding:36px;border:1px solid var(--line)}
+.ok h2 i{color:var(--clay)}
+.au{margin-top:22px;display:grid;gap:8px}.au div{background:var(--cream);border-radius:0;padding:12px 16px;font-size:14px}.au b{color:#3d9a5b}
+footer{background:var(--ink);color:#aab3a8;padding:44px 0;font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer b{font-family:var(--s);font-size:26px;font-weight:400;color:var(--cream)}
+.demo{position:fixed;right:14px;bottom:14px;background:var(--clay);color:#fff;border-radius:0;font-size:12px;font-weight:700;padding:8px 14px;z-index:9}
+@media(max-width:900px){nav{display:none}.hero,.intro,.rs,.tg,.duo{grid-template-columns:1fr}.hero .t{min-height:auto;padding:36px}.hero .ph{height:60vh}.team{grid-template-columns:1fr}.duo{height:auto}.duo div{height:260px}.cart{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* angles sobres */
+.btn,.len,.len button,.sv,.sv .ck,.d,.s,input,.wait,.wait button,.chip,.demo,.ok,.au div,.cart{border-radius:0}
+.hero .t,.hero .ph,.team div,.duo div,.tc{border-radius:0}
+.team .av{border-radius:0}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding:70px 0 90px;border-top:1px solid var(--line)}
+.info h3{font-size:30px;margin-bottom:14px}.info p,.info td{font-size:15px;color:#4a524a}
+.info table{width:100%;border-collapse:collapse}.info td{padding:8px 0;border-bottom:1px solid var(--line)}.info td:last-child{text-align:right}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
+
+/* accueil : mise en page éditoriale */
+.enseigne{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.hero2{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:end;padding:56px 0 36px}
+.hero2 h1{font-size:clamp(64px,10.5vw,168px);line-height:.88;letter-spacing:-.025em}
+.hero2 h1 i{color:var(--clay)}
+.cote{border-left:1px solid var(--line);padding-left:24px;padding-bottom:8px}
+.cote p{font-size:17px;color:#4a524a}
+.dispo{margin-top:18px;font-size:14px!important;color:var(--sage)!important;font-weight:600}
+.dispo:before{content:"";display:inline-block;width:7px;height:7px;background:#3d9a5b;margin-right:8px;vertical-align:1px}
+.liens{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
+.lien{font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:var(--ink)}
+.lien.fort{background:var(--sage);color:var(--cream);text-decoration:none;padding:13px 20px}
+.lien.fort:hover{background:var(--ink)}
+.ph2{margin-top:0;margin-bottom:0}
+.ph2 img{height:min(62vw,640px)}
+.ph2 figcaption{font-size:13px;color:var(--muted);padding-top:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.intro2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 10%;padding:96px 0 72px}
+.intro2 h2{font-size:clamp(40px,5vw,64px)}.intro2 h2 i{color:var(--clay)}
+.intro2 p{color:#4a524a;margin-bottom:14px;font-size:17px;max-width:52ch}
+.equipe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 10%;padding-bottom:96px}
+.equipe h3{font-size:28px;padding-top:14px}
+.equipe ul{list-style:none;border-top:1px solid var(--ink)}
+.equipe li{display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.equipe b{font-family:var(--s);font-weight:400;font-size:30px}
+.equipe span{color:#4a524a}.equipe em{font-style:normal;font-size:13px;color:var(--muted)}
+.boucles{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:end;padding-bottom:110px}
+.boucles img{height:520px}
+.boucles h2{font-size:clamp(44px,5vw,70px);margin-bottom:16px}.boucles h2 i{color:var(--clay)}
+.boucles p{color:#4a524a;margin-bottom:24px}
+@media (max-width:820px){
+ .hero2,.intro2,.equipe,.boucles{grid-template-columns:1fr;gap:24px}
+ .hero2{padding:36px 0 28px}.cote{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+ .intro2{padding:64px 0 48px}.equipe{padding-bottom:64px}
+ .equipe li{grid-template-columns:1fr auto}.equipe li span{grid-column:1/-1;grid-row:2}
+ .boucles img{height:360px}.boucles{padding-bottom:72px}
+ .enseigne span:nth-child(2){display:none}
+}
+</style>
+
+<style id="nx-anim">
+/* Animations Nexa Web : textes et photos qui apparaissent au défilement */
+.nx-h .nx-w,.nx-h .nx-w>span{background:none}
+.nx-h .nx-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .04em .12em;margin:-.2em -.04em -.12em}
+.nx-h .nx-w>span{display:inline-block;will-change:transform}
+html.nx-on .nx-h .nx-w>span{transform:translateY(105%);transition:transform var(--nx-d,1s) var(--nx-e,cubic-bezier(.16,1,.3,1)),opacity var(--nx-d,1s),filter var(--nx-d,1s),letter-spacing var(--nx-d,1s)}
+html.nx-on .nx-h.nx-blur .nx-w>span{transform:translateY(30%);opacity:0;filter:blur(10px)}
+html.nx-on .nx-h.nx-track .nx-w>span{transform:none;opacity:0;letter-spacing:.35em}
+html.nx-on .nx-h.is .nx-w>span{transform:none;opacity:1;filter:none;letter-spacing:inherit}
+html.nx-on .nx-up{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s var(--nx-e,cubic-bezier(.16,1,.3,1))}
+html.nx-on .nx-up.is{opacity:1;transform:none}
+html.nx-on .nx-img{overflow:hidden}
+html.nx-on img.nx-img{clip-path:var(--nx-clip,inset(100% 0 0 0));opacity:0;transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),opacity 1s ease}
+html.nx-on img.nx-img.is{opacity:1}
+html.nx-on .nx-img>img{clip-path:var(--nx-clip,inset(100% 0 0 0));transform:scale(1.12);transition:transform 1.8s cubic-bezier(.16,1,.3,1),clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.nx-on .nx-img.is>img,html.nx-on img.nx-img.is{clip-path:inset(0 0 0 0);transform:none}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transform:none!important;opacity:1}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transition:clip-path 1.6s cubic-bezier(.65,0,.25,1)!important}
+html.nx-on .nx-line{position:relative}
+html.nx-on .nx-line::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.07em;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1) .9s}
+html.nx-on .nx-h.is .nx-line::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){html.nx-on *{transition:none!important;clip-path:none!important;transform:none!important;opacity:1!important;filter:none!important}}
+
+/* menu visible sur téléphone : une ligne qu'on fait glisser */
+@media(max-width:900px){
+ header .w{flex-wrap:wrap!important;height:auto!important;row-gap:0;padding-top:10px!important}
+ header nav{display:flex!important;position:static!important;flex-direction:row!important;order:9;width:100%;gap:22px!important;overflow-x:auto;white-space:nowrap;padding:11px 0 10px!important;margin:8px 0 0!important;border:0!important;border-top:1px solid rgba(128,128,128,.25)!important;background:none!important;font-size:14px!important;scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{display:inline-block!important;flex:none;padding:0!important}
+ header .burger{display:none!important}
+}
+.nx-up{opacity:1!important;transform:none!important}
+h1 em,h1 i,h2 em,h2 i{font-style:normal!important;color:inherit!important}
+.logo i,.logo em{font-style:normal!important;color:inherit!important}
+h1,h2,h3{font-weight:400!important;letter-spacing:-.01em}
+*{text-transform:none!important}
+.hero2 h1{font-size:clamp(48px,7.6vw,124px)!important;line-height:.95!important;overflow-wrap:break-word}
+
+.salon-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.salon-btn img{display:block;width:100%}
+.salon-tag{position:absolute;left:18px;bottom:18px;background:var(--cream);color:var(--ink);font:600 14px var(--b);padding:10px 14px;border-left:4px solid var(--sage)}
+.salon-btn:hover .salon-tag{background:var(--ink);color:#fff}
+.salon-btn:focus-visible{outline:3px solid var(--sage);outline-offset:4px}
+.vz{position:fixed;z-index:300;overflow:hidden;background:#000}
+.vz>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vz iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
+.vz.pret iframe{opacity:1}
+
+/* mise en page décalée, à la main : un bloc à gauche, le suivant à droite */
+@media(min-width:1000px){
+.w.ph2{margin-left:auto!important;margin-right:0!important;width:min(1240px,88vw)!important}
+.w.intro2{margin-left:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;margin-right:auto!important;width:min(980px,88vw)!important}
+.w.equipe{margin-left:auto!important;margin-right:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;width:min(1000px,88vw)!important}
+.w.boucles{margin-left:0!important;margin-right:auto!important;width:min(1240px,88vw)!important}
+.w.info{margin-left:auto!important;margin-right:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;width:min(980px,88vw)!important}
+}
+
+/* police du métier */
+h1,h2,h3,.logo{font-family:var(--s)!important;font-weight:700!important;letter-spacing:-.035em!important}
+.hero2 h1{font-variation-settings:'opsz' 96;line-height:.92!important}
+
+/* polices et couleurs du métier, v3 */
+:root{--cream:#eef3ef;--sand:#e0ebe4;--leaf:#c3d9cc;--sage:#2f4a3c;--sage2:#5d8a74;--line:#cfdfd5;--mint:#a9c9b7;--s:"Jost","Futura",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:var(--s)!important;font-weight:500!important;letter-spacing:-.015em!important;color:var(--sage)}
+.hero2 h1{line-height:1!important}
+.logo{font-weight:700!important}
+header,body{background:var(--cream)}
+.lien.fort,.btn{background:var(--sage)!important;color:#fff!important}
+::selection{background:var(--mint)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+
+/* titres Atelier Lila : serif classique, vert du salon */
+h1,h2,h3,.logo{font-family:"Libre Baskerville",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+.hero2 h1{font-size:clamp(40px,5.2vw,78px)!important;line-height:1.08!important;max-width:16ch}
+h2{font-size:clamp(30px,3.2vw,46px)!important;line-height:1.15!important}
+.logo{font-style:italic}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#/">Atelier <i>Lila</i></a>
+<nav><a href="#/">Le salon</a><a href="#/tarifs">Tarifs</a><a href="#/rdv">Rendez-vous</a></nav>
+<a class="btn f" href="#/rdv">Réserver</a></div></header>
+
+<main>
+<section class="page" data-p="/">
+ <div class="w enseigne"><span>Coiffure femme, homme, enfant</span><span>Adresse fictive, 62220 Carvin</span><span>Du mardi au samedi</span></div>
+ <div class="w hero2">
+  <h1>Vous ressortez avec la coupe que vous avez demandée.</h1>
+  <div class="cote">
+   <p>Coiffeur à Carvin pour femmes, hommes et enfants. Coupe, couleur, balayage et soins. Avant chaque couleur, on fait un diagnostic gratuit et un test de mèche.</p>
+   <p class="dispo"><span id="nx"></span></p>
+   <p class="liens"><a class="lien fort" href="#/rdv">Prendre rendez-vous</a><a class="lien" href="#/tarifs">Voir les tarifs</a></p>
+  </div>
+ </div>
+ <figure class="w ph2"><div class="salon-btn" style="cursor:default"><img src="../visite-salon/salon-vue1.jpg" onerror="this.onerror=null;this.src='../images/coiffure-salon.jpg'" alt="Intérieur du salon : fauteuils noirs, miroirs ronds, sol en marbre"></div><figcaption>Le salon : deux fauteuils, un bac à shampoing, une grande vitrine sur la rue.</figcaption></figure>
+ <div class="w intro2">
+  <h2>On vous écoute avant de sortir les ciseaux.</h2>
+  <div><p>Trois coiffeuses, quatre bacs, et du café pendant la pose. On vous dit honnêtement si une couleur va abîmer vos cheveux ou si un dégradé ne tiendra pas sur votre nature de cheveux.</p><p>Les prix dépendent de la longueur de vos cheveux, et ils sont tous affichés. Vous savez combien vous payez avant de venir.</p></div>
+ </div>
+ <div class="w equipe">
+  <h3>Qui vous coiffe</h3>
+  <ul>
+   <li><b>Lila</b><span>Coloriste, balayages et blonds</span><em>mar. au sam.</em></li>
+   <li><b>Sarah</b><span>Coupes courtes et carrés</span><em>mer. au sam.</em></li>
+   <li><b>Mélissa</b><span>Cheveux bouclés et frisés, soins</span><em>mar., jeu., sam.</em></li>
+  </ul>
+ </div>
+ <div class="w boucles">
+  <img src="../images/coiffure-coupe.jpg" alt="Coupe aux ciseaux dans le salon">
+  <div><h2>Les boucles, on les coupe à sec.</h2><p>Coupe à sec, mèche par mèche, le mardi et le jeudi avec Mélissa. Comptez 1 h 15. Venez les cheveux secs et démêlés, sans produit.</p><a class="lien fort" href="#/rdv">Réserver avec Mélissa</a></div>
+ </div>
+<div class="w info">
+ <div><h3>Horaires</h3><table><tr><td>Mardi, mercredi</td><td>9h – 18h30</td></tr><tr><td>Jeudi, vendredi</td><td>9h – 19h30</td></tr><tr><td>Samedi</td><td>8h30 – 17h</td></tr><tr><td>Dimanche, lundi</td><td>Fermé</td></tr></table></div>
+ <div><h3>Bon à savoir</h3><p>Pour une première couleur, on fait un test de sensibilité 48 h avant : passez au salon, ça prend deux minutes.</p><p style="margin-top:10px">Annulation gratuite jusqu'à 24 h avant. Au-delà de 15 minutes de retard, on décale le rendez-vous.</p></div>
+ <div><h3>Venir</h3><p>Adresse fictive, 62220 Carvin<br>Parking gratuit derrière le salon<br>Paiement : carte, espèces</p><p style="margin-top:10px">Téléphone : 03 21 00 00 00</p></div>
+</div>
+</section>
+
+<section class="page" data-p="/tarifs"><div class="w">
+ <div class="th"><h1>Tarifs</h1><p style="color:var(--muted);margin-top:14px;max-width:50ch">Choisissez votre longueur de cheveux, les prix se mettent à jour.</p>
+ <div class="len" id="len"><button data-l="0" class="on">Courts</button><button data-l="1">Mi-longs</button><button data-l="2">Longs</button></div></div>
+ <div class="tg" id="tg"></div></div></section>
+
+<section class="page" data-p="/rdv"><div class="w rs"><div id="st"></div><aside class="cart" id="cart"></aside></div></section>
+</main>
+<footer><div class="w"><b>Atelier Lila</b><span>Adresse fictive, 62220 Carvin · Mar–Sam 9h–19h</span><span>Site et réservation : Nexa Web</span></div></footer>
+<span class="demo">Maquette Nexa Web · salon fictif</span>
+
+<script>
+const S=[
+ {c:"Femme",i:[{id:"cf",n:"Coupe + brushing",t:[45,60,75],p:[32,38,45]},{id:"br",n:"Brushing seul",t:[30,40,50],p:[20,25,30]},{id:"ch",n:"Chignon, coiffure de soirée",t:[45,60,75],p:[40,45,55]}]},
+ {c:"Couleur",i:[{id:"co",n:"Couleur racines",t:[60,60,75],p:[38,42,48],d:"Temps de pose inclus"},{id:"ba",n:"Balayage",t:[120,150,180],p:[75,90,110]},{id:"gl",n:"Gloss / patine",t:[30,30,40],p:[22,25,28]}]},
+ {c:"Homme & enfant",i:[{id:"ch2",n:"Coupe homme",t:[30,30,40],p:[20,20,24]},{id:"ce",n:"Enfant (–12 ans)",t:[25,30,30],p:[14,16,18]}]},
+ {c:"Soins",i:[{id:"so",n:"Soin profond",t:[20,20,25],p:[15,18,20]},{id:"bo",n:"Soin boucles",t:[30,30,40],p:[22,25,28]}]}];
+const ALL=S.flatMap(c=>c.i);const J=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];const M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const $=q=>document.querySelector(q);let L=0;
+const dur=m=>m>=60?Math.floor(m/60)+" h"+(m%60?String(m%60).padStart(2,"0"):""):m+" min";
+function tarifs(){$("#tg").innerHTML=S.map(c=>`<div class="tc"><h2>${c.c}</h2>${c.i.map(x=>`<div class="tr"><span>${x.n}<small>${dur(x.t[L])}${x.d?" · "+x.d:""}</small></span><b>${x.p[L]} €</b></div>`).join("")}</div>`).join("")}
+$("#len").onclick=e=>{const b=e.target.closest("button");if(!b)return;L=+b.dataset.l;R.l=L;document.querySelectorAll("#len button").forEach(x=>x.classList.toggle("on",x===b));tarifs()};tarifs();
+function rnd(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return()=>((h=(h*1103515245+12345)|0)>>>0)/4294967296}
+function slots(k,need){const d=new Date(k+"T12:00"),r=rnd(k+need);if(d.getDay()<2)return[];const o=[];for(let h=9;h+need/60<=19;h+=.5)o.push({h,b:r()<.45});return o}
+const fh=h=>Math.floor(h)+"h"+(h%1?"30":"00");
+(function(){const t=new Date();for(let i=0;i<10;i++){const d=new Date(t);d.setDate(t.getDate()+i);const k=d.toISOString().slice(0,10),f=slots(k,60).find(s=>!s.b);if(f){$("#nx").textContent="Prochaine dispo : "+(i===0?"aujourd'hui":i===1?"demain":J[d.getDay()]+" "+d.getDate())+" à "+fh(f.h);return}}})();
+
+let R={sel:[],l:0,step:0};
+function tot(){return R.sel.reduce((a,id)=>{const x=ALL.find(y=>y.id===id);return{t:a.t+x.t[R.l],p:a.p+x.p[R.l]}},{t:0,p:0})}
+function rend(){const T=tot();let h="";
+ if(R.step===0)h=`<h2>Qu'est-ce qu'on fait ?</h2><p class="sub">Vous pouvez cocher plusieurs prestations. Longueur : <b>${["courts","mi-longs","longs"][R.l]}</b> · <a href="#/tarifs">changer</a></p><div class="svc">${S.map(c=>`<p class="grp">${c.c}</p>${c.i.map(x=>`<button class="sv ${R.sel.includes(x.id)?"on":""}" data-t="${x.id}"><span class="ck">${R.sel.includes(x.id)?"✓":""}</span><span style="flex:1"><b>${x.n}</b><small>${dur(x.t[R.l])}</small></span><span class="p">${x.p[R.l]} €</span></button>`).join("")}`).join("")}</div><div class="nav2"><button class="btn f" data-go="1" ${R.sel.length?"":"disabled"}>Choisir la date →</button></div>`;
+ if(R.step===1){const t=new Date();let ds="";for(let i=0;i<18;i++){const d=new Date(t);d.setDate(t.getDate()+i);const k=d.toISOString().slice(0,10);ds+=`<button class="d ${R.k===k?"on":""}" data-k="${k}" ${d.getDay()<2?"disabled":""}><small>${J[d.getDay()]}</small><b>${d.getDate()}</b><small>${M[d.getMonth()]}</small></button>`}
+  let sl="";if(R.k){const s=slots(R.k,T.t);const free=s.filter(x=>!x.b).length;sl=`<div class="sl">${s.map(x=>`<button class="s ${R.h===x.h?"on":""}" data-h="${x.h}" ${x.b?"disabled":""}>${fh(x.h)}</button>`).join("")}</div>${free<4?`<div class="wait"><span>Peu de place ce jour-là. On vous prévient par SMS si un créneau se libère ?</span><button id="wl">${R.w?"✓ Inscrite":"M'inscrire"}</button></div>`:""}`}
+  h=`<h2>Quand ?</h2><p class="sub">Durée totale : ${dur(T.t)}. Seuls les créneaux assez longs sont proposés.</p><div class="days">${ds}</div>${sl}<div class="nav2"><button class="btn" data-go="0">← Retour</button><button class="btn f" data-go="2" ${R.h!=null?"":"disabled"}>Continuer →</button></div>`}
+ if(R.step===2)h=`<h2>Vos coordonnées</h2><p class="sub">Pas de compte, pas de mot de passe.</p><form id="f"><label>Prénom et nom<input name="n" required></label><label>Téléphone<input name="t" type="tel" required placeholder="06 12 34 56 78"></label><div class="nav2"><button type="button" class="btn" data-go="1">← Retour</button><button class="btn f">Confirmer</button></div></form>`;
+ if(R.step===3){const d=new Date(R.k+"T12:00");h=`<div class="ok"><p style="color:#3d9a5b;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase">Rendez-vous confirmé</p><h2 style="margin-top:10px">À ${J[d.getDay()].replace(".","")} ${d.getDate()} ${M[d.getMonth()]}, <i>${R.n.split(" ")[0]}</i> !</h2><p style="color:var(--muted);margin-top:10px">${fh(R.h)} · ${dur(T.t)} · ${T.p} € à régler sur place</p>
+  <div class="au"><div><b>✓</b> SMS de confirmation envoyé (simulé)</div><div><b>✓</b> Rappel automatique 48 h avant, avec lien pour décaler</div><div><b>✓</b> Si vous annulez, le créneau est proposé à la liste d'attente</div><div><b>✓</b> 6 semaines après : SMS « c'est peut-être le moment de refaire vos racines »</div></div></div>`}
+ $("#st").innerHTML=h;
+ $("#cart").innerHTML=`<h3>Votre visite</h3>${R.sel.length?`<ul>${R.sel.map(id=>{const x=ALL.find(y=>y.id===id);return`<li><span>${x.n}</span><span>${x.p[R.l]} €</span></li>`}).join("")}</ul>`:`<p style="color:#c3cfc0;font-size:14px">Cochez une ou plusieurs prestations.</p>`}<div class="tot"><span>Total</span><span>${T.p} €</span></div><small>Durée : ${T.t?dur(T.t):"—"}${R.k?" · "+R.k.split("-").reverse().slice(0,2).join("/")+(R.h!=null?" à "+fh(R.h):""):""}</small>`}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.closest("#st"))return;
+ if(b.dataset.t){const i=R.sel.indexOf(b.dataset.t);i<0?R.sel.push(b.dataset.t):R.sel.splice(i,1)}else if(b.dataset.k){R.k=b.dataset.k;R.h=null;R.w=0}else if(b.dataset.h){R.h=+b.dataset.h}else if(b.dataset.go){R.step=+b.dataset.go}else if(b.id==="wl"){R.w=1}else return;rend()});
+document.addEventListener("submit",e=>{e.preventDefault();R.n=new FormData(e.target).get("n");R.step=3;rend()});
+function route(){const p=location.hash.slice(1)||"/";document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.p===p));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+p));if(p==="/rdv"){R.l=L;rend()}scrollTo(0,0)}
+addEventListener("hashchange",route);if(!document.querySelector(`.page[data-p="${location.hash.slice(1)||"/"}"]`))location.hash="#/";route();
+</script>
+
+<script id="nx-anim-js">
+(function(){
+ var CFG={"heads": "h1, h2", "h1mode": "blur", "step": 70, "dur": "1.2s", "ease": "cubic-bezier(.22,1,.36,1)", "ups": "p, h3, .equipe li, figcaption", "imgs": ".ph2, .boucles", "clip": "inset(0 100% 0 0)", "skip": "#st,#cart,#wl,#len,#tg"};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+ var root=document.documentElement;root.classList.add("nx-on");
+ if(CFG.ease)root.style.setProperty("--nx-e",CFG.ease);
+ if(CFG.dur)root.style.setProperty("--nx-d",CFG.dur);
+ if(CFG.clip)root.style.setProperty("--nx-clip",CFG.clip);
+ var skip=CFG.skip||"";
+ function ok(el){if(!el||el.closest(".nx-h"))return false;if(skip&&el.closest(skip))return false;return el.closest("nav,header,footer,form,dialog,details")==null}
+ function split(h){
+  var k=0;
+  (function walk(n){
+   [].slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){
+     var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+     parts.forEach(function(p){
+      if(!p)return;
+      if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+      var w=document.createElement("span");w.className="nx-w";
+      var i=document.createElement("span");i.textContent=p;i.style.transitionDelay=(k++*CFG.step)+"ms";
+      w.appendChild(i);f.appendChild(w)});
+     c.parentNode.replaceChild(f,c);
+    }else if(c.nodeType===1&&c.tagName!=="BR")walk(c);
+   });
+  })(h);
+  h.classList.add("nx-h");if(CFG.h1mode)h.classList.add("nx-"+CFG.h1mode);
+  return k;
+ }
+ var io=new IntersectionObserver(function(es){
+  var i=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);
+   var d=t.classList.contains("nx-h")?0:Math.min(i++,6)*90;
+   (t.__nx||[t]).forEach(function(x,k){setTimeout(function(){x.classList.add("is")},d+k*180)})});
+ },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+ document.querySelectorAll(CFG.heads).forEach(function(h){if(!ok(h))return;
+  if(h.tagName==="H1"&&CFG.line){var em=h.querySelector(CFG.line);if(em)em.classList.add("nx-line")}
+  split(h);io.observe(h)});
+ document.querySelectorAll(CFG.ups).forEach(function(el){if(!ok(el)||el.classList.contains("nx-img"))return;
+  if(el.tagName==="P"&&el.textContent.trim().length<25)return;
+  el.classList.add("nx-up");io.observe(el)});
+ document.querySelectorAll(CFG.imgs).forEach(function(el){if(!ok(el))return;
+  el.classList.add("nx-img");if(CFG.nozoom)el.classList.add("nx-nz");
+  if(el.tagName==="IMG"){var w=el.parentElement;w.__nx=(w.__nx||[]).concat(el);if(!w.__nxo){w.__nxo=1;io.observe(w)}}else io.observe(el)});
+})();
+</script>
+
+<a href="/nos-maquettes" id="nx-retour" style="position:fixed;left:14px;bottom:14px;z-index:250;background:#121214;color:#F7F5F0;font:700 13px/1 Arial,sans-serif;padding:11px 14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">← Toutes les maquettes Nexa Web</a></body>
+</html>
