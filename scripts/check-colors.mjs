@@ -34,6 +34,18 @@ const GENERATED = new Set([
 /* Répertoires entièrement produits par un générateur lisant les tokens. */
 const GENERATED_DIRS = ['src/assets/logos/', 'public/logos/'];
 
+/* ── LES MAQUETTES NE SONT PAS LE SITE ────────────────────────────────
+   public/maquettes/ contient des sites de commerces FICTIFS : un
+   institut rose poudre, un barbier, une auto-ecole verte. Chacun a sa
+   propre identite, et c'est tout l'interet de la demonstration — on
+   montre qu'on sait faire autre chose que du Nexa.
+   La regle « aucune couleur hors de tokens.css » protege la coherence
+   de NOTRE charte ; l'appliquer a ces pages reviendrait a exiger que
+   tous nos clients adoptent notre palette. Elles sont donc hors de
+   portee du controle, comme les fichiers generes ci-dessus.
+   Releve a l'ajout des maquettes : 738 couleurs, toutes legitimes. */
+const HORS_CHARTE = ['public/maquettes/'];
+
 const PATTERNS = [
   // #rgb / #rrggbb / #rrggbbaa — précédé d'un séparateur, pas d'un mot
   { re: /(?<![\w&])#[0-9a-fA-F]{3}(?![0-9a-fA-F\w])|(?<![\w&])#[0-9a-fA-F]{6}(?![0-9a-fA-F\w])|(?<![\w&])#[0-9a-fA-F]{8}(?![0-9a-fA-F\w])/g, what: 'hex' },
@@ -75,6 +87,7 @@ function walk(dir) {
     const rel = relative(ROOT, p);
     if (rel === TOKENS || GENERATED.has(rel)) continue;
     if (GENERATED_DIRS.some(d => rel.startsWith(d))) continue;
+    if (HORS_CHARTE.some(d => rel.startsWith(d))) continue;
     stripComments(readFileSync(p, 'utf8')).split('\n').forEach((line, i) => {
       if (ALLOW.some(a => a.test(line))) return;
       for (const { re, what } of PATTERNS) {
@@ -91,6 +104,7 @@ if (!hits.length) {
   console.log(`✓ Aucune couleur littérale hors de ${TOKENS}`);
   console.log(`  (générés depuis ce fichier : ${[...GENERATED].join(', ')},`);
   console.log(`   et ${GENERATED_DIRS.join(', ')} — npm run build:assets / build:logos)`);
+  console.log(`   (hors charte, volontairement : ${HORS_CHARTE.join(', ')} — des commerces fictifs, chacun sa palette)`);
   process.exit(0);
 }
 console.error(`✗ ${hits.length} couleur(s) littérale(s) hors de ${TOKENS} :\n`);

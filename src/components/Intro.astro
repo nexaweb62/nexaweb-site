@@ -101,6 +101,24 @@
   function vue(){ try{ return sessionStorage.getItem(CLE) === '1'; }catch(e){ return false; } }
   function marquer(){ try{ sessionStorage.setItem(CLE, '1'); }catch(e){} }
 
+  /* ── REVENIR D'UNE MAQUETTE N'EST PAS ARRIVER SUR LE SITE ─────────
+     Les maquettes s'ouvrent avec target="_blank" et rel="noopener".
+     C'est « noopener » qui pose le probleme : il coupe le lien avec
+     l'onglet d'origine, et le nouvel onglet demarre donc avec un
+     sessionStorage VIERGE. Le drapeau y vaut null. Quand le visiteur
+     clique « Toutes les maquettes Nexa Web », cet onglet revient sur le
+     site, ne trouve pas le drapeau, et rejoue l'intro — alors que la
+     personne est deja chez nous depuis plusieurs minutes.
+     On reconnait donc ce retour a son referrer : meme origine, chemin
+     sous /maquettes/. Ce n'est pas une premiere visite. */
+  function revientDUneMaquette(){
+    try{
+      if(!document.referrer) return false;
+      var r = new URL(document.referrer);
+      return r.origin === location.origin && r.pathname.indexOf('/maquettes/') === 0;
+    }catch(e){ return false; }
+  }
+
   /* ── ÉTAPE 4 : le contenu monte ───────────────────────────────────
      Le titre principal ligne par ligne depuis un masque quand la page
      en fournit (.ln / .li, déjà en place sur l'accueil) ; sinon le
@@ -144,7 +162,10 @@
     return;
   }
 
-  if(!intro || vue()){
+  if(!intro || vue() || revientDUneMaquette()){
+    /* On pose le drapeau au passage : la suite de la navigation dans
+       cet onglet doit se comporter comme une visite deja commencee. */
+    marquer();
     if(intro) intro.remove();
     reveler(0);
     return;

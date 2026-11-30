@@ -54,6 +54,31 @@ const sans = [
 .mq-lien{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:var(--w-bold,700);color:var(--text);text-decoration:none}
 .mq-lien:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){ .mq-lien:hover{text-decoration:underline;text-underline-offset:4px} }
+/* ── LA VISIONNEUSE ── l'image de la carte s'agrandit jusqu'au plein
+   ecran et la maquette s'ouvre dedans, comme les visites 3D le font
+   depuis leur photo. Le lien « Ouvrir la maquette » reste a cote : qui
+   veut un vrai onglet l'a toujours. Aucune couleur ecrite ici. */
+/* :global() EST OBLIGATOIRE ICI. Les styles d'une page Astro sont
+   scopes : le compilateur ajoute un attribut aux elements du gabarit et
+   restreint chaque selecteur a cet attribut. La visionneuse, elle, est
+   fabriquee en JavaScript a l'execution : elle n'a pas cet attribut, et
+   les regles ne l'atteignaient pas. Mesure avant correction : position
+   « static » et z-index « auto » au lieu de fixed/120 — l'en-tete du
+   site (z-index 100) passait donc par-dessus, et le bouton « Fermer »
+   tombait en bas de page. Garde-fou : npm run check:scoped.
+   .mq-ecran reste scopee : elle existe dans le gabarit. */
+:global(.mq-zoom){position:fixed;z-index:200;overflow:hidden;background:var(--surface);
+  border:1px solid var(--border);box-shadow:0 30px 90px rgb(from var(--raw-black-950) r g b / .55)}
+:global(.mq-zoom iframe){position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .45s ease}
+:global(.mq-zoom.pret iframe){opacity:1}
+:global(.mq-zoom img.mq-zoom-ph){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+:global(.mq-zoom.pret img.mq-zoom-ph){opacity:0;transition:opacity .45s ease}
+:global(.mq-zoom-x){position:absolute;top:14px;right:14px;z-index:2;font:inherit;font-size:14px;
+  font-weight:var(--w-bold,700);padding:9px 14px;border:1px solid var(--border-strong);
+  background:var(--surface);color:var(--text);cursor:pointer}
+:global(.mq-zoom-x:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.mq-ecran{cursor:zoom-in}
+@media (prefers-reduced-motion:reduce){ :global(.mq-zoom iframe),:global(.mq-zoom img.mq-zoom-ph){transition:none} }
 .mq-note{margin-top:clamp(48px,6vw,72px);padding:clamp(24px,3vw,40px);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .mq-note p{margin:0;font-size:clamp(18px,1.4vw,22px);font-weight:var(--w-bold,700);max-width:620px}
 @media (max-width:980px){ .mq-grille{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -86,7 +111,7 @@ const sans = [
         <div class="mq-grille">
           {avec.map((m) => (
             <article class="mq-carte">
-              <a class="mq-ecran" href={m.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <a class="mq-ecran" href={m.href} data-nom={m.nom} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <div class="mq-barre"><span></span><span></span><span></span></div>
                 <picture>
                   <source srcset={`/img/realisations/maquette-${m.img}-ordinateur.webp`} type="image/webp" />
@@ -113,7 +138,7 @@ const sans = [
         <div class="mq-grille">
           {sans.map((m) => (
             <article class="mq-carte">
-              <a class="mq-ecran" href={m.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <a class="mq-ecran" href={m.href} data-nom={m.nom} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <div class="mq-barre"><span></span><span></span><span></span></div>
                 <picture>
                   <source srcset={`/img/realisations/maquette-${m.img}-ordinateur.webp`} type="image/webp" />
@@ -142,6 +167,59 @@ const sans = [
 <Footer />
 
 <script is:inline>
+/* L'image de la carte ouvre la maquette en s'agrandissant. Sans
+   JavaScript, le meme element reste un lien ordinaire : on n'enleve
+   rien, on ajoute. */
+(function(){
+  var ouvert=null, calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tr(k,repli){ try{ if(window.nwT){ var v=window.nwT(k); if(v&&v!==k) return v; } }catch(e){} return repli; }
+
+  function fermer(){
+    if(!ouvert) return;
+    var v=ouvert.v; document.body.style.overflow=''; v.remove();
+    if(ouvert.depuis) ouvert.depuis.focus();
+    ouvert=null;
+    document.removeEventListener('keydown', surTouche);
+  }
+  function surTouche(e){ if(e.key==='Escape') fermer(); }
+
+  function ouvrir(lien){
+    if(ouvert) return;
+    var r=lien.getBoundingClientRect(), img=lien.querySelector('img');
+    var v=document.createElement('div');
+    v.className='mq-zoom'; v.setAttribute('role','dialog'); v.setAttribute('aria-modal','true');
+    v.setAttribute('aria-label', lien.getAttribute('data-nom') || 'Maquette');
+    v.innerHTML='<img class="mq-zoom-ph" src="'+(img?(img.currentSrc||img.src):'')+'" alt="">'+
+      '<iframe src="'+lien.getAttribute('href')+'" title="'+(lien.getAttribute('data-nom')||'Maquette')+'" allow="fullscreen"></iframe>'+
+      '<button type="button" class="mq-zoom-x">'+tr('maq-fermer','Fermer')+'</button>';
+    Object.assign(v.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
+    document.body.appendChild(v); document.body.style.overflow='hidden';
+    ouvert={v:v,depuis:lien};
+    v.querySelector('.mq-zoom-x').onclick=fermer;
+    document.addEventListener('keydown', surTouche);
+
+    var fin=function(){
+      Object.assign(v.style,{top:'0',left:'0',width:'100vw',height:'100vh'});
+      v.classList.add('pret');
+      v.querySelector('.mq-zoom-x').focus();
+    };
+    if(calme){ fin(); return; }
+    var a=v.animate(
+      [{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'},
+       {top:'0px',left:'0px',width:innerWidth+'px',height:innerHeight+'px'}],
+      {duration:620,easing:'cubic-bezier(.65,0,.15,1)',fill:'forwards'});
+    a.onfinish=function(){ a.cancel(); fin(); };
+  }
+
+  [].slice.call(document.querySelectorAll('.mq-ecran')).forEach(function(lien){
+    lien.addEventListener('click', function(e){
+      /* Laisser passer les ouvertures volontaires dans un autre onglet. */
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return;
+      e.preventDefault(); ouvrir(lien);
+    });
+  });
+})();
+
 (function(){
   var bt=[].slice.call(document.querySelectorAll('.mq-f')),cats=[].slice.call(document.querySelectorAll('.mq-cat'));
   function voir(f){
