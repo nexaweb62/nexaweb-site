@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VISITE INTERACTIVE - Cabine de soin</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        prune: {
+                            DEFAULT: '#4A2536',
+                            dark: '#1D0D15',
+                            light: '#66344B',
+                        },
+                        creme: {
+                            DEFAULT: '#FAF6F0',
+                            dark: '#EDE3D3',
+                        },
+                        champagne: {
+                            DEFAULT: '#D4B36A',
+                            light: '#E8D19A',
+                            dark: '#B39148',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #160A10;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            user-select: none;
+        }
+
+        /* =====================================================================
+           RENDU PHOTO NATIF 4K PLEINE RÉSOLUTION (ZÉRO PIXELISATION)
+           ===================================================================== */
+        #photo-viewport {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            cursor: grab;
+            background: radial-gradient(circle at center, #381C2A 0%, #14090E 100%);
+        }
+
+        #photo-viewport:active {
+            cursor: grabbing;
+        }
+
+        #photo-stage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        #photo-stage.smooth-glide {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+        }
+
+        /* Image HTML native haute définition sans redimensionnement destructif */
+        #active-photo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+            pointer-events: none;
+            transition: filter 0.55s ease;
+        }
+
+        /* Calque subtil d'éclairage ambiant */
+        #lighting-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            transition: background 0.55s ease, opacity 0.55s ease;
+            mix-blend-mode: soft-light;
+        }
+
+        /* Calque colorimétrique subtil sur le linge de la table */
+        #linen-tint-overlay {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 45% 55% 42% 48%;
+            filter: blur(28px);
+            mix-blend-mode: color;
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        /* =====================================================================
+           ANNEAU DE DÉPLACEMENT AU SOL STYLE STREET VIEW / MATTERPORT (>>)
+           ===================================================================== */
+        .floor-ring-hotspot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 16;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .floor-ring-ellipse {
+            width: 170px;
+            height: 54px;
+            border-radius: 9999px;
+            border: 5px solid rgba(255, 255, 255, 0.92);
+            border-top-color: rgba(255, 255, 255, 0.65);
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 65%, transparent 100%);
+            box-shadow: 0 0 24px rgba(255, 255, 255, 0.45), inset 0 0 14px rgba(255, 255, 255, 0.25);
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: floor-glow 2.8s infinite ease-in-out;
+        }
+
+        .floor-chevrons {
+            position: absolute;
+            bottom: -11px;
+            background: rgba(32, 16, 24, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 1px 10px;
+            border-radius: 999px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        .floor-ring-hotspot:hover .floor-ring-ellipse {
+            transform: scale(1.1);
+            border-color: #E8D19A;
+            box-shadow: 0 0 32px rgba(232, 209, 154, 0.85), inset 0 0 18px rgba(232, 209, 154, 0.35);
+            animation: none;
+        }
+
+        .floor-ring-hotspot:hover .floor-chevrons {
+            transform: translateY(-3px) scale(1.12);
+            color: #E8D19A;
+        }
+
+        .floor-label-pill {
+            margin-top: 14px;
+            background: rgba(26, 12, 19, 0.88);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 179, 106, 0.55);
+            color: #FAF6F0;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: all 0.2s ease;
+            pointer-events: none;
+        }
+
+        .floor-ring-hotspot:hover .floor-label-pill {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes floor-glow {
+            0%, 100% { opacity: 0.88; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        /* =====================================================================
+           FLÈCHE DIRECTIONNELLE LATÉRALE (< / >)
+           ===================================================================== */
+        .side-arrow-hotspot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 17;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: rgba(29, 13, 21, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .side-arrow-hotspot:hover {
+            background: rgba(212, 179, 106, 0.94);
+            color: #1D0D15;
+            border-color: #FFFFFF;
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+
+        /* =====================================================================
+           BULLE D'APERÇU PHOTO CIRCULAIRE (« CLIQUEZ POUR VOIR DE PLUS PRÈS »)
+           ===================================================================== */
+        .preview-bubble-hotspot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 21;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .preview-bubble-tag {
+            background: rgba(250, 246, 240, 0.95);
+            color: #1D0D15;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            margin-bottom: 6px;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .preview-bubble-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 9999px;
+            border: 2.5px solid #FFFFFF;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(212, 179, 106, 0.45);
+            position: relative;
+            background: #2A181E;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        }
+
+        .preview-bubble-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-bubble-pointer {
+            width: 10px;
+            height: 10px;
+            background: #FFFFFF;
+            transform: rotate(45deg);
+            margin-top: -6px;
+            box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-bubble-hotspot:hover .preview-bubble-circle {
+            transform: scale(1.14);
+            border-color: #E8D19A;
+        }
+
+        .preview-bubble-hotspot:hover .preview-bubble-tag {
+            background: #E8D19A;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================================================
+           POINTS INTERACTIFS (+) SUR LES MEUBLES & OBJETS
+           ===================================================================== */
+        .object-plus-hotspot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        .plus-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            background: rgba(29, 13, 21, 0.48);
+            backdrop-filter: blur(6px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(255, 255, 255, 0.65);
+            animation: pulse-plus 2.5s infinite;
+            transition: all 0.22s ease;
+        }
+
+        .object-plus-hotspot:hover .plus-circle,
+        .object-plus-hotspot.active .plus-circle {
+            background: #D4B36A;
+            color: #1D0D15;
+            border-color: #FAF6F0;
+            transform: scale(1.18);
+            animation: none;
+        }
+
+        @keyframes pulse-plus {
+            0% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(255, 255, 255, 0.65); }
+            70% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 11px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        /* =====================================================================
+           INFO-BULLE FLOTTANTE DORÉE / GLASS
+           ===================================================================== */
+        .gold-callout-box {
+            position: absolute;
+            z-index: 25;
+            background: rgba(68, 49, 34, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(232, 209, 154, 0.85);
+            border-radius: 14px;
+            padding: 12px 15px;
+            min-width: 235px;
+            max-width: 265px;
+            color: #FAF6F0;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            transform: translate(-35%, -132%);
+            animation: pop-callout 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gold-callout-box::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -26px;
+            width: 1.5px;
+            height: 26px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+        }
+
+        .gold-callout-dot {
+            position: absolute;
+            left: 50%;
+            bottom: -31px;
+            transform: translateX(-50%);
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            border: 1.5px solid #FFFFFF;
+            background: rgba(212, 179, 106, 0.7);
+        }
+
+        @keyframes pop-callout {
+            from { opacity: 0; transform: translate(-35%, -122%) scale(0.94); }
+            to { opacity: 1; transform: translate(-35%, -132%) scale(1); }
+        }
+
+        /* =====================================================================
+           PANNEAUX GLASSMORPHISM & BOUTONS DORÉS
+           ===================================================================== */
+        .panel-glass {
+            background: rgba(42, 21, 32, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .gold-gradient-btn {
+            background: linear-gradient(135deg, #D9BA73 0%, #B38E42 100%);
+            color: #1D0D15;
+            box-shadow: 0 6px 20px rgba(179, 142, 66, 0.4);
+        }
+
+        .gold-gradient-btn:hover {
+            background: linear-gradient(135deg, #E6CA88 0%, #C29C4E 100%);
+            transform: translateY(-1px);
+        }
+
+        .dropzone-active {
+            border-color: #E8D19A !important;
+            background: rgba(212, 179, 106, 0.25) !important;
+        }
+            #hd-loader-banner{display:none!important}
+        #btn-panneau{display:none}
+        @media (max-width:640px){
+            #plan-box{display:none}
+            #panneau{display:none;top:64px;max-height:calc(100vh - 190px);overflow:auto}
+            #panneau.ouvert{display:flex}
+            #btn-panneau{display:block;position:fixed;top:16px;left:16px;z-index:31;background:rgba(42,21,32,.85);color:#FAF6F0;border:1px solid rgba(212,179,106,.6);padding:10px 14px;font-size:12px;font-weight:600;letter-spacing:.04em}
+        }
+        #btn-retour{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:40;background:#FAF6F0;color:#1D0D15;border:0;padding:11px 18px;font:600 13px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+        #btn-retour:hover{background:#E8D19A}
+        @media (max-width:640px){#btn-retour{left:auto;right:16px;transform:none;top:auto;bottom:118px}}
+    </style>
+</head>
+<body class="text-creme antialiased">
+
+    <!-- Inputs fichiers cachés pour importer les 3 photos HD d'un seul coup -->
+    <input type="file" id="hd-files-input" accept="image/*" multiple class="hidden" onchange="handleFilesSelected(this.files)">
+
+    <!-- =======================================================================
+         BANDEAU D'IMPORTATION AUTOMATIQUE (SI L'APERÇU BLOQUE LE DISQUE LOCAL)
+         ======================================================================= -->
+    <div id="hd-loader-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-40 hidden">
+        <div id="dropzone-box" onclick="document.getElementById('hd-files-input').click()" class="panel-glass hover:border-champagne transition-all cursor-pointer rounded-2xl px-4 py-3 flex items-center gap-3.5 shadow-2xl border border-champagne/70">
+            <div class="w-10 h-10 rounded-xl bg-champagne/20 border border-champagne/50 flex items-center justify-center text-champagne shrink-0">
+                <i class="fa-solid fa-images text-base"></i>
+            </div>
+            <div class="text-left">
+                <div class="text-xs font-semibold text-creme flex items-center gap-2">
+                    <span>Sélectionnez vos 3 photos HD</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-champagne text-prune-dark font-bold">4K NATIF</span>
+                </div>
+                <div class="text-[10px] text-creme/80 mt-0.5">
+                    Glissez <code class="text-champagne-light">Gemini_Generated_Image_n0oposn0oposn0op.jpg</code>, <code class="text-champagne-light">(1).jpg</code> et <code class="text-champagne-light">(2).jpg</code> ici (tri automatique)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         1. SCÈNE PHOTOGRAPHIQUE 4K PLEINE RÉSOLUTION (PAN & ZOOM GPU)
+         ======================================================================= -->
+    <main id="photo-viewport">
+        <div id="photo-stage">
+            <!-- Photographie native haute définition sans compression -->
+            <img id="active-photo" src="VUE%201.jpg" alt="Cabine de soin" draggable="false">
+
+            <!-- Voile colorimétrique subtil sur le linge -->
+            <div id="linen-tint-overlay"></div>
+
+            <!-- Calque d'ambiance lumineuse -->
+            <div id="lighting-overlay"></div>
+
+            <!-- Anneaux au sol (>>), flèches (< / >), bulles aperçu et boutons (+) -->
+            <div id="hotspots-layer" class="absolute inset-0"></div>
+
+            <!-- Info-bulle flottante dorée (Table de massage / Objets) -->
+            <div id="gold-callout" class="gold-callout-box hidden">
+                <div class="flex items-start justify-between gap-2 mb-1">
+                    <h4 id="callout-title" class="text-xs font-bold text-creme">Table de massage -</h4>
+                    <button onclick="closeCallout()" class="text-creme/60 hover:text-creme text-xs leading-none">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <p id="callout-desc" class="text-[11px] text-creme/85 leading-snug mb-2">Personnalisez votre expérience.</p>
+                <div class="text-[11px] font-medium text-champagne-light border-t border-white/15 pt-1.5 flex items-center justify-between gap-2">
+                    <span id="callout-status">Linge : Crème</span>
+                    <button id="callout-btn" class="underline hover:text-white text-[10px]">Modifier</button>
+                </div>
+                <div class="gold-callout-dot"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notifications Toast -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2"></div>
+
+    <!-- =======================================================================
+         2. PANNEAU GAUCHE : VISITE INTERACTIVE - CABINE DE SOIN
+         ======================================================================= -->
+    <button id="btn-retour" type="button" onclick="retourSite()">&larr; Retour au site</button>
+    <script>
+        function retourSite(){
+            if (window.parent !== window) { window.parent.postMessage('fermer-visite', '*'); }
+            else if (history.length > 1) { history.back(); }
+            else { location.href = '../institut-ambre.html'; }
+        }
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') retourSite(); });
+    </script>
+    <button id="btn-panneau" type="button" onclick="var p=document.getElementById('panneau');p.classList.toggle('ouvert');this.textContent=p.classList.contains('ouvert')?'Masquer':'Personnaliser le soin'">Personnaliser le soin</button>
+    <aside id="panneau" class="fixed top-4 left-4 w-[265px] sm:w-[285px] panel-glass rounded-2xl p-5 z-30 flex flex-col gap-4">
+        <!-- En-tête -->
+        <div>
+            <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-creme/85">VISITE INTERACTIVE -</div>
+            <h1 class="text-xl font-medium text-creme leading-snug mt-0.5">Cabine de soin</h1>
+            <p id="panel-view-subtitle" class="text-xs text-champagne-light/90 mt-0.5">Vue 1/3 — Vue d’ensemble</p>
+        </div>
+
+        <!-- 1. Choisir le Soin -->
+        <div class="space-y-2">
+            <h2 class="text-xs font-semibold text-creme/95">1. Choisir le Soin</h2>
+            <div id="ui-treatments" class="space-y-1.5"></div>
+        </div>
+
+        <!-- 2. Couleur du Linge -->
+        <div class="space-y-2">
+            <h2 class="text-xs font-semibold text-creme/95">2. Couleur du Linge</h2>
+            <div id="ui-linens" class="flex items-center gap-4 pt-0.5"></div>
+        </div>
+
+        <!-- 3. Ambiance Lumineuse -->
+        <div class="space-y-2">
+            <h2 class="text-xs font-semibold text-creme/95">3. Ambiance Lumineuse</h2>
+            <div id="ui-lighting" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Bouton Doré Réserver -->
+        <button onclick="openBookingModal()" class="w-full py-2.5 px-4 mt-1 rounded-full gold-gradient-btn font-semibold text-xs tracking-wide transition-all cursor-pointer">
+            Réserver ce soin
+        </button>
+
+    </aside>
+
+    <!-- =======================================================================
+         3. HAUT DROITE : CARTE / PLAN AVEC CÔNE DE VISION ROTATIF EN TEMPS RÉEL
+         ======================================================================= -->
+    <div id="plan-box" class="fixed top-20 right-4 z-30 panel-glass rounded-2xl p-3.5 w-44 sm:w-48">
+        <div class="text-center text-xs font-medium text-creme/90 mb-2">Carte / Plan</div>
+
+        <svg viewBox="0 0 200 145" class="w-full h-auto">
+            <!-- Contour architectural de la pièce -->
+            <path d="M 18 14 L 182 14 L 182 128 L 88 128 L 88 116 L 62 128 L 52 128 L 18 96 Z"
+                  fill="rgba(255,255,255,0.03)" stroke="#FAF6F0" stroke-width="2.2" stroke-linejoin="round"/>
+
+            <!-- Arc d'ouverture de porte en bas -->
+            <path d="M 62 128 A 26 26 0 0 1 88 116" fill="none" stroke="#FAF6F0" stroke-width="1.2" stroke-opacity="0.7"/>
+
+            <!-- Cône de vision doré qui tourne selon l'angle horizontal de la caméra -->
+            <g id="map-fov-cone" transform="translate(88, 96) rotate(-42)">
+                <defs>
+                    <linearGradient id="coneGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#E8D19A" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#D4B36A" stop-opacity="0.08"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 0 0 L 66 -34 A 74 74 0 0 1 66 34 Z" fill="url(#coneGrad)"/>
+            </g>
+
+            <!-- Point Vue 1 : Entrée bas-gauche (1. Vue d'ensemble) -->
+            <g class="cursor-pointer" onclick="switchView(0)">
+                <title>1. Vue d’ensemble</title>
+                <circle id="plan-node-0" cx="88" cy="96" r="6" fill="#FFFFFF" stroke="#1D0D15" stroke-width="1.5"/>
+            </g>
+
+            <!-- Point Vue 2 : Mur gauche (2. Console & Miroir) -->
+            <g class="cursor-pointer" onclick="switchView(1)">
+                <title>2. Console & Miroir</title>
+                <circle id="plan-node-1" cx="42" cy="54" r="5" fill="#FFFFFF" fill-opacity="0.8" stroke="#1D0D15" stroke-width="1.2"/>
+            </g>
+
+            <!-- Point Vue 3 : Coin droit (3. Coin Détente) -->
+            <g class="cursor-pointer" onclick="switchView(2)">
+                <title>3. Coin Détente</title>
+                <circle id="plan-node-2" cx="154" cy="64" r="5" fill="#FFFFFF" fill-opacity="0.8" stroke="#1D0D15" stroke-width="1.2"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- =======================================================================
+         4. BARRE INFÉRIEURE : 3 VIGNETTES + BOUSSOLE + VUE 360° + ZOOM +/-
+         ======================================================================= -->
+    <footer class="fixed bottom-4 left-4 right-4 z-30 flex items-end justify-between pointer-events-none">
+        <!-- Espace gauche pour équilibrer le centrage des vignettes -->
+        <div class="hidden lg:block w-48"></div>
+
+        <!-- Les 3 vignettes centrées en bas -->
+        <div id="bottom-thumbnails" class="mx-auto flex items-end gap-3 pointer-events-auto overflow-x-auto max-w-[70vw] pb-0.5">
+            <!-- Généré dynamiquement -->
+        </div>
+
+        <!-- Contrôles bas droite : Boussole, Vue 360°, Zoom +/- -->
+        <div class="flex items-end gap-2.5 pointer-events-auto">
+            <!-- Boussole N/E/S/W -->
+            <div class="w-11 h-11 rounded-full panel-glass relative flex items-center justify-center shadow-lg" title="Orientation du regard">
+                <span class="absolute top-1 text-[8px] font-bold text-creme/90">N</span>
+                <span class="absolute bottom-1 text-[8px] font-bold text-creme/70">S</span>
+                <span class="absolute left-1.5 text-[8px] font-bold text-creme/70">W</span>
+                <span class="absolute right-1.5 text-[8px] font-bold text-creme/70">E</span>
+                <div id="compass-needle" class="w-1.5 h-6 relative transition-transform duration-150">
+                    <div class="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-b-[11px] border-b-red-500 mx-auto"></div>
+                    <div class="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[11px] border-t-white/85 mx-auto"></div>
+                </div>
+            </div>
+
+            <!-- Bouton Vue 360° -->
+            <button id="btn-360" onclick="toggleAutoPan()" class="panel-glass hover:border-champagne rounded-xl px-3 py-2 flex flex-col items-center justify-center text-creme transition-all">
+                <span class="text-[10px] font-semibold leading-tight">Vue</span>
+                <span class="text-[10px] font-semibold leading-tight">360°</span>
+                <i class="fa-solid fa-rotate text-[10px] text-champagne mt-0.5"></i>
+            </button>
+
+            <!-- Boutons Zoom + / - -->
+            <div class="panel-glass rounded-xl flex flex-col overflow-hidden">
+                <button onclick="zoomBy(0.2)" class="w-9 h-9 flex items-center justify-center text-creme hover:text-champagne hover:bg-white/10 text-sm transition-colors" title="Zoomer">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="h-[1px] bg-white/15"></div>
+                <button onclick="zoomBy(-0.2)" class="w-9 h-9 flex items-center justify-center text-creme hover:text-champagne hover:bg-white/10 text-sm transition-colors" title="Dézoomer">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =======================================================================
+         5. MODALE DE RÉSERVATION
+         ======================================================================= -->
+    <div id="booking-modal" class="fixed inset-0 z-50 bg-prune-dark/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-[#FAF6F0] text-prune-dark rounded-3xl max-w-md w-full p-6 relative border border-champagne/60 shadow-2xl">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-prune/10 hover:bg-prune hover:text-creme flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <div id="booking-form-wrap">
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-champagne-dark">L’Écrin Prune & Or</span>
+                <h3 class="font-serif text-3xl font-bold text-prune mt-0.5 mb-1">Réserver votre soin</h3>
+                <p class="text-xs text-prune/75 mb-4">Votre cabine sera préparée selon votre configuration :</p>
+
+                <div class="bg-prune/5 rounded-2xl p-3.5 mb-4 border border-prune/10 text-xs space-y-1.5">
+                    <div class="flex justify-between">
+                        <span class="text-prune/70">Soin choisi :</span>
+                        <span id="recap-soin" class="font-bold text-prune">Massage Californien</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-prune/70">Couleur du linge :</span>
+                        <span id="recap-linge" class="font-semibold text-prune">Crème</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-prune/70">Ambiance lumineuse :</span>
+                        <span id="recap-lumiere" class="font-semibold text-prune">Lumière Tamisée</span>
+                    </div>
+                    <div class="flex justify-between border-t border-prune/10 pt-1.5 mt-1.5">
+                        <span class="font-semibold text-prune">Tarif séance :</span>
+                        <span id="recap-prix" class="font-serif text-xl font-bold text-prune">85 €</span>
+                    </div>
+                </div>
+
+                <form onsubmit="submitBooking(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-prune mb-1">Votre nom</label>
+                        <input type="text" required placeholder="Camille Laurent" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-prune/20 text-sm focus:outline-none focus:border-champagne-dark">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-prune mb-1">Date souhaitée</label>
+                            <input type="date" id="booking-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-prune/20 text-sm focus:outline-none focus:border-champagne-dark">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-prune mb-1">Créneau</label>
+                            <select class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-prune/20 text-sm focus:outline-none focus:border-champagne-dark">
+                                <option>10h00</option>
+                                <option selected>14h30</option>
+                                <option>17h00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 mt-1 rounded-full gold-gradient-btn font-bold text-sm transition-all cursor-pointer">
+                        Confirmer la réservation
+                    </button>
+                </form>
+            </div>
+
+            <div id="booking-ok-wrap" class="hidden text-center py-6">
+                <div class="w-14 h-14 rounded-full bg-champagne/25 text-champagne-dark flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-serif text-3xl font-bold text-prune mb-2">Réservation Confirmée</h3>
+                <p class="text-xs text-prune/80 leading-relaxed mb-5">
+                    Nous avons bien enregistré votre rituel sur-mesure en cabine.
+                </p>
+                <button onclick="closeBookingModal()" class="px-6 py-2.5 rounded-full bg-prune text-creme text-xs font-semibold">
+                    Retourner à la visite
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. MAPPING EXACT DES 3 PHOTOS HD :
+         *    - Vue 1 : Gemini_Generated_Image_n0oposn0oposn0op.jpg (Vue d'ensemble)
+         *    - Vue 2 : Gemini_Generated_Image_n0oposn0oposn0op (1).jpg (Console & Miroir)
+         *    - Vue 3 : Gemini_Generated_Image_n0oposn0oposn0op (2).jpg (Coin Détente)
+         * ============================================================================
+         */
+        const VIEWS = [
+            {
+                id: 0,
+                label: '1. Vue d’ensemble',
+                subtitle: 'Vue 1/3 — Vue d’ensemble',
+                candidates: [
+                    'VUE%201.jpg',
+                    'vue1.jpg',
+                    'Gemini_Generated_Image_n0oposn0oposn0op.jpg',
+                    'vue1.jpeg',
+                    'Gemini_Generated_Image.jpeg'
+                ],
+                candidateIdx: 0,
+                currentSrc: 'VUE%201.jpg',
+                isCustomBlob: false,
+                baseAngle: -42,
+                planCoords: { x: 88, y: 96 },
+                linenArea: { left: '23%', top: '57%', width: '50%', height: '38%' },
+                floorRing: { x: 49, y: 76, targetView: 1, label: 'Avancer vers Console & Miroir' },
+                sideArrows: [
+                    { x: 15, y: 54, dir: 'left', targetView: 1, label: '2. Console & Miroir' },
+                    { x: 85, y: 54, dir: 'right', targetView: 2, label: '3. Coin Détente' }
+                ],
+                previewBubbles: [
+                    {
+                        x: 34.5,
+                        y: 47,
+                        targetView: 1,
+                        tag: 'Cliquez pour voir de plus près'
+                    },
+                    {
+                        x: 74,
+                        y: 41,
+                        targetView: 2,
+                        tag: 'Coin Détente'
+                    }
+                ],
+                plusHotspots: [
+                    {
+                        id: 'table-main',
+                        x: 52,
+                        y: 61,
+                        title: 'Table de massage -',
+                        desc: 'Personnalisez votre expérience.',
+                        getStatus: () => `Linge : ${getLinen().name}`,
+                        defaultOpen: true
+                    },
+                    {
+                        id: 'curtain-main',
+                        x: 64,
+                        y: 35,
+                        title: 'Rideau d’alcôve en lin',
+                        desc: 'Isolation acoustique et intimité totale durant votre rituel.',
+                        getStatus: () => 'Tissu : Lin naturel épais'
+                    }
+                ]
+            },
+            {
+                id: 1,
+                label: '2. Console & Miroir',
+                subtitle: 'Vue 2/3 — Console & Miroir',
+                candidates: [
+                    'VUE%202.jpg',
+                    'vue2.jpg',
+                    'Gemini_Generated_Image_n0oposn0oposn0op (1).jpg',
+                    'vue2.jpeg',
+                    'Gemini_Generated_Image (2).jpeg'
+                ],
+                candidateIdx: 0,
+                currentSrc: 'VUE%202.jpg',
+                isCustomBlob: false,
+                baseAngle: -135,
+                planCoords: { x: 42, y: 54 },
+                linenArea: null,
+                floorRing: { x: 52, y: 86, targetView: 0, label: 'Retourner à la Vue d’ensemble' },
+                sideArrows: [
+                    { x: 14, y: 54, dir: 'left', targetView: 0, label: '1. Vue d’ensemble' },
+                    { x: 86, y: 54, dir: 'right', targetView: 2, label: '3. Coin Détente' }
+                ],
+                previewBubbles: [
+                    {
+                        x: 84,
+                        y: 78,
+                        targetView: 0,
+                        tag: 'Retour Vue d’ensemble'
+                    }
+                ],
+                plusHotspots: [
+                    {
+                        id: 'mirror-gold',
+                        x: 40,
+                        y: 23,
+                        title: 'Miroir Octogonal Doré',
+                        desc: 'Cadre en laiton brossé biseauté reflétant la lumière douce.',
+                        getStatus: () => `Éclairage : ${getLighting().name}`
+                    },
+                    {
+                        id: 'amber-bottles',
+                        x: 38,
+                        y: 70,
+                        title: 'Flacons & Élixir Ambré',
+                        desc: 'Huiles botaniques bio pressées à froid et serviettes chaudes.',
+                        getStatus: () => `Soin : ${getTreatment().name}`
+                    },
+                    {
+                        id: 'lamp-gold',
+                        x: 74.5,
+                        y: 53,
+                        title: 'Lampe d’appoint Dorée',
+                        desc: 'Abat-jour lin diffusant un halo apaisant sur la console.',
+                        getStatus: () => `Ambiance : ${getLighting().name}`
+                    }
+                ]
+            },
+            {
+                id: 2,
+                label: '3. Coin Détente',
+                subtitle: 'Vue 3/3 — Coin Détente',
+                candidates: [
+                    'VUE%203.jpg',
+                    'vue3.jpg',
+                    'Gemini_Generated_Image_n0oposn0oposn0op (2).jpg',
+                    'vue3.jpeg',
+                    'Gemini_Generated_Image (1).jpeg'
+                ],
+                candidateIdx: 0,
+                currentSrc: 'VUE%203.jpg',
+                isCustomBlob: false,
+                baseAngle: 32,
+                planCoords: { x: 154, y: 64 },
+                linenArea: { left: '3%', top: '61%', width: '46%', height: '37%' },
+                floorRing: { x: 52, y: 84, targetView: 0, label: 'Retourner à la Vue d’ensemble' },
+                sideArrows: [
+                    { x: 14, y: 54, dir: 'left', targetView: 1, label: '2. Console & Miroir' },
+                    { x: 86, y: 54, dir: 'right', targetView: 0, label: '1. Vue d’ensemble' }
+                ],
+                previewBubbles: [
+                    {
+                        x: 11,
+                        y: 47,
+                        targetView: 1,
+                        tag: 'Voir Console & Miroir'
+                    }
+                ],
+                plusHotspots: [
+                    {
+                        id: 'armchair-lounge',
+                        x: 58,
+                        y: 66,
+                        title: 'Fauteuil Détente & Plaid',
+                        desc: 'Espace d’accueil et dégustation de tisane bio après le soin.',
+                        getStatus: () => `Linge : ${getLinen().name}`
+                    },
+                    {
+                        id: 'oak-shelves',
+                        x: 86,
+                        y: 66,
+                        title: 'Étagère Chêne & Bougies',
+                        desc: 'Bougies végétales parfumées, paniers tressés et flacons.',
+                        getStatus: () => `Ambiance : ${getLighting().name}`
+                    },
+                    {
+                        id: 'table-angle3',
+                        x: 28,
+                        y: 67,
+                        title: 'Table de massage -',
+                        desc: 'Matelas chauffant à mémoire de forme et linge en lin lavé.',
+                        getStatus: () => `Soin : ${getTreatment().name}`
+                    }
+                ]
+            }
+        ];
+
+        const TREATMENTS = [
+            { id: 'californien', name: 'Massage Californien', duration: '60 min', price: 85 },
+            { id: 'visage', name: 'Soin Visage Éclat', duration: '50 min', price: 75 },
+            { id: 'pierres', name: 'Pierres Chaudes', duration: '75 min', price: 105 }
+        ];
+
+        const LINENS = [
+            { id: 'creme', name: 'Crème', swatch: '#EFE2C6', tint: 'transparent', opacity: 0 },
+            { id: 'blanc', name: 'Blanc Pur', swatch: '#FFFFFF', tint: '#FFFFFF', opacity: 0.25 },
+            { id: 'rose', name: 'Rose Poudré', swatch: '#E2B4B8', tint: '#E8A8B0', opacity: 0.36 }
+        ];
+
+        const LIGHTINGS = [
+            {
+                id: 'tame',
+                name: 'Lumière Tamisée',
+                filter: 'brightness(1.0) contrast(1.02) saturate(1.02)',
+                overlay: 'radial-gradient(circle at 50% 45%, rgba(255, 224, 180, 0.08) 0%, rgba(25, 10, 18, 0.16) 100%)'
+            },
+            {
+                id: 'jour',
+                name: 'Lumière Douce Jour',
+                filter: 'brightness(1.12) contrast(1.01) saturate(1.04) hue-rotate(-3deg)',
+                overlay: 'radial-gradient(circle at 50% 35%, rgba(255, 250, 240, 0.22) 0%, rgba(235, 242, 255, 0.08) 100%)'
+            },
+            {
+                id: 'bougie',
+                name: 'Ambiance Bougie',
+                filter: 'brightness(0.84) contrast(1.08) saturate(1.16) sepia(0.14)',
+                overlay: 'radial-gradient(circle at 65% 60%, rgba(255, 168, 76, 0.26) 0%, rgba(18, 6, 12, 0.45) 100%)'
+            }
+        ];
+
+        // État global
+        let state = {
+            currentViewIdx: 0,
+            treatment: 'californien',
+            linen: 'creme',
+            lighting: 'tame',
+            panX: 0,
+            panY: 0,
+            zoom: 1.08,
+            isDragging: false,
+            startX: 0,
+            startY: 0,
+            hasMoved: false,
+            autoPan: false,
+            autoPanDir: 1,
+            activeHotspotId: 'table-main',
+            loadedViewsCount: 0
+        };
+
+        const viewport = document.getElementById('photo-viewport');
+        const stage = document.getElementById('photo-stage');
+        const activePhoto = document.getElementById('active-photo');
+        const hotspotsLayer = document.getElementById('hotspots-layer');
+        const goldCallout = document.getElementById('gold-callout');
+
+        function getTreatment() { return TREATMENTS.find(t => t.id === state.treatment); }
+        function getLinen() { return LINENS.find(l => l.id === state.linen); }
+        function getLighting() { return LIGHTINGS.find(l => l.id === state.lighting); }
+        function getView() { return VIEWS[state.currentViewIdx]; }
+
+        /**
+         * ============================================================================
+         * 2. GESTION DU CHARGEMENT DES 3 PHOTOS HD + TRI AUTOMATIQUE PAR NOM DE FICHIER
+         * ============================================================================
+         */
+        activePhoto.addEventListener('load', () => {
+            document.getElementById('hd-loader-banner').classList.add('hidden');
+            layoutStage();
+        });
+
+        activePhoto.addEventListener('error', () => {
+            const view = getView();
+            if (!view.isCustomBlob && view.candidateIdx + 1 < view.candidates.length) {
+                view.candidateIdx++;
+                view.currentSrc = view.candidates[view.candidateIdx];
+                activePhoto.src = view.currentSrc;
+                renderThumbnails();
+                renderHotspots();
+            } else if (!view.isCustomBlob) {
+                document.getElementById('hd-loader-banner').classList.remove('hidden');
+            }
+        });
+
+        function handleFilesSelected(fileList) {
+            const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+
+            // Attribution intelligente basée sur les noms exacts de l'utilisateur
+            const remaining = [];
+            const assigned = [false, false, false];
+
+            files.forEach(file => {
+                const name = file.name.toLowerCase();
+                if ((name.includes('(1)') || name.includes('vue2') || name.includes('console') || name.includes('miroir')) && !assigned[1]) {
+                    assignBlobToView(1, file);
+                    assigned[1] = true;
+                } else if ((name.includes('(2)') || name.includes('vue3') || name.includes('detente') || name.includes('détente')) && !assigned[2]) {
+                    assignBlobToView(2, file);
+                    assigned[2] = true;
+                } else if ((name.includes('n0oposn0oposn0op.jpg') || name.includes('vue1') || name.includes('ensemble')) && !assigned[0]) {
+                    assignBlobToView(0, file);
+                    assigned[0] = true;
+                } else {
+                    remaining.push(file);
+                }
+            });
+
+            // Trier les fichiers restants par ordre alphabétique naturel et combler les emplacements libres
+            remaining.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+            remaining.forEach(file => {
+                const nextSlot = assigned.findIndex(v => !v);
+                if (nextSlot !== -1) {
+                    assignBlobToView(nextSlot, file);
+                    assigned[nextSlot] = true;
+                }
+            });
+
+            const loadedTotal = VIEWS.filter(v => v.isCustomBlob).length;
+            document.getElementById('hd-loader-banner').classList.add('hidden');
+            document.getElementById('hd-status-text').textContent = `${loadedTotal}/3 photos 4K actives`;
+
+            activePhoto.src = getView().currentSrc;
+            renderThumbnails();
+            renderHotspots();
+            showToast(`${loadedTotal} photo(s) 4K chargée(s) dans l’ordre exact`);
+        }
+
+        function assignBlobToView(viewIdx, file) {
+            const url = URL.createObjectURL(file);
+            VIEWS[viewIdx].currentSrc = url;
+            VIEWS[viewIdx].isCustomBlob = true;
+        }
+
+        // Permet d'inverser en 1 clic Vue 2 (Console) et Vue 3 (Coin Détente)
+        function swapViews1And2() {
+            const tempSrc = VIEWS[1].currentSrc;
+            const tempBlob = VIEWS[1].isCustomBlob;
+            const tempCand = VIEWS[1].candidates;
+            const tempIdx = VIEWS[1].candidateIdx;
+
+            VIEWS[1].currentSrc = VIEWS[2].currentSrc;
+            VIEWS[1].isCustomBlob = VIEWS[2].isCustomBlob;
+            VIEWS[1].candidates = VIEWS[2].candidates;
+            VIEWS[1].candidateIdx = VIEWS[2].candidateIdx;
+
+            VIEWS[2].currentSrc = tempSrc;
+            VIEWS[2].isCustomBlob = tempBlob;
+            VIEWS[2].candidates = tempCand;
+            VIEWS[2].candidateIdx = tempIdx;
+
+            activePhoto.src = getView().currentSrc;
+            renderThumbnails();
+            renderHotspots();
+            showToast('Photos des Vues 2 et 3 inversées');
+        }
+
+        // Glisser-déposer global sur toute la fenêtre
+        window.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            document.getElementById('hd-loader-banner').classList.remove('hidden');
+            document.getElementById('dropzone-box').classList.add('dropzone-active');
+        });
+        window.addEventListener('dragleave', (e) => {
+            if (!e.relatedTarget) {
+                document.getElementById('dropzone-box').classList.remove('dropzone-active');
+            }
+        });
+        window.addEventListener('drop', (e) => {
+            e.preventDefault();
+            document.getElementById('dropzone-box').classList.remove('dropzone-active');
+            if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+                handleFilesSelected(e.dataTransfer.files);
+            }
+        });
+
+        /**
+         * ============================================================================
+         * 3. DIMENSIONNEMENT, PAN & ZOOM FLUIDE PLEINE RÉSOLUTION
+         * ============================================================================
+         */
+        function layoutStage() {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const ratio = (activePhoto.naturalWidth && activePhoto.naturalHeight)
+                ? (activePhoto.naturalWidth / activePhoto.naturalHeight)
+                : (16 / 9);
+
+            let stageW, stageH;
+            if (vw / vh > ratio) {
+                stageW = vw * 1.12;
+                stageH = stageW / ratio;
+            } else {
+                stageH = vh * 1.12;
+                stageW = stageH * ratio;
+            }
+
+            stage.style.width = `${stageW}px`;
+            stage.style.height = `${stageH}px`;
+            clampPan();
+            applyStageTransform();
+        }
+
+        function clampPan() {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const stageW = parseFloat(stage.style.width) || vw;
+            const stageH = parseFloat(stage.style.height) || vh;
+
+            const maxPanX = Math.max(0, (stageW * state.zoom - vw) / 2);
+            const maxPanY = Math.max(0, (stageH * state.zoom - vh) / 2);
+
+            state.panX = Math.max(-maxPanX, Math.min(maxPanX, state.panX));
+            state.panY = Math.max(-maxPanY, Math.min(maxPanY, state.panY));
+        }
+
+        function applyStageTransform() {
+            stage.style.transform = `translate(calc(-50% + ${state.panX}px), calc(-50% + ${state.panY}px)) scale(${state.zoom})`;
+            updateMapConeAndCompass();
+        }
+
+        function updateMapConeAndCompass() {
+            const view = getView();
+            const stageW = parseFloat(stage.style.width) || window.innerWidth;
+            const normX = -state.panX / (stageW * 0.45);
+            const headingDeg = view.baseAngle + normX * 48;
+
+            const cone = document.getElementById('map-fov-cone');
+            if (cone) {
+                cone.setAttribute('transform', `translate(${view.planCoords.x}, ${view.planCoords.y}) rotate(${headingDeg.toFixed(1)})`);
+            }
+
+            const needle = document.getElementById('compass-needle');
+            if (needle) {
+                needle.style.transform = `rotate(${(headingDeg + 42).toFixed(1)}deg)`;
+            }
+        }
+
+        // Glisser-déposer pour regarder autour
+        viewport.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.floor-ring-hotspot, .side-arrow-hotspot, .preview-bubble-hotspot, .object-plus-hotspot, .gold-callout-box')) return;
+            state.isDragging = true;
+            state.hasMoved = false;
+            state.startX = e.clientX - state.panX;
+            state.startY = e.clientY - state.panY;
+            stage.classList.remove('smooth-glide');
+
+            if (state.autoPan) {
+                state.autoPan = false;
+                document.getElementById('btn-360').classList.remove('border-champagne', 'bg-champagne/20');
+            }
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!state.isDragging) return;
+            const nx = e.clientX - state.startX;
+            const ny = e.clientY - state.startY;
+            if (Math.hypot(nx - state.panX, ny - state.panY) > 4) state.hasMoved = true;
+            state.panX = nx;
+            state.panY = ny;
+            clampPan();
+            applyStageTransform();
+        });
+
+        window.addEventListener('pointerup', () => {
+            state.isDragging = false;
+        });
+
+        viewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            zoomBy(e.deltaY < 0 ? 0.14 : -0.14);
+        }, { passive: false });
+
+        function zoomBy(delta) {
+            stage.classList.add('smooth-glide');
+            state.zoom = Math.max(1.0, Math.min(2.4, state.zoom + delta));
+            clampPan();
+            applyStageTransform();
+        }
+
+        function toggleAutoPan() {
+            state.autoPan = !state.autoPan;
+            const btn = document.getElementById('btn-360');
+            if (state.autoPan) {
+                btn.classList.add('border-champagne', 'bg-champagne/20');
+                stage.classList.remove('smooth-glide');
+                showToast('Rotation panoramique 360° activée');
+            } else {
+                btn.classList.remove('border-champagne', 'bg-champagne/20');
+            }
+        }
+
+        function animateAutoPan() {
+            if (state.autoPan && !state.isDragging) {
+                const vw = window.innerWidth;
+                const stageW = parseFloat(stage.style.width) || vw;
+                const maxPanX = Math.max(15, (stageW * state.zoom - vw) / 2);
+
+                state.panX += 0.45 * state.autoPanDir;
+                if (state.panX >= maxPanX) state.autoPanDir = -1;
+                if (state.panX <= -maxPanX) state.autoPanDir = 1;
+                applyStageTransform();
+            }
+            requestAnimationFrame(animateAutoPan);
+        }
+
+        /**
+         * ============================================================================
+         * 4. NAVIGATION ENTRE LES 3 POINTS DE VUE (TRANSITION STREET VIEW)
+         * ============================================================================
+         */
+        function switchView(newIdx, dirHint = 'center') {
+            if (newIdx === state.currentViewIdx) return;
+
+            stage.classList.add('smooth-glide');
+            const shiftX = dirHint === 'left' ? 85 : (dirHint === 'right' ? -85 : 0);
+            state.zoom = 1.24;
+            state.panX += shiftX;
+            applyStageTransform();
+            stage.style.opacity = '0.18';
+
+            setTimeout(() => {
+                state.currentViewIdx = newIdx;
+                const view = getView();
+
+                activePhoto.src = view.currentSrc;
+                document.getElementById('panel-view-subtitle').textContent = view.subtitle;
+
+                state.panX = 0;
+                state.panY = 0;
+                state.zoom = 1.08;
+
+                if (newIdx === 0) {
+                    state.activeHotspotId = 'table-main';
+                } else {
+                    state.activeHotspotId = null;
+                    closeCallout();
+                }
+
+                renderHotspots();
+                renderThumbnails();
+                updateFloorplanNodes();
+                applyVisualSettings();
+                layoutStage();
+
+                stage.style.opacity = '1';
+            }, 260);
+        }
+
+        function updateFloorplanNodes() {
+            VIEWS.forEach((v, i) => {
+                const node = document.getElementById(`plan-node-${i}`);
+                if (!node) return;
+                if (i === state.currentViewIdx) {
+                    node.setAttribute('r', '6.5');
+                    node.setAttribute('fill', '#E8D19A');
+                    node.setAttribute('fill-opacity', '1');
+                } else {
+                    node.setAttribute('r', '5');
+                    node.setAttribute('fill', '#FFFFFF');
+                    node.setAttribute('fill-opacity', '0.75');
+                }
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 5. RENDU DES HOTSPOTS (ANNEAU >>, FLÈCHES < >, BULLES APERÇU, BOUTONS +)
+         * ============================================================================
+         */
+        function renderHotspots() {
+            const view = getView();
+            hotspotsLayer.innerHTML = '';
+
+            // 1. Anneau elliptique blanc au sol (>>)
+            if (view.floorRing) {
+                const ring = document.createElement('div');
+                ring.className = 'floor-ring-hotspot';
+                ring.style.left = `${view.floorRing.x}%`;
+                ring.style.top = `${view.floorRing.y}%`;
+                ring.onclick = (e) => {
+                    e.stopPropagation();
+                    switchView(view.floorRing.targetView, 'center');
+                };
+                ring.innerHTML = `
+                    <div class="floor-ring-ellipse">
+                        <span class="floor-chevrons">&raquo;</span>
+                    </div>
+                    <div class="floor-label-pill">${view.floorRing.label}</div>
+                `;
+                hotspotsLayer.appendChild(ring);
+            }
+
+            // 2. Flèches directionnelles latérales (< / >)
+            view.sideArrows.forEach(arrow => {
+                const btn = document.createElement('div');
+                btn.className = 'side-arrow-hotspot';
+                btn.style.left = `${arrow.x}%`;
+                btn.style.top = `${arrow.y}%`;
+                btn.title = arrow.label;
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    switchView(arrow.targetView, arrow.dir);
+                };
+                btn.innerHTML = `<i class="fa-solid fa-chevron-${arrow.dir}"></i>`;
+                hotspotsLayer.appendChild(btn);
+            });
+
+            // 3. Bulles d'aperçu photo circulaires (« Cliquez pour voir de plus près »)
+            if (view.previewBubbles) {
+                view.previewBubbles.forEach(b => {
+                    const targetV = VIEWS[b.targetView];
+                    const bubble = document.createElement('div');
+                    bubble.className = 'preview-bubble-hotspot';
+                    bubble.style.left = `${b.x}%`;
+                    bubble.style.top = `${b.y}%`;
+                    bubble.onclick = (e) => {
+                        e.stopPropagation();
+                        switchView(b.targetView, b.x < 50 ? 'left' : 'right');
+                    };
+                    bubble.innerHTML = `
+                        <div class="preview-bubble-tag">${b.tag}</div>
+                        <div class="preview-bubble-circle">
+                            <img src="${targetV.currentSrc}" alt="${targetV.label}">
+                        </div>
+                        <div class="preview-bubble-pointer"></div>
+                    `;
+                    hotspotsLayer.appendChild(bubble);
+                });
+            }
+
+            // 4. Points (+) sur les vrais meubles et objets
+            view.plusHotspots.forEach(hs => {
+                const pin = document.createElement('div');
+                pin.className = `object-plus-hotspot ${state.activeHotspotId === hs.id ? 'active' : ''}`;
+                pin.style.left = `${hs.x}%`;
+                pin.style.top = `${hs.y}%`;
+                pin.onclick = (e) => {
+                    e.stopPropagation();
+                    openCallout(hs);
+                };
+                pin.innerHTML = `<div class="plus-circle"><i class="fa-solid fa-plus"></i></div>`;
+                hotspotsLayer.appendChild(pin);
+            });
+
+            // Ouvrir l'info-bulle par défaut si présente
+            const defaultHs = view.plusHotspots.find(h => h.id === state.activeHotspotId);
+            if (defaultHs) {
+                openCallout(defaultHs);
+            } else {
+                closeCallout();
+            }
+        }
+
+        function openCallout(hs) {
+            state.activeHotspotId = hs.id;
+            document.getElementById('callout-title').textContent = hs.title;
+            document.getElementById('callout-desc').textContent = hs.desc;
+            document.getElementById('callout-status').textContent = hs.getStatus();
+
+            const btn = document.getElementById('callout-btn');
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                if (hs.id.includes('table')) {
+                    const nextIdx = (LINENS.findIndex(l => l.id === state.linen) + 1) % LINENS.length;
+                    selectLinen(LINENS[nextIdx].id);
+                } else {
+                    const nextIdx = (LIGHTINGS.findIndex(l => l.id === state.lighting) + 1) % LIGHTINGS.length;
+                    selectLighting(LIGHTINGS[nextIdx].id);
+                }
+            };
+
+            goldCallout.style.left = `${hs.x}%`;
+            goldCallout.style.top = `${hs.y}%`;
+            goldCallout.classList.remove('hidden');
+
+            document.querySelectorAll('.object-plus-hotspot').forEach(el => el.classList.remove('active'));
+        }
+
+        function closeCallout() {
+            state.activeHotspotId = null;
+            goldCallout.classList.add('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * 6. INTERFACE DU CONFIGURATEUR & VIGNETTES DU BAS
+         * ============================================================================
+         */
+        function renderSidebarUI() {
+            const tContainer = document.getElementById('ui-treatments');
+            tContainer.innerHTML = TREATMENTS.map(t => {
+                const active = state.treatment === t.id;
+                return `
+                    <div onclick="selectTreatment('${t.id}')" class="flex items-center gap-2.5 py-1 cursor-pointer group">
+                        <div class="w-4 h-4 rounded-full flex items-center justify-center transition-all ${active ? 'bg-champagne text-prune-dark' : 'border border-white/40 group-hover:border-champagne'}">
+                            ${active ? '<i class="fa-solid fa-check text-[9px] font-bold"></i>' : ''}
+                        </div>
+                        <span class="text-xs ${active ? 'text-creme font-semibold' : 'text-creme/80 group-hover:text-creme'}">${t.name}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const lContainer = document.getElementById('ui-linens');
+            lContainer.innerHTML = LINENS.map(l => {
+                const active = state.linen === l.id;
+                return `
+                    <button onclick="selectLinen('${l.id}')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
+                        <div class="w-8 h-8 rounded-full transition-all flex items-center justify-center ${active ? 'ring-2 ring-champagne ring-offset-2 ring-offset-[#2A1520] scale-105' : 'opacity-85 hover:opacity-100'}"
+                             style="background-color: ${l.swatch};">
+                        </div>
+                        <span class="text-[10px] ${active ? 'text-champagne-light font-semibold' : 'text-creme/75'}">${l.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const lightContainer = document.getElementById('ui-lighting');
+            lightContainer.innerHTML = LIGHTINGS.map(lt => {
+                const active = state.lighting === lt.id;
+                return `
+                    <div onclick="selectLighting('${lt.id}')" class="flex items-center gap-2.5 py-1 cursor-pointer group">
+                        <div class="w-4 h-4 rounded-full flex items-center justify-center transition-all ${active ? 'bg-champagne text-prune-dark' : 'border border-white/40 group-hover:border-champagne'}">
+                            ${active ? '<i class="fa-solid fa-check text-[9px] font-bold"></i>' : ''}
+                        </div>
+                        <span class="text-xs ${active ? 'text-creme font-semibold' : 'text-creme/80 group-hover:text-creme'}">${lt.name}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderThumbnails() {
+            const container = document.getElementById('bottom-thumbnails');
+            container.innerHTML = VIEWS.map((v, idx) => {
+                const active = idx === state.currentViewIdx;
+                return `
+                    <button onclick="switchView(${idx})" class="flex flex-col items-center gap-1.5 group cursor-pointer shrink-0">
+                        <div class="w-28 sm:w-32 h-16 sm:h-[72px] rounded-xl overflow-hidden transition-all relative bg-prune-dark ${active ? 'ring-2 ring-champagne shadow-[0_8px_24px_rgba(212,179,106,0.45)] scale-105' : 'border border-white/25 opacity-80 hover:opacity-100'}">
+                            <img src="${v.currentSrc}" alt="${v.label}" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-[11px] font-medium drop-shadow ${active ? 'text-champagne-light font-semibold' : 'text-creme/85'}">${v.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function applyVisualSettings() {
+            const light = getLighting();
+            const linen = getLinen();
+            const view = getView();
+
+            activePhoto.style.filter = light.filter;
+            document.getElementById('lighting-overlay').style.background = light.overlay;
+
+            const tintEl = document.getElementById('linen-tint-overlay');
+            if (view.linenArea && linen.opacity > 0) {
+                tintEl.style.left = view.linenArea.left;
+                tintEl.style.top = view.linenArea.top;
+                tintEl.style.width = view.linenArea.width;
+                tintEl.style.height = view.linenArea.height;
+                tintEl.style.backgroundColor = linen.tint;
+                tintEl.style.opacity = linen.opacity;
+            } else {
+                tintEl.style.opacity = '0';
+            }
+
+            if (state.activeHotspotId) {
+                const hs = view.plusHotspots.find(h => h.id === state.activeHotspotId);
+                if (hs) {
+                    document.getElementById('callout-status').textContent = hs.getStatus();
+                }
+            }
+        }
+
+        function selectTreatment(id) {
+            state.treatment = id;
+            renderSidebarUI();
+            applyVisualSettings();
+            showToast(`Soin sélectionné : ${getTreatment().name}`);
+        }
+
+        function selectLinen(id) {
+            state.linen = id;
+            renderSidebarUI();
+            applyVisualSettings();
+            showToast(`Couleur du linge : ${getLinen().name}`);
+        }
+
+        function selectLighting(id) {
+            state.lighting = id;
+            renderSidebarUI();
+            applyVisualSettings();
+            showToast(`Ambiance : ${getLighting().name}`);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'panel-glass px-4 py-2 rounded-full text-xs text-creme flex items-center gap-2 border border-champagne/50 shadow-xl';
+            el.innerHTML = `<i class="fa-solid fa-sparkles text-champagne text-[10px]"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => el.remove(), 300);
+            }, 2200);
+        }
+
+        /**
+         * ============================================================================
+         * 7. MODALE DE RÉSERVATION
+         * ============================================================================
+         */
+        function openBookingModal() {
+            const t = getTreatment();
+            document.getElementById('recap-soin').textContent = `${t.name} (${t.duration})`;
+            document.getElementById('recap-linge').textContent = getLinen().name;
+            document.getElementById('recap-lumiere').textContent = getLighting().name;
+            document.getElementById('recap-prix').textContent = `${t.price} €`;
+
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('booking-date').value = tomorrow.toISOString().split('T')[0];
+
+            document.getElementById('booking-form-wrap').classList.remove('hidden');
+            document.getElementById('booking-ok-wrap').classList.add('hidden');
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            document.getElementById('booking-form-wrap').classList.add('hidden');
+            document.getElementById('booking-ok-wrap').classList.remove('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * 8. INITIALISATION
+         * ============================================================================
+         */
+        window.addEventListener('resize', layoutStage);
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSidebarUI();
+            renderThumbnails();
+            renderHotspots();
+            updateFloorplanNodes();
+            applyVisualSettings();
+            layoutStage();
+            animateAutoPan();
+        });
+    </script>
+</body>
+</html>

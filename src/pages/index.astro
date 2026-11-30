@@ -70,6 +70,25 @@ const FONDATEURS = [
 .pt-lien:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .pt-col{display:flex;flex-direction:column;gap:24px;min-width:0}
 
+
+/* ── LE CARROUSEL DES RÉALISATIONS ── les captures glissent dans les
+   cadres existants ; aucune couleur nouvelle, seulement les jetons. */
+.car-vue{overflow:hidden}
+.car-piste{display:flex;transition:transform .8s cubic-bezier(.65,0,.15,1)}
+.car-sl{flex:0 0 100%;min-width:0}
+.he-tel .car-vue{border-radius:27px}
+.he-tel .car-sl img{border-radius:0}
+.car-ctl{display:flex;align-items:center;gap:8px;margin-top:-8px}
+.car-traits{display:flex;gap:6px;flex:1}
+.car-traits button{flex:1;max-width:56px;height:3px;padding:0;border:0;background:var(--border-strong);cursor:pointer;position:relative;overflow:hidden}
+.car-traits button::after{content:"";position:absolute;inset:0;background:var(--text);transform:scaleX(0);transform-origin:left}
+.car-traits button.fait::after{transform:scaleX(1)}
+.car-traits button.en-cours::after{animation:car-rempli 6s linear forwards}
+.car-arret .car-traits button.en-cours::after{animation-play-state:paused}
+@keyframes car-rempli{to{transform:scaleX(1)}}
+.car-b{font:inherit;font-size:13px;font-weight:var(--w-bold,700);min-width:36px;height:32px;padding:0 10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer}
+.car-b:focus-visible,.car-traits button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.car-piste{transition:none}.car-traits button.en-cours::after{animation:none;transform:scaleX(1)}}
 /* ── LE PREMIER ÉCRAN ── */
 .s-hero{padding:calc(var(--hdr) + 28px) 0 0}
 .pt-hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:24px}
@@ -433,26 +452,29 @@ const FONDATEURS = [
     <div class="pt-col">
       <!-- UN VRAI SITE, MONTRÉ. Deux captures réelles de bdempires.fr dans
            un navigateur et un téléphone dessinés en CSS. -->
-      <figure class="pt-bloc hero-ecrans">
+      <!-- UN VRAI SITE, MONTRÉ, puis les maquettes, en carrousel. Le navigateur
+           et le téléphone dessinés en CSS restent les mêmes : seules les
+           captures défilent dedans. -->
+      <figure class="pt-bloc hero-ecrans" id="car-real" aria-roledescription="carrousel" aria-label="Nos réalisations" tabindex="-1">
         <div class="he-sc">
         <div class="he-pc">
-          <div class="he-barre" aria-hidden="true"><span></span><span></span><span></span><span class="he-url">bdempires.fr</span></div>
-          <picture>
-            <source srcset="/img/realisations/bd-empires-ordinateur.webp" type="image/webp" />
-            <img src="/img/realisations/bd-empires-ordinateur.jpg" width="1400" height="715" alt="La page d'accueil de bdempires.fr sur ordinateur" fetchpriority="high" decoding="async" />
-          </picture>
+          <div class="he-barre" aria-hidden="true"><span></span><span></span><span></span><span class="he-url" id="car-url">bdempires.fr</span></div>
+          <div class="car-vue"><div class="car-piste" id="car-pc"><div class="car-sl" role="group" aria-roledescription="diapositive" aria-label="1 sur 7 : BD Empires" data-url="bdempires.fr"><picture><source srcset="/img/realisations/bd-empires-ordinateur.webp" type="image/webp" /><img src="/img/realisations/bd-empires-ordinateur.jpg" width="1400" height="715" alt="La page d’accueil de bdempires.fr sur ordinateur" fetchpriority="high" decoding="async" /></picture></div><div class="car-sl" role="group" aria-roledescription="diapositive" aria-label="2 sur 7 : Institut Ambre" data-url="institut-ambre"><picture><source data-srcset="/img/realisations/maquette-institut-ordinateur.webp" type="image/webp" /><img data-src="/img/realisations/maquette-institut-ordinateur.jpg" width="1400" height="715" alt="Maquette Institut Ambre sur ordinateur" loading="lazy" decoding="async" /></picture></div><div class="car-sl" role="group" aria-roledescription="diapositive" aria-label="3 sur 7 : Atelier Lila" data-url="atelier-lila"><picture><source data-srcset="/img/realisations/maquette-coiffure-ordinateur.webp" type="image/webp" /><img data-src="/img/realisations/maquette-coiffure-ordinateur.jpg" width="1400" height="715" alt="Maquette Atelier Lila sur ordinateur" loading="lazy" decoding="async" /></picture></div><div class="car-sl" role="group" aria-roledescription="diapositive" aria-label="4 sur 7 : Studio Nacre" data-url="studio-nacre"><picture><source data-srcset="/img/realisations/maquette-onglerie-ordinateur.webp" type="image/webp" /><img data-src="/img/realisations/maquette-onglerie-ordinateur.jpg" width="1400" height="715" alt="Maquette Studio Nacre sur ordinateur" loading="lazy" decoding="async" /></picture></div><div class="car-sl" role="group" aria-roledescription="diapositive" aria-label="5 sur 7 : Maison Sabri" data-url="maison-sabri"><picture><source data-srcset="/img/realisations/maquette-barbier-ordinateur.webp" type="image/webp" /><img data-src="/img/realisations/maquette-barbier-ordinateur.jpg" width="1400" height="715" alt="Maquette Maison Sabri sur ordinateur" loading="lazy" decoding="async" /></picture></div><div class="car-sl" role="group" aria-roledescription="diapositive" aria-label="6 sur 7 : Dufour" data-url="dufour-plomberie"><picture><source data-srcset="/img/realisations/maquette-plombier-ordinateur.webp" type="image/webp" /><img data-src="/img/realisations/maquette-plombier-ordinateur.jpg" width="1400" height="715" alt="Maquette Dufour sur ordinateur" loading="lazy" decoding="async" /></picture></div><div class="car-sl" role="group" aria-roledescription="diapositive" aria-label="7 sur 7 : l'Auto-école du Rond-Point" data-url="auto-ecole-rond-point"><picture><source data-srcset="/img/realisations/maquette-auto-ecole-ordinateur.webp" type="image/webp" /><img data-src="/img/realisations/maquette-auto-ecole-ordinateur.jpg" width="1400" height="715" alt="Maquette l'Auto-école du Rond-Point sur ordinateur" loading="lazy" decoding="async" /></picture></div></div></div>
         </div>
         <div class="he-tel">
-          <picture>
-            <source srcset="/img/realisations/bd-empires-telephone.webp" type="image/webp" />
-            <img src="/img/realisations/bd-empires-telephone.jpg" width="360" height="672" alt="bdempires.fr sur téléphone" loading="lazy" decoding="async" />
-          </picture>
+          <div class="car-vue car-vue-tel"><div class="car-piste" id="car-tel"><div class="car-sl"><picture><source srcset="/img/realisations/bd-empires-telephone.webp" type="image/webp" /><img src="/img/realisations/bd-empires-telephone.jpg" width="360" height="672" alt="bdempires.fr sur téléphone" loading="lazy" decoding="async" /></picture></div><div class="car-sl"><picture><source data-srcset="/img/realisations/maquette-institut-telephone.webp" type="image/webp" /><img data-src="/img/realisations/maquette-institut-telephone.jpg" width="360" height="672" alt="Maquette Institut Ambre sur téléphone" loading="lazy" decoding="async" /></picture></div><div class="car-sl"><picture><source data-srcset="/img/realisations/maquette-coiffure-telephone.webp" type="image/webp" /><img data-src="/img/realisations/maquette-coiffure-telephone.jpg" width="360" height="672" alt="Maquette Atelier Lila sur téléphone" loading="lazy" decoding="async" /></picture></div><div class="car-sl"><picture><source data-srcset="/img/realisations/maquette-onglerie-telephone.webp" type="image/webp" /><img data-src="/img/realisations/maquette-onglerie-telephone.jpg" width="360" height="672" alt="Maquette Studio Nacre sur téléphone" loading="lazy" decoding="async" /></picture></div><div class="car-sl"><picture><source data-srcset="/img/realisations/maquette-barbier-telephone.webp" type="image/webp" /><img data-src="/img/realisations/maquette-barbier-telephone.jpg" width="360" height="672" alt="Maquette Maison Sabri sur téléphone" loading="lazy" decoding="async" /></picture></div><div class="car-sl"><picture><source data-srcset="/img/realisations/maquette-plombier-telephone.webp" type="image/webp" /><img data-src="/img/realisations/maquette-plombier-telephone.jpg" width="360" height="672" alt="Maquette Dufour sur téléphone" loading="lazy" decoding="async" /></picture></div><div class="car-sl"><picture><source data-srcset="/img/realisations/maquette-auto-ecole-telephone.webp" type="image/webp" /><img data-src="/img/realisations/maquette-auto-ecole-telephone.jpg" width="360" height="672" alt="Maquette l'Auto-école du Rond-Point sur téléphone" loading="lazy" decoding="async" /></picture></div></div></div>
         </div>
       </div>
       </figure>
       <div class="he-cap">
-        <p class="he-cap-t" data-i18n="idx-cap">BD Empires, boutique de sneakers en ligne.</p>
-        <a class="pt-lien" href="https://bdempires.fr" target="_blank" rel="noopener noreferrer"><span data-i18n="idx-cap-lien">Voir le site</span><svg class="pt-fl" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        <p class="he-cap-t" id="car-cap" data-i18n="idx-cap" aria-live="polite">BD Empires, boutique de sneakers en ligne.</p>
+        <a class="pt-lien" id="car-lien" href="https://bdempires.fr" target="_blank" rel="noopener noreferrer"><span data-i18n="idx-cap-lien">Voir le site</span><svg class="pt-fl" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="car-ctl" role="group" aria-label="Commandes du carrousel">
+        <div class="car-traits" id="car-traits"><button type="button" aria-label="BD Empires"></button><button type="button" aria-label="Institut Ambre"></button><button type="button" aria-label="Atelier Lila"></button><button type="button" aria-label="Studio Nacre"></button><button type="button" aria-label="Maison Sabri"></button><button type="button" aria-label="Dufour"></button><button type="button" aria-label="l'Auto-école du Rond-Point"></button></div>
+        <button type="button" class="car-b" id="car-pause" data-i18n="idx-car-pause">Pause</button>
+        <button type="button" class="car-b" id="car-prec" aria-label="Réalisation précédente">&larr;</button>
+        <button type="button" class="car-b" id="car-suiv" aria-label="Réalisation suivante">&rarr;</button>
       </div>
       <ul class="pt-engag">
         <li class="pt-bloc"><strong data-i18n="idx-eng1-t">Réponse sous 24 h</strong><span data-i18n="idx-eng1-d">à chaque demande de devis</span></li>
@@ -795,6 +817,77 @@ const FONDATEURS = [
 })();
 </script>
 
+
+<script is:inline>
+/* Carrousel des réalisations : 6 s par capture, pause au survol, au
+   focus, onglet caché ; glisser au doigt ; mouvement réduit respecté. */
+(function(){
+  var fig=document.getElementById('car-real');if(!fig)return;
+  var pc=document.getElementById('car-pc'),tel=document.getElementById('car-tel'),url=document.getElementById('car-url'),
+      cap=document.getElementById('car-cap'),lien=document.getElementById('car-lien'),traits=[].slice.call(document.querySelectorAll('#car-traits button')),
+      pb=document.getElementById('car-pause'),zone=fig.parentNode,n=traits.length,cur=0,t=null,arret=false,survol=false,
+      calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D=[
+    {k:'idx-cap',kl:'idx-cap-lien',href:'https://bdempires.fr'},
+    {k:'idx-car-2',kl:'idx-car-lien',href:'/maquettes/institut-ambre.html'},
+    {k:'idx-car-3',kl:'idx-car-lien',href:'/maquettes/coiffure-atelier-lila.html'},
+    {k:'idx-car-4',kl:'idx-car-lien',href:'/maquettes/onglerie-studio-nacre.html'},
+    {k:'idx-car-5',kl:'idx-car-lien',href:'/maquettes/barbier-maison-sabri-v2.html'},
+    {k:'idx-car-6',kl:'idx-car-lien',href:'/maquettes/plombier-dufour.html'},
+    {k:'idx-car-7',kl:'idx-car-lien',href:'/maquettes/auto-ecole-rond-point.html'}];
+  function tr(k){try{if(window.nwT){var v=window.nwT(k);if(v&&v!==k)return v}}catch(e){}return null}
+  var slidesPc=[].slice.call(pc.children),slidesTel=[].slice.call(tel.children);
+  /* CHARGEMENT A L'APPROCHE. « loading=lazy » ne suffit pas dans un
+     carrousel : les diapositives voisines restent dans le seuil de
+     declenchement du navigateur, et cinq images de maquettes partaient
+     des le premier affichage — environ 200 Ko pour rien. Leur src est
+     donc retire du HTML et rendu ici, pour la diapositive courante et
+     la suivante seulement. Les attributs width et height restent en
+     place : la place est reservee, rien ne saute.
+     Dans <picture>, le srcset doit etre rendu AVANT le src de l'image,
+     sinon le navigateur a deja choisi le jpg de secours. */
+  function charge(i){
+    i=(i+n)%n;
+    [slidesPc[i],slidesTel[i]].forEach(function(sl){
+      if(!sl)return;
+      [].forEach.call(sl.querySelectorAll('source[data-srcset]'),function(so){
+        so.srcset=so.getAttribute('data-srcset');so.removeAttribute('data-srcset');});
+      [].forEach.call(sl.querySelectorAll('img[data-src]'),function(im){
+        im.src=im.getAttribute('data-src');im.removeAttribute('data-src');});
+    });
+  }
+  function va(i){
+    cur=(i+n)%n;var x='translateX('+(-cur*100)+'%)';pc.style.transform=x;tel.style.transform=x;
+    url.textContent=slidesPc[cur].getAttribute('data-url');
+    cap.setAttribute('data-i18n',D[cur].k);cap.textContent=tr(D[cur].k)||cap.textContent;
+    var sp=lien.querySelector('span');sp.setAttribute('data-i18n',D[cur].kl);sp.textContent=tr(D[cur].kl)||sp.textContent;lien.href=D[cur].href;
+    slidesPc.forEach(function(s,k){s.setAttribute('aria-hidden',k!==cur)});slidesTel.forEach(function(s,k){s.setAttribute('aria-hidden',k!==cur)});
+    traits.forEach(function(b,k){b.classList.remove('en-cours');b.classList.toggle('fait',k<cur);b.setAttribute('aria-current',k===cur?'true':'false')});
+    /* La diapositive COURANTE tout de suite ; la SUIVANTE une fois la
+       page tranquille. La precharger dans la foulee ajoutait 56 Ko au
+       premier affichage, pour une image dont on n'a besoin que six
+       secondes plus tard. */
+    charge(cur);
+    var suite=function(){charge(cur+1)};
+    if(window.requestIdleCallback)requestIdleCallback(suite,{timeout:2500});
+    else setTimeout(suite,1200);
+    void traits[cur].offsetWidth;traits[cur].classList.add('en-cours');prog();
+  }
+  function prog(){clearTimeout(t);if(!arret&&!survol&&!document.hidden)t=setTimeout(function(){va(cur+1)},6000)}
+  function etat(){zone.classList.toggle('car-arret',arret||survol);prog()}
+  traits.forEach(function(b,k){b.onclick=function(){va(k)}});
+  document.getElementById('car-suiv').onclick=function(){va(cur+1)};
+  document.getElementById('car-prec').onclick=function(){va(cur-1)};
+  pb.onclick=function(){arret=!arret;pb.setAttribute('data-i18n',arret?'idx-car-lecture':'idx-car-pause');pb.textContent=tr(arret?'idx-car-lecture':'idx-car-pause')||(arret?'Lecture':'Pause');etat()};
+  zone.addEventListener('mouseenter',function(){survol=true;etat()});zone.addEventListener('mouseleave',function(){survol=false;etat()});
+  zone.addEventListener('focusin',function(){survol=true;etat()});zone.addEventListener('focusout',function(e){if(!zone.contains(e.relatedTarget)){survol=false;etat()}});
+  zone.addEventListener('keydown',function(e){if(e.key==='ArrowRight')va(cur+1);if(e.key==='ArrowLeft')va(cur-1)});
+  var x0=null;fig.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  fig.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)va(cur+(dx<0?1:-1));x0=null});
+  document.addEventListener('visibilitychange',prog);
+  if(calme)arret=true;va(0);
+})();
+</script>
 <script is:inline>
 /* ── OAuth callback (Supabase redirect) ── */
 (function(){

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Julien Dufour · Plombier électricien à Carvin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Bitter:ital,wght@0,500;0,700;0,800;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e8;--paper2:#ede5d7;--blue:#1d2b3a;--blue2:#34465a;--cu:#c4622d;--mut:#776f63;--ln:#ddd3c3;--ok:#2e7d4f;--h:"Barlow Condensed",Georgia,serif;--b:"Barlow",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--paper);color:var(--blue);font:17px/1.6 var(--b)}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}.w{width:min(1120px,90vw);margin:auto}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.05;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:0;background:var(--cu);color:#fff;font-weight:700;text-decoration:none;border:0;transition:background .2s}
+.btn:hover{background:#a94f20}.btn.g{background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:5px;padding-inline:4px}.btn:disabled{opacity:.35;pointer-events:none}
+header .w{display:flex;justify-content:space-between;align-items:center;height:80px}
+.logo{text-decoration:none;line-height:1.1}.logo b{font-family:var(--h);font-size:22px;display:block}.logo span{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:30px;align-items:center}nav a{text-decoration:none;color:var(--mut);font-weight:500}nav a.on,nav a:hover{color:var(--blue)}
+.tel{font-family:var(--h);font-weight:700;text-decoration:none;color:var(--cu)}
+.page{display:none}.page.on{display:block;animation:f .35s}@keyframes f{from{opacity:0}}
+/* home */
+.hero{padding:50px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,80px)}.hero h1 em{font-style:italic;font-weight:500;color:var(--cu)}
+.hero .lead{font-size:20px;color:var(--blue2);max-width:34ch;margin:26px 0 34px}
+.ph{position:relative;border-radius:0;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,var(--paper2),#d8cbb6)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ph-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;padding:30px}
+.note{position:absolute;left:-30px;bottom:40px;background:#fff;padding:16px 20px;border-radius:0;box-shadow:0 18px 40px -18px rgba(29,43,58,.35);max-width:240px;font-size:14px}
+.note b{display:block;font-family:var(--h);font-size:16px}
+.me{background:var(--blue);color:var(--paper);padding:100px 0}
+.me .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.me h2{font-size:clamp(34px,4vw,52px)}.me p{color:#c9d1da;margin-bottom:18px;font-size:18px;max-width:56ch}
+.sig{font-family:var(--h);font-style:italic;font-size:26px;color:#f0b08c;margin-top:10px}
+.how{padding:100px 0}
+.how h2{font-size:clamp(34px,4vw,52px);max-width:20ch}
+.steps{margin-top:50px;counter-reset:s}
+.st{display:grid;grid-template-columns:80px 1fr 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--ln);align-items:baseline}
+.st::before{counter-increment:s;content:"0" counter(s);font-family:var(--h);font-size:34px;color:var(--cu);font-weight:500}
+.st h3{font-size:24px}.st p{color:var(--blue2)}
+.st small{display:block;color:var(--ok);font-weight:700;font-size:13px;margin-top:6px}
+.zone{padding:0 0 100px}.zone p{max-width:60ch;color:var(--blue2);font-size:18px}.zone b{color:var(--blue)}
+/* demande */
+.dm{display:grid;grid-template-columns:1fr 320px;gap:60px;padding:40px 0 100px}
+.stp h2{font-size:clamp(32px,4vw,46px)}.stp>p{color:var(--mut);margin:8px 0 28px}
+.prog{font-size:13px;font-weight:700;color:var(--cu);letter-spacing:.06em;margin-bottom:10px}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+.ch button{padding:14px 20px;border-radius:0;border:1.5px solid var(--ln);background:#fff;font-weight:500;transition:border-color .15s}
+.ch button:hover{border-color:var(--blue)}.ch button.on{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+.ch button small{color:var(--mut);margin-left:6px}.ch button.on small{color:#b6c2cf}
+.urg{border-left:3px solid var(--cu);padding:6px 0 6px 16px;margin-top:22px;color:var(--blue2);font-size:15px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:16px}
+input,textarea{width:100%;margin-top:6px;padding:14px 16px;border-radius:0;border:1.5px solid var(--ln);background:#fff;font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.msg{font-size:14px;margin:-8px 0 14px}.msg.ok{color:var(--ok)}.msg.ko{color:var(--cu)}
+.drop{border:1.5px dashed #c9bda9;border-radius:0;padding:20px;text-align:center;color:var(--mut);cursor:pointer;background:#fffdf9}
+.thumbs{display:flex;gap:8px;margin-top:10px}.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:0}
+.nav2{display:flex;gap:16px;align-items:center;margin-top:28px}
+.side{align-self:start;position:sticky;top:24px;padding-left:28px;border-left:1px solid var(--ln)}
+.side h3{font-size:20px;margin-bottom:14px}
+.side dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:15px;border-bottom:1px dotted var(--ln)}.side dt{color:var(--mut)}
+.est{margin-top:22px}.est b{font-family:var(--h);font-size:34px;display:block}.est small{color:var(--mut);font-size:13px}
+.done{max-width:620px}.done ol{list-style:none;margin-top:26px}
+.done li{padding:14px 0 14px 26px;position:relative;border-bottom:1px solid var(--ln);opacity:0;transition:opacity .4s}.done li.in{opacity:1}
+.done li::before{content:"";position:absolute;left:0;top:22px;width:10px;height:10px;border-radius:0;background:var(--ok)}
+.done li small{display:block;color:var(--mut);font-size:13px}
+/* artisan */
+.ar{padding:40px 0 100px}.ar h2{font-size:clamp(34px,4vw,50px)}
+.sum{display:flex;gap:48px;flex-wrap:wrap;margin:22px 0 40px;color:var(--blue2)}.sum b{font-family:var(--h);font-size:40px;color:var(--blue);display:block;line-height:1}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--ln);margin-bottom:6px}
+.tabs button{background:none;border:0;padding:12px 0;font-weight:700;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}.tabs button.on{color:var(--blue);border-color:var(--cu)}
+.job{display:grid;grid-template-columns:1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--ln);align-items:center}
+.job b{font-family:var(--h);font-size:19px}.job p{color:var(--mut);font-size:15px}
+.job .u{color:var(--cu);font-weight:700;font-size:13px;margin-left:8px}
+.job button{border:1.5px solid var(--blue);background:transparent;border-radius:0;padding:9px 14px;font-weight:700;font-size:14px}
+.job button:hover{background:var(--blue);color:var(--paper)}
+.sent{margin-top:50px}.sent h3{font-size:22px;margin-bottom:8px}
+.sent p{padding:10px 0;border-bottom:1px dotted var(--ln);font-size:15px;display:flex;justify-content:space-between;gap:12px}.sent em{font-style:normal;color:var(--ok);font-size:13px;white-space:nowrap}
+footer{border-top:1px solid var(--ln);padding:36px 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.demo{position:fixed;right:14px;bottom:14px;background:var(--blue);color:var(--paper);border-radius:0;font-size:12px;font-weight:700;padding:8px 12px;z-index:9}
+@media(max-width:900px){nav a:not(.tel){display:none}.hero,.me .w,.dm{grid-template-columns:1fr}.note{left:12px}.st{grid-template-columns:50px 1fr}.st p{grid-column:2}.side{position:static;border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* angles nets, sans effet "bulle" */
+.btn,.ch button,input,textarea,.drop,.thumbs img,.job button,.note,.demo{border-radius:0}
+.ph{border-radius:0;aspect-ratio:4/5}
+.ch{gap:0;border-top:1px solid var(--ln)}
+.ch button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--ln);padding:16px 4px;font-size:18px}
+.ch button:hover{background:transparent;color:var(--cu);border-color:var(--ln)}
+.ch button.on{background:transparent;color:var(--cu);font-weight:700;border-color:var(--ln)}
+.ch button.on::before{content:"→ ";}
+.ch button.on small{color:var(--mut)}
+.note{box-shadow:none;border-left:3px solid var(--cu);left:-24px}
+.btn{padding:15px 24px}
+
+/* accueil fait main : fiche d'artisan, grande photo de chantier, tableau qui fait quoi */
+.p-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:end;padding:56px 0 36px}
+.p-top h1{font-size:clamp(46px,6vw,88px)}
+.fiche{border:2px solid var(--blue);padding:22px 24px;background:var(--paper)}
+.fiche p{color:var(--blue2);font-size:15px;margin:0 0 4px}
+.fiche-n{font-family:var(--h);font-weight:700;font-size:22px!important;color:var(--blue)!important}
+.fiche-tel{font-family:var(--h);font-size:30px!important;font-weight:700;margin:14px 0 6px!important}
+.fiche-tel a{color:var(--cu);text-decoration:none}
+.fiche .btn{margin-top:18px;width:100%;justify-content:center}
+.p-ph{margin:0 auto}.p-ph img{width:100%;height:min(64vh,620px);object-fit:cover;object-position:50% 40%}
+.p-ph figcaption{font-size:13px;color:var(--mut);padding-top:10px}
+.p-lead{padding:48px 0 88px}.p-lead p{font-size:clamp(20px,2vw,26px);line-height:1.45;max-width:46ch;color:var(--blue)}
+.qui{padding:96px 0 40px}
+.qui h2{margin-bottom:30px;font-size:clamp(34px,4vw,54px)}
+.qf{width:100%;border-collapse:collapse;font-size:15px}
+.qf th{text-align:left;font-family:var(--h);font-size:18px;color:var(--blue);padding:0 18px 12px 0;border-bottom:2px solid var(--blue)}
+.qf th:nth-child(3){color:var(--cu)}
+.qf td{padding:16px 18px 16px 0;border-bottom:1px solid var(--ln);vertical-align:top;color:var(--blue2)}
+.qf td:first-child{font-family:var(--h);font-weight:700;color:var(--blue);white-space:nowrap}
+.qf td:nth-child(3){color:var(--cu)}
+.zone2{padding:40px 0 96px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:0 40px;align-items:baseline}
+.zone2 h3{font-size:22px}
+.zone2 ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600;color:var(--blue)}
+.zone2 p{grid-column:2;color:var(--mut);margin-top:12px}
+@media (max-width:860px){
+ .p-top{grid-template-columns:1fr;gap:28px;padding:32px 0 28px}
+ .p-ph img{height:44vh}.p-lead{padding:32px 0 56px}
+ .qf thead{display:none}.qf tr{display:block;padding:14px 0;border-bottom:1px solid var(--ln)}
+ .qf td{display:block;border:0;padding:4px 0}
+ .qf td:nth-child(2):before{content:"Vous : ";font-weight:700;color:var(--blue)}
+ .qf td:nth-child(3):before{content:"Le site : ";font-weight:700}
+ .qf td:nth-child(4):before{content:"Moi : ";font-weight:700;color:var(--blue)}
+ .zone2{grid-template-columns:1fr}.zone2 p{grid-column:1}.qui{padding:64px 0 28px}
+}
+</style>
+<style id="nx-anim">
+/* Animations Nexa Web : textes et photos qui apparaissent au défilement */
+.nx-h .nx-w,.nx-h .nx-w>span{background:none}
+.nx-h .nx-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .04em .12em;margin:-.2em -.04em -.12em}
+.nx-h .nx-w>span{display:inline-block;will-change:transform}
+html.nx-on .nx-h .nx-w>span{transform:translateY(105%);transition:transform var(--nx-d,1s) var(--nx-e,cubic-bezier(.16,1,.3,1)),opacity var(--nx-d,1s),filter var(--nx-d,1s),letter-spacing var(--nx-d,1s)}
+html.nx-on .nx-h.nx-blur .nx-w>span{transform:translateY(30%);opacity:0;filter:blur(10px)}
+html.nx-on .nx-h.nx-track .nx-w>span{transform:none;opacity:0;letter-spacing:.35em}
+html.nx-on .nx-h.is .nx-w>span{transform:none;opacity:1;filter:none;letter-spacing:inherit}
+html.nx-on .nx-up{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s var(--nx-e,cubic-bezier(.16,1,.3,1))}
+html.nx-on .nx-up.is{opacity:1;transform:none}
+html.nx-on .nx-img{overflow:hidden}
+html.nx-on img.nx-img{clip-path:var(--nx-clip,inset(100% 0 0 0));opacity:0;transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),opacity 1s ease}
+html.nx-on img.nx-img.is{opacity:1}
+html.nx-on .nx-img>img{clip-path:var(--nx-clip,inset(100% 0 0 0));transform:scale(1.12);transition:transform 1.8s cubic-bezier(.16,1,.3,1),clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.nx-on .nx-img.is>img,html.nx-on img.nx-img.is{clip-path:inset(0 0 0 0);transform:none}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transform:none!important;opacity:1}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transition:clip-path 1.6s cubic-bezier(.65,0,.25,1)!important}
+html.nx-on .nx-line{position:relative}
+html.nx-on .nx-line::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.07em;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1) .9s}
+html.nx-on .nx-h.is .nx-line::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){html.nx-on *{transition:none!important;clip-path:none!important;transform:none!important;opacity:1!important;filter:none!important}}
+
+/* menu visible sur téléphone : une ligne qu'on fait glisser */
+@media(max-width:900px){
+ header .w{flex-wrap:wrap!important;height:auto!important;row-gap:0;padding-top:10px!important}
+ header nav{display:flex!important;position:static!important;flex-direction:row!important;order:9;width:100%;gap:22px!important;overflow-x:auto;white-space:nowrap;padding:11px 0 10px!important;margin:8px 0 0!important;border:0!important;border-top:1px solid rgba(128,128,128,.25)!important;background:none!important;font-size:14px!important;scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{display:inline-block!important;flex:none;padding:0!important}
+ header .burger{display:none!important}
+}
+.nx-up{opacity:1!important;transform:none!important}
+h1 em,h1 i,h2 em,h2 i{font-style:normal!important;color:inherit!important}
+.logo i,.logo em{font-style:normal!important;color:inherit!important}
+*{text-transform:none!important}
+/* la fiche posée comme une carte de visite punaisée */
+.fiche{transform:rotate(1.2deg);box-shadow:3px 5px 0 rgba(0,0,0,.08);position:relative}
+.fiche::before{content:'';position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e98a7a,#b23a2a);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+
+/* mise en page décalée, à la main : un bloc à gauche, le suivant à droite */
+@media(min-width:1000px){
+.w.p-ph{margin-left:0!important;margin-right:auto!important;width:min(1240px,88vw)!important}
+.w.p-lead{margin-left:auto!important;margin-right:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;width:min(900px,88vw)!important}
+.w.qui{margin-left:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;margin-right:auto!important;width:min(1000px,88vw)!important}
+.w.zone2{margin-left:auto!important;margin-right:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;width:min(980px,88vw)!important}
+}
+
+/* police du métier */
+h1,h2,h3,.logo{font-family:var(--h)!important;font-weight:700!important;letter-spacing:0}
+h1{font-size:clamp(48px,6vw,88px)!important;line-height:.95!important}
+:root{--b:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+
+.p-kick{font-size:15px;font-weight:700;color:var(--cu);margin-bottom:12px}
+</style>
+</head><body>
+<header><div class="w"><a class="logo" href="#/"><b>Julien Dufour</b><span>Plomberie · électricité · Carvin</span></a>
+<nav><a href="#/">Accueil</a><a href="#/demande">Demander une intervention</a><a href="#/artisan">Espace artisan</a><a class="tel" href="tel:+33600000000">06 00 00 00 00</a></nav></div></header>
+<main>
+<section class="page" data-p="/">
+ <div class="w p-top">
+  <div><p class="p-kick">Plombier et électricien à Carvin, depuis 2012</p><h1>Une fuite ? Je passe dans la journée.</h1></div>
+  <div class="fiche">
+   <p class="fiche-n">Julien Dufour</p>
+   <p>Plomberie, électricité, chauffe-eau</p>
+   <p class="fiche-tel"><a href="tel:+33600000000">06 00 00 00 00</a></p>
+   <p>Du lundi au samedi, 7h30 – 19h</p>
+   <a class="btn" href="#/demande">Décrire mon problème</a>
+  </div>
+ </div>
+ <figure class="w p-ph"><img src="images/plombier.jpg" alt="Julien en intervention sous un évier"><figcaption>Remplacement d'un siphon, chez un client à Libercourt.</figcaption></figure>
+ <div class="w p-lead"><p>Fuite, chauffe-eau, tableau électrique. Je suis souvent sur un chantier et je ne peux pas toujours décrocher : laissez-moi votre demande ici, je vous rappelle dans la journée.</p></div>
+ <div class="me"><div class="w"><h2>C'est moi qui décroche, et c'est moi qui viens.</h2>
+  <div><p>Je travaille seul, avec mon camion, autour de Carvin. Pas de centre d'appel, pas de sous-traitant : c'est moi qui viens chez vous.</p>
+  <p>Le site s'occupe de la paperasse à ma place. Il prend vos demandes quand je suis sous un évier, vous envoie un SMS pour confirmer le rendez-vous, et vous prévient quand je suis en route. Moi, je me concentre sur la réparation.</p>
+  <p class="sig">Julien</p></div></div></div>
+ <div class="w qui"><h2>Qui fait quoi</h2>
+  <table class="qf">
+   <thead><tr><th></th><th>Vous</th><th>Le site</th><th>Moi</th></tr></thead>
+   <tbody>
+    <tr><td>La demande</td><td>Vous décrivez la panne, avec une photo si possible.</td><td>Affiche une fourchette de prix et mes créneaux libres.</td><td>Je regarde la photo entre deux chantiers.</td></tr>
+    <tr><td>Le rendez-vous</td><td>Vous choisissez le créneau.</td><td>Envoie la confirmation par SMS, puis un SMS le jour J quand je pars.</td><td>Je vous rappelle si j'ai une question.</td></tr>
+    <tr><td>L'intervention</td><td>Vous validez le prix avant que je commence.</td><td>Prépare la facture.</td><td>Je répare.</td></tr>
+    <tr><td>Après</td><td>Vous recevez la facture par mail le soir même.</td><td>Vous rappelle l'entretien du chauffe-eau dans un an.</td><td>Je passe au chantier suivant.</td></tr>
+   </tbody></table></div>
+ <div class="w zone2"><h3>Où j'interviens</h3><ul><li>Carvin</li><li>Libercourt</li><li>Oignies</li><li>Courrières</li><li>Hénin-Beaumont</li><li>Annœullin</li><li>Courcelles-lès-Lens</li></ul><p>Plus loin, appelez-moi, on en parle.</p></div>
+</section>
+
+<section class="page" data-p="/demande"><div class="w dm"><div id="stp"></div><aside class="side" id="side"></aside></div></section>
+
+<section class="page" data-p="/artisan"><div class="w ar">
+ <p style="color:var(--mut)">Ce que Julien voit sur son téléphone</p><h2 style="margin-top:8px">Mes demandes</h2>
+ <div class="sum" id="sum"></div>
+ <div class="tabs" id="tabs"><button data-t="0" class="on">À traiter</button><button data-t="1">Planifiées</button><button data-t="2">Terminées</button></div>
+ <div id="jobs"></div>
+ <div class="sent"><h3>Envoyé à ma place</h3><div id="sent"></div></div>
+</div></section>
+</main>
+<footer><div class="w"><span>Julien Dufour (artisan fictif) · Carvin</span><span>Site et automatisations : Nexa Web</span></div></footer>
+<span class="demo">Maquette Nexa Web</span>
+<script>
+const PB=[{id:"fuite",n:"Fuite d'eau",min:90,max:180},{id:"wc",n:"WC ou évier bouché",min:80,max:150},{id:"ce",n:"Chauffe-eau",min:120,max:350},{id:"pan",n:"Panne électrique",min:90,max:200},{id:"pri",n:"Prise, interrupteur",min:60,max:120},{id:"sdb",n:"Projet salle de bain",min:0,max:0}];
+const URG=[{id:"now",n:"Aujourd'hui si possible",x:40},{id:"week",n:"Dans la semaine",x:0},{id:"quote",n:"C'est pour un devis",x:0}];
+const CP={"62220":"Carvin","62820":"Libercourt","62590":"Oignies","62710":"Courrières","62110":"Hénin-Beaumont","59112":"Annœullin","62970":"Courcelles-lès-Lens"};
+const J=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];const $=q=>document.querySelector(q);
+const db=()=>{try{return JSON.parse(localStorage.getItem("duf2")||"null")}catch(e){return window._d||null}};
+const sv=a=>{window._d=a;try{localStorage.setItem("duf2",JSON.stringify(a))}catch(e){}};
+if(!db())sv([{id:"D-1042",pb:"ce",urg:"week",v:"Libercourt",n:"M. Leroy",st:0,h:"jeu. 9h"},{id:"D-1041",pb:"fuite",urg:"now",v:"Carvin",n:"Mme Benali",st:1,h:"aujourd'hui 14h"},{id:"D-1038",pb:"pan",urg:"week",v:"Oignies",n:"M. Petit",st:2,h:"lun. 10h"}]);
+let D={step:0,photos:[]};
+function price(){const p=PB.find(x=>x.id===D.pb),u=URG.find(x=>x.id===D.urg);if(!p)return"—";if(!p.max||D.urg==="quote")return"Devis gratuit";return(p.min+(u?u.x:0))+" à "+(p.max+(u?u.x:0))+" €"}
+function slots(){const d=new Date(),o=[];if(D.urg==="now"){o.push("aujourd'hui en fin d'après-midi");o.push("demain matin");return o}
+ for(let i=1;o.length<5&&i<9;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===0)continue;[[8,"8h"],[14,"14h"]].forEach((h,k)=>{if((i+k)%3&&o.length<5)o.push(J[x.getDay()]+" "+x.getDate()+" à "+h[1])})}return o}
+function render(){const P=PB.find(x=>x.id===D.pb),U=URG.find(x=>x.id===D.urg);let h="";
+ if(D.step===0)h=`<div class="stp"><p class="prog">1 SUR 4</p><h2>Qu'est-ce qui ne va pas ?</h2><p>Choisissez ce qui ressemble le plus à votre problème.</p><div class="ch">${PB.map(p=>`<button class="${D.pb===p.id?"on":""}" data-pb="${p.id}">${p.n}</button>`).join("")}</div></div>`;
+ if(D.step===1)h=`<div class="stp"><p class="prog">2 SUR 4</p><h2>C'est pressé ?</h2><p>Une fuite qui coule ou plus de courant : choisissez « aujourd'hui ».</p><div class="ch">${URG.map(u=>`<button class="${D.urg===u.id?"on":""}" data-u="${u.id}">${u.n}${u.x?`<small>+${u.x} €</small>`:""}</button>`).join("")}</div><p class="urg">En attendant : pour une fuite, coupez l'arrivée d'eau générale (souvent sous l'évier ou près du compteur).</p><div class="nav2"><button class="btn g" data-go="0">← Retour</button></div></div>`;
+ if(D.step===2)h=`<div class="stp"><p class="prog">3 SUR 4</p><h2>Où, et quand ?</h2><p>Une photo m'aide à venir avec la bonne pièce.</p>
+  <label>Votre code postal<input id="cp" inputmode="numeric" maxlength="5" placeholder="62220" value="${D.cp||""}"></label><p class="msg" id="cpm"></p>
+  <div class="drop" id="drop">Ajouter une photo du problème (facultatif)<input type="file" id="file" accept="image/*" multiple hidden></div><div class="thumbs" id="th">${D.photos.map(u=>`<img src="${u}" alt="">`).join("")}</div>
+  <p style="font-weight:700;margin:28px 0 12px">Quand êtes-vous chez vous ?</p><div class="ch">${slots().map(s=>`<button class="${D.sl===s?"on":""}" data-sl="${s}">${s}</button>`).join("")}</div>
+  <div class="nav2"><button class="btn" id="n3" ${D.sl&&CP[D.cp]?"":"disabled"}>Continuer</button><button class="btn g" data-go="1">← Retour</button></div></div>`;
+ if(D.step===3)h=`<div class="stp"><p class="prog">4 SUR 4</p><h2>Pour vous rappeler</h2><p>Aucun compte à créer.</p><form id="f"><label>Votre nom<input name="n" required value="${D.n||""}"></label><label>Téléphone<input name="t" type="tel" required placeholder="06 12 34 56 78"></label><label>Adresse<input name="a" required></label><label>Un détail à ajouter ?<textarea name="d" rows="3" placeholder="Ex : ça coule sous l'évier depuis ce matin"></textarea></label><div class="nav2"><button class="btn">Envoyer ma demande</button><button type="button" class="btn g" data-go="2">← Retour</button></div></form></div>`;
+ if(D.step===4)h=`<div class="stp done"><p class="prog" style="color:var(--ok)">DEMANDE ${D.id} ENVOYÉE</p><h2>Merci ${D.n.split(" ")[0]}, je vous rappelle vite.</h2><p style="color:var(--blue2);margin-top:10px">${P.n} · ${CP[D.cp]} · ${D.sl}</p>
+  <ol id="tl"><li>SMS de confirmation envoyé au ${D.t}<small>tout de suite · simulé</small></li><li>Julien reçoit votre demande et vos photos sur son téléphone<small>tout de suite</small></li><li>${D.urg==="now"?"SMS « Julien est en route » avec son heure d'arrivée":"SMS de rappel la veille au soir"}<small>${D.urg==="now"?"le jour J":"la veille"}</small></li><li>Facture par mail, puis demande d'avis Google<small>après l'intervention</small></li></ol>
+  <div class="nav2"><a class="btn g" href="#/artisan">Voir ce que Julien reçoit →</a></div></div>`;
+ $("#stp").innerHTML=h;
+ $("#side").innerHTML=`<h3>Votre demande</h3><dl><div><dt>Problème</dt><dd>${P?P.n:"—"}</dd></div><div><dt>Quand</dt><dd>${U?U.n:"—"}</dd></div><div><dt>Commune</dt><dd id="sv">${CP[D.cp]||"—"}</dd></div><div><dt>Photos</dt><dd id="sp">${D.photos.length}</dd></div></dl><div class="est"><small>Prix indicatif, déplacement compris</small><b>${price()}</b><small>Le prix exact est validé avec vous avant de commencer.</small></div>`;
+ if(D.step===2){const cp=$("#cp"),m=$("#cpm"),chk=()=>{D.cp=cp.value;const v=CP[cp.value];m.className="msg "+(v?"ok":cp.value.length===5?"ko":"");m.textContent=v?"Parfait, j'interviens à "+v+".":cp.value.length===5?"C'est un peu loin, mais appelez-moi, on en parle.":"";$("#n3").disabled=!(D.sl&&v);$("#sv").textContent=v||"—"};cp.oninput=chk;chk();
+  $("#drop").onclick=()=>$("#file").click();$("#file").onchange=e=>{[...e.target.files].slice(0,3).forEach(f=>{const r=new FileReader();r.onload=()=>{D.photos.push(r.result);$("#th").innerHTML=D.photos.map(u=>`<img src="${u}" alt="">`).join("");$("#sp").textContent=D.photos.length};r.readAsDataURL(f)})}}
+ if(D.step===4)document.querySelectorAll("#tl li").forEach((d,i)=>setTimeout(()=>d.classList.add("in"),250+i*450))}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.closest("#stp"))return;
+ if(b.dataset.pb){D.pb=b.dataset.pb;D.step=1}else if(b.dataset.u){D.urg=b.dataset.u;D.step=2;D.sl=null}else if(b.dataset.sl){D.sl=b.dataset.sl}else if(b.id==="n3"){D.step=3}else if(b.dataset.go){D.step=+b.dataset.go}else return;render()});
+document.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);D.n=f.get("n");D.t=f.get("t");D.id="D-"+(1043+Math.floor(Math.random()*50));const a=db();a.unshift({id:D.id,pb:D.pb,urg:D.urg,v:CP[D.cp],n:D.n,st:0,h:D.sl,web:1});sv(a);D.step=4;render()});
+let T=0;
+function art(){const a=db();$("#sum").innerHTML=`<span><b>${a.filter(x=>x.st===0).length}</b>à traiter</span><span><b>${a.filter(x=>x.urg==="now"&&x.st<2).length}</b>urgence${a.filter(x=>x.urg==="now"&&x.st<2).length>1?"s":""}</span><span><b>${a.filter(x=>x.st===1).length}</b>planifiée${a.filter(x=>x.st===1).length>1?"s":""}</span>`;
+ const l=a.filter(x=>x.st===T);$("#jobs").innerHTML=l.length?l.map(x=>`<div class="job"><div><b>${(PB.find(p=>p.id===x.pb)||{}).n}</b>${x.urg==="now"?'<span class="u">urgent</span>':""}<p>${x.n} · ${x.v} · ${x.h}${x.web?" · via le site":""}</p></div>${T<2?`<button data-mv="${x.id}">${T===0?"Accepter":"Marquer terminé"}</button>`:""}</div>`).join(""):`<p style="padding:24px 0;color:var(--mut)">Rien ici pour le moment.</p>`;
+ $("#sent").innerHTML=a.slice(0,5).map(x=>`<p><span>${x.st===2?"Demande d'avis Google":x.st===1?"Rappel la veille":"Confirmation de demande"} à ${x.n}</span><em>envoyé automatiquement</em></p>`).join("")}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;T=+b.dataset.t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));art()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mv]");if(!b)return;const a=db(),x=a.find(y=>y.id===b.dataset.mv);x.st++;sv(a);art()});
+function route(){const p=location.hash.slice(1)||"/";document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.p===p));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+p));if(p==="/demande")render();if(p==="/artisan")art();scrollTo(0,0)}
+addEventListener("hashchange",route);if(!document.querySelector(`.page[data-p="${location.hash.slice(1)||"/"}"]`))location.hash="#/";route();
+</script>
+<script id="nx-anim-js">
+(function(){
+ var CFG={"heads": "h1, h2", "step": 60, "dur": "1s", "ups": "p, h3, .qf tr, .zone2 li, figcaption", "imgs": ".p-ph", "skip": "#stp,#side,#sum,#jobs,#sent,#tl,#sv,#sp,#tabs,#cp,#cpm"};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+ var root=document.documentElement;root.classList.add("nx-on");
+ if(CFG.ease)root.style.setProperty("--nx-e",CFG.ease);
+ if(CFG.dur)root.style.setProperty("--nx-d",CFG.dur);
+ if(CFG.clip)root.style.setProperty("--nx-clip",CFG.clip);
+ var skip=CFG.skip||"";
+ function ok(el){if(!el||el.closest(".nx-h"))return false;if(skip&&el.closest(skip))return false;return el.closest("nav,header,footer,form,dialog,details")==null}
+ function split(h){
+  var k=0;
+  (function walk(n){
+   [].slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){
+     var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+     parts.forEach(function(p){
+      if(!p)return;
+      if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+      var w=document.createElement("span");w.className="nx-w";
+      var i=document.createElement("span");i.textContent=p;i.style.transitionDelay=(k++*CFG.step)+"ms";
+      w.appendChild(i);f.appendChild(w)});
+     c.parentNode.replaceChild(f,c);
+    }else if(c.nodeType===1&&c.tagName!=="BR")walk(c);
+   });
+  })(h);
+  h.classList.add("nx-h");if(CFG.h1mode)h.classList.add("nx-"+CFG.h1mode);
+  return k;
+ }
+ var io=new IntersectionObserver(function(es){
+  var i=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);
+   var d=t.classList.contains("nx-h")?0:Math.min(i++,6)*90;
+   (t.__nx||[t]).forEach(function(x,k){setTimeout(function(){x.classList.add("is")},d+k*180)})});
+ },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+ document.querySelectorAll(CFG.heads).forEach(function(h){if(!ok(h))return;
+  if(h.tagName==="H1"&&CFG.line){var em=h.querySelector(CFG.line);if(em)em.classList.add("nx-line")}
+  split(h);io.observe(h)});
+ document.querySelectorAll(CFG.ups).forEach(function(el){if(!ok(el)||el.classList.contains("nx-img"))return;
+  if(el.tagName==="P"&&el.textContent.trim().length<25)return;
+  el.classList.add("nx-up");io.observe(el)});
+ document.querySelectorAll(CFG.imgs).forEach(function(el){if(!ok(el))return;
+  el.classList.add("nx-img");if(CFG.nozoom)el.classList.add("nx-nz");
+  if(el.tagName==="IMG"){var w=el.parentElement;w.__nx=(w.__nx||[]).concat(el);if(!w.__nxo){w.__nxo=1;io.observe(w)}}else io.observe(el)});
+})();
+</script>
+<a href="/" id="nx-retour" style="position:fixed;left:14px;bottom:14px;z-index:250;background:#121214;color:#F7F5F0;font:700 13px/1 Arial,sans-serif;padding:11px 14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&larr; Retour à Nexa Web</a></body></html>

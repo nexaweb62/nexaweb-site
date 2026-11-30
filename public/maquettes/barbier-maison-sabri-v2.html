@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Sabri · Barbier à Carvin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Caveat:wght@500;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16110e;--ink2:#2a211c;--bone:#efe7da;--bone2:#e6dccb;--line:#cdbfa9;--ox:#7a1f1c;--brass:#b8893d;--muted:#857866;--ok:#2f7d4a;
+--d:"Alfa Slab One",Georgia,serif;--b:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bone);color:var(--ink);font:16px/1.55 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink2)}
+.w{width:min(1200px,92vw);margin-inline:auto}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ox)}
+h1,h2,h3{font-family:var(--d);font-weight:380;letter-spacing:-.02em;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:1.5px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;background:transparent;transition:background .18s,color .18s,border-color .18s}
+.btn.p{background:var(--ink);color:var(--bone)}.btn.p:hover{background:var(--ox);border-color:var(--ox)}
+.btn:not(.p):hover{background:var(--ink);color:var(--bone)}
+.btn:disabled{opacity:.35;pointer-events:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(239,231,218,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--d);font-size:22px;font-weight:600;text-decoration:none}.logo i{color:var(--ox);font-weight:400}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;opacity:.7;padding:4px 0;border-bottom:1.5px solid transparent}
+nav a:hover,nav a.on{opacity:1;border-color:var(--ink)}
+.st{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:0;background:var(--muted)}.dot.on{background:var(--ok);box-shadow:0 0 0 4px rgba(47,125,74,.18)}
+.hd .btn{padding:10px 16px;font-size:14px}
+.burger{display:none;background:none;border:0;font-weight:600}
+
+.page{display:none}.page.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:calc(100vh - 68px);border-bottom:1px solid var(--ink)}
+.hero .txt{padding:64px 56px 56px 0;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero h1{font-size:clamp(48px,7vw,104px);font-variation-settings:"opsz" 144}
+.hero h1 em{color:var(--ox);font-weight:300}
+.hero p{font-size:18px;max-width:38ch;color:var(--ink2);margin-top:24px}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph figcaption{position:absolute;left:20px;bottom:20px;background:var(--bone);padding:10px 14px;font-size:13px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.facts div{padding:18px 0}.facts b{display:block;font-family:var(--d);font-size:30px;font-weight:400}.facts span{font-size:13px;color:var(--muted)}
+.sec{padding:96px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.two .ph{aspect-ratio:4/5;overflow:hidden}
+.two h2{font-size:clamp(36px,4.5vw,60px);margin:14px 0 22px}
+.two p{color:var(--ink2);max-width:48ch;margin-bottom:14px}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;height:420px}
+.strip>div{overflow:hidden}
+.band{background:var(--ink);color:var(--bone)}
+.band .two p{color:#cfc4b2}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3a302a;margin-top:48px}
+.steps div{background:var(--ink);padding:28px}.steps b{font-family:var(--d);font-size:40px;color:var(--brass);font-weight:300}
+.steps h3{font-size:22px;margin:10px 0 8px}.steps p{font-size:14px;color:#bfb3a0}
+.reviews{border:1.5px dashed var(--line);padding:40px;text-align:center;color:var(--muted)}
+
+/* tarifs */
+.ph-h{padding:72px 0 40px;border-bottom:1px solid var(--ink)}
+.ph-h h1{font-size:clamp(48px,7vw,96px)}
+.ph-h p{margin-top:18px;max-width:52ch;color:var(--ink2);font-size:17px}
+.cat{display:grid;grid-template-columns:260px 1fr;gap:48px;padding:56px 0;border-bottom:1px solid var(--line)}
+.cat h2{font-size:34px}
+.row{display:grid;grid-template-columns:1fr auto auto auto;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row h3{font-size:24px;font-weight:450}.row p{font-size:14px;color:var(--ink2);margin-top:4px}
+.row .t{font-size:13px;color:var(--muted)}.row .pr{font-family:var(--d);font-size:26px;min-width:64px;text-align:right}
+.row .btn{padding:9px 14px;font-size:13px}
+.note{padding:28px 0;font-size:14px;color:var(--muted)}
+
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 360px;gap:48px;padding:48px 0 96px}
+.prog{display:flex;gap:6px;margin-bottom:32px}
+.prog span{flex:1;height:3px;background:var(--line)}.prog span.on{background:var(--ink)}
+.stp h2{font-size:38px;margin-bottom:6px}.stp>p{color:var(--muted);margin-bottom:24px}
+.list{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:18px 20px;background:#f6f0e6;border:1.5px solid var(--line);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}.opt.sel{border-color:var(--ink);background:var(--ink);color:var(--bone)}
+.opt b{font-weight:600;font-size:16px}.opt small{display:block;font-size:13px;opacity:.7;margin-top:2px}
+.opt .pr{font-family:var(--d);font-size:22px}
+.pros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pros .opt{flex-direction:column;align-items:flex-start}
+.ava{width:52px;height:52px;border-radius:0;overflow:hidden;margin-bottom:10px;background:var(--bone2);display:grid;place-items:center;font-family:var(--d);font-size:22px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.day{flex:0 0 74px;padding:12px 0;text-align:center;background:#f6f0e6;border:1.5px solid var(--line)}
+.day small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.day b{font-family:var(--d);font-size:26px;font-weight:400}
+.day.sel{background:var(--ink);color:var(--bone);border-color:var(--ink)}.day.sel small{color:#bfb3a0}
+.day:disabled{opacity:.35;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:22px}
+.slot{padding:11px 0;border:1.5px solid var(--line);background:#f6f0e6;font-weight:600;font-variant-numeric:tabular-nums}
+.slot:hover{border-color:var(--ink)}.slot.sel{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.slot:disabled{opacity:.3;text-decoration:line-through}
+.grp{font-size:13px;font-weight:600;color:var(--muted);margin-top:20px}
+form.f{display:grid;gap:14px;max-width:460px}
+label{font-size:13px;font-weight:600}
+input{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--line);background:#f6f0e6;font:inherit}
+input:focus{outline:none;border-color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}.chk input{width:auto;margin-top:3px}
+.nav2{display:flex;gap:10px;margin-top:28px}
+.sum{position:sticky;top:96px;align-self:start;background:var(--ink);color:var(--bone);padding:28px}
+.sum h3{font-size:24px;font-style:italic;margin-bottom:18px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}
+.sum dt{color:#a99c88}.sum dd{text-align:right;font-weight:600}
+.sum .tot{border-top:1px solid #3a302a;margin-top:18px;padding-top:16px;display:flex;justify-content:space-between;font-family:var(--d);font-size:26px}
+.sum small{display:block;margin-top:14px;color:#a99c88;font-size:12px}
+.done{text-align:left;max-width:560px}
+.done .ref{display:inline-block;font-family:var(--d);font-size:20px;background:var(--brass);color:var(--ink);padding:6px 12px;margin:14px 0}
+.auto{margin-top:28px;border:1.5px solid var(--line);background:#f6f0e6}
+.auto div{display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}.auto div:last-child{border:0}
+.auto b{color:var(--ok)}
+
+/* pro */
+.pro{padding:48px 0 96px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+.kpi div{background:#f6f0e6;padding:20px}.kpi b{font-family:var(--d);font-size:36px;font-weight:400;display:block}.kpi span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:10px 8px;border-bottom:1.5px solid var(--ink)}
+td{padding:14px 8px;border-bottom:1px solid var(--line)}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;background:var(--bone2)}.tag.web{background:var(--ox);color:var(--bone)}
+.empty{padding:40px 8px;color:var(--muted)}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:56px 0 96px}
+.ct .big{font-family:var(--d);font-size:34px;line-height:1.15;margin-top:10px}
+.hours{width:100%;margin-top:10px}.hours td{padding:12px 0}.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--ox);font-weight:600}
+.map{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,var(--bone2) 0 12px,#e1d6c3 12px 24px);display:grid;place-items:center;font-size:14px;color:var(--muted);border:1px solid var(--line)}
+
+footer{background:var(--ink);color:#bfb3a0;padding:48px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--bone);font-family:var(--d);font-size:22px;font-weight:500}
+.demo{position:fixed;bottom:14px;right:14px;z-index:30;background:var(--brass);color:var(--ink);font-size:12px;font-weight:700;padding:8px 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bone);padding:14px 20px;font-size:14px;z-index:40;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:900px){
+ nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bone);padding:20px 4vw;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}.burger{display:block}.st{display:none}
+ .hero,.two,.bk,.ct,.cat{grid-template-columns:1fr}
+ .hero .txt{padding:40px 0}.hero .ph{min-height:60vh}
+ .strip{grid-template-columns:1fr 1fr;height:auto}.strip>div{aspect-ratio:1}.strip>div:first-child{grid-column:1/-1;aspect-ratio:16/10}
+ .steps,.pros{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}
+ .row{grid-template-columns:1fr auto}.row .t,.row .btn{display:none}
+ .sum{position:static;order:-1}
+ table th:nth-child(4),table td:nth-child(4){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* accueil fait main : photo à gauche, carte des prix façon ardoise */
+.h3x{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;padding:40px 0 72px;border-bottom:1px solid var(--ink)}
+.h3-ph{margin:0}.h3-ph img{height:min(78vh,760px)}
+.h3-ph figcaption,.duo2 figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.h3-txt{display:flex;flex-direction:column;padding-top:12px}
+.h3-txt h1{font-size:clamp(52px,6.4vw,96px);font-variation-settings:"opsz" 144}
+.h3-txt h1 em{color:var(--ox);font-weight:300}
+.h3-intro{font-size:17px;color:var(--ink2);max-width:36ch;margin:22px 0 34px}
+.carte{border-top:2px solid var(--ink);padding-top:14px}
+.carte-t{font-family:var(--d);font-style:normal;font-weight:600;font-size:22px;margin-bottom:8px}
+.li{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:16px}
+.li i{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px)}
+.li b{font-weight:600;white-space:nowrap}
+.carte-plus{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;text-underline-offset:4px}
+.h3-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:34px}
+.h3-cta p{font-size:14px;color:var(--muted)}.h3-cta b{color:var(--ink)}
+.temps{padding:110px 0 40px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:end}
+.temps h2{font-size:clamp(36px,4.4vw,62px)}.temps h2 em{color:var(--ox)}
+.temps p{color:var(--ink2)}
+.duo2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:20px;align-items:start;padding-bottom:110px}
+.duo2 figure{margin:0}.duo2 figure:first-child img{height:560px}.duo2 figure:last-child{margin-top:120px}.duo2 figure:last-child img{height:380px}
+.resa2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:start}
+.resa2 h2{font-size:clamp(36px,4.4vw,58px);margin-bottom:20px}
+.resa2 p{opacity:.85;max-width:44ch}
+.horaires .li i{border-color:rgba(239,231,218,.35)}
+.avis2{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px!important}
+.avis2 h2{font-size:34px}.avis2 p{color:var(--muted);font-size:15px}
+@media (max-width:820px){
+ .h3x,.temps,.resa2{grid-template-columns:1fr;gap:28px}
+ .h3x{padding:20px 0 48px}.h3-ph img{height:56vh}
+ .temps{padding:72px 0 28px}
+ .duo2{grid-template-columns:1fr 1fr;gap:12px;padding-bottom:72px}.duo2 figure:first-child img{height:300px}.duo2 figure:last-child{margin-top:60px}.duo2 figure:last-child img{height:220px}
+}
+</style>
+
+<style id="nx-anim">
+/* Animations Nexa Web : textes et photos qui apparaissent au défilement */
+.nx-h .nx-w,.nx-h .nx-w>span{background:none}
+.nx-h .nx-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .04em .12em;margin:-.2em -.04em -.12em}
+.nx-h .nx-w>span{display:inline-block;will-change:transform}
+html.nx-on .nx-h .nx-w>span{transform:translateY(105%);transition:transform var(--nx-d,1s) var(--nx-e,cubic-bezier(.16,1,.3,1)),opacity var(--nx-d,1s),filter var(--nx-d,1s),letter-spacing var(--nx-d,1s)}
+html.nx-on .nx-h.nx-blur .nx-w>span{transform:translateY(30%);opacity:0;filter:blur(10px)}
+html.nx-on .nx-h.nx-track .nx-w>span{transform:none;opacity:0;letter-spacing:.35em}
+html.nx-on .nx-h.is .nx-w>span{transform:none;opacity:1;filter:none;letter-spacing:inherit}
+html.nx-on .nx-up{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s var(--nx-e,cubic-bezier(.16,1,.3,1))}
+html.nx-on .nx-up.is{opacity:1;transform:none}
+html.nx-on .nx-img{overflow:hidden}
+html.nx-on img.nx-img{clip-path:var(--nx-clip,inset(100% 0 0 0));opacity:0;transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),opacity 1s ease}
+html.nx-on img.nx-img.is{opacity:1}
+html.nx-on .nx-img>img{clip-path:var(--nx-clip,inset(100% 0 0 0));transform:scale(1.12);transition:transform 1.8s cubic-bezier(.16,1,.3,1),clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.nx-on .nx-img.is>img,html.nx-on img.nx-img.is{clip-path:inset(0 0 0 0);transform:none}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transform:none!important;opacity:1}
+html.nx-on .nx-nz>img,html.nx-on img.nx-nz{transition:clip-path 1.6s cubic-bezier(.65,0,.25,1)!important}
+html.nx-on .nx-line{position:relative}
+html.nx-on .nx-line::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.07em;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1) .9s}
+html.nx-on .nx-h.is .nx-line::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){html.nx-on *{transition:none!important;clip-path:none!important;transform:none!important;opacity:1!important;filter:none!important}}
+
+/* menu visible sur téléphone : une ligne qu'on fait glisser */
+@media(max-width:900px){
+ header .w{flex-wrap:wrap!important;height:auto!important;row-gap:0;padding-top:10px!important}
+ header nav{display:flex!important;position:static!important;flex-direction:row!important;order:9;width:100%;gap:22px!important;overflow-x:auto;white-space:nowrap;padding:11px 0 10px!important;margin:8px 0 0!important;border:0!important;border-top:1px solid rgba(128,128,128,.25)!important;background:none!important;font-size:14px!important;scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{display:inline-block!important;flex:none;padding:0!important}
+ header .burger{display:none!important}
+}
+.nx-up{opacity:1!important;transform:none!important}
+h1 em,h1 i,h2 em,h2 i{font-style:normal!important;color:inherit!important}
+.logo i,.logo em{font-style:normal!important;color:inherit!important}
+h1,h2,h3{font-weight:400!important;letter-spacing:0}
+/* la carte écrite à la craie sur l'ardoise du salon */
+.carte{background:#2b2d2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");color:#f1eee6;border:10px solid #7a5434!important;outline:1px solid #5a3c23;padding:18px 22px 16px!important;box-shadow:0 14px 26px -12px rgba(0,0,0,.45);transform:rotate(-.6deg);margin-top:6px}
+.carte .carte-t{font-family:"Caveat",cursive;font-style:normal;font-size:34px;font-weight:700;margin:0 0 4px;color:#fff}
+.carte .li{font-family:"Caveat",cursive;font-size:25px;border-color:rgba(255,255,255,.12)!important;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.6,0,.3,1)}
+.carte .li span,.carte .li b{color:#f1eee6!important;font-weight:500}
+.carte .li i{border-color:rgba(255,255,255,.35)!important}
+.carte.ecrit .li{clip-path:inset(0 0 0 0)}
+.carte.ecrit .li:nth-of-type(2){transition-delay:.35s}.carte.ecrit .li:nth-of-type(3){transition-delay:.7s}.carte.ecrit .li:nth-of-type(4){transition-delay:1.05s}.carte.ecrit .li:nth-of-type(5){transition-delay:1.4s}.carte.ecrit .li:nth-of-type(6){transition-delay:1.75s}
+.carte .carte-plus{color:#f1eee6;font-family:"Caveat",cursive;font-size:22px}
+@media (prefers-reduced-motion:reduce){.carte .li{clip-path:none;transition:none}}
+
+/* mise en page décalée, à la main : un bloc à gauche, le suivant à droite */
+@media(min-width:1000px){
+.w.temps{margin-left:auto!important;margin-right:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;width:min(1000px,88vw)!important}
+.w.duo2{margin-left:0!important;margin-right:auto!important;width:min(1240px,88vw)!important}
+.avis2{margin-left:max(3vw,calc((100vw - 1180px)/2 - 7vw))!important;margin-right:auto!important;width:min(1000px,88vw)!important}
+}
+
+/* police du métier */
+h1,h2,h3,.logo{font-family:var(--d)!important;font-weight:400!important;letter-spacing:.005em}
+h1{font-size:clamp(46px,5.4vw,84px)!important;line-height:1!important}
+
+/* polices et couleurs du métier, v3 */
+:root{--ox:#6b1e2b;--bone:#f1e8e3;--bone2:#e8d9d3;--line:#d3bcb4;--d:"Abril Fatface",Georgia,serif}
+h1,h2,h3,.logo{font-family:var(--d)!important;font-weight:400!important;letter-spacing:.003em!important}
+h1,.logo{color:var(--ink)}
+.resa2 h2,.resa2 h3{color:#f1e8e3!important}
+h1{font-size:clamp(50px,5.8vw,92px)!important;line-height:.98!important}
+.btn,.cta,a.prdv{background:var(--ox)!important;border-color:var(--ox)!important;color:#fff!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+
+/* titres Maison Sabri : serif classique de barbier, bordeaux */
+h1,h2,h3,.logo{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight","Helvetica Neue",Arial,sans-serif!important;font-weight:700!important;letter-spacing:-.028em!important;font-style:normal!important}
+h1{font-weight:800!important;line-height:1.02!important}
+h1 em,h2 em,h3 em,.logo i,.sum h3{font-style:normal!important}
+:root{--d:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight","Helvetica Neue",Arial,sans-serif}
+h1{font-size:clamp(48px,5.4vw,86px)!important;line-height:1.02!important}
+.logo{font-weight:800!important}
+
+/* titres Sabri : enseigne de barbier, encre noire */
+:root{--d:"Big Shoulders Display","Arial Narrow",Arial,sans-serif}
+h1,h2,h3,.logo{font-family:"Big Shoulders Display","Arial Narrow",Arial,sans-serif!important;color:var(--ink);font-style:normal!important}
+h1,h2{text-transform:uppercase;font-weight:800!important;letter-spacing:.005em!important;line-height:.92!important}
+h1{font-size:clamp(56px,6.6vw,104px)!important}
+h3{font-weight:700!important;letter-spacing:.01em!important;text-transform:uppercase}
+.logo{text-transform:uppercase;font-weight:800!important;letter-spacing:.04em!important;font-size:24px!important}
+.logo i,h1 em,h2 em,h3 em{color:inherit!important;font-weight:inherit!important;font-style:normal!important}
+.resa2 h2,[class*="noir"] h2,.salon h2{color:#f1e8e3}
+
+/* hero plein cadre */
+.hx{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;background:#16110e;overflow:hidden;color:#f1e8e3}
+.hx-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform:scale(1.04);animation:hxz 14s ease-out forwards}
+@keyframes hxz{to{transform:scale(1)}}
+.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,10,.92) 0%,rgba(18,12,10,.72) 38%,rgba(18,12,10,.15) 70%,rgba(18,12,10,.35) 100%),linear-gradient(0deg,rgba(18,12,10,.7),transparent 45%)}
+.hx-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:end;padding-top:120px;padding-bottom:64px}
+.hx-lieu{font-size:15px;color:#d8b98a;margin-bottom:14px}
+.hx h1{color:#f1e8e3!important;font-size:clamp(60px,7.4vw,120px)!important;max-width:12ch}
+.hx-intro{font-size:18px;line-height:1.55;color:rgba(241,232,227,.82);max-width:40ch;margin:22px 0 30px}
+.hx .h3-cta{padding-top:0;margin-top:0}.hx .h3-cta p{color:rgba(241,232,227,.7)}.hx .h3-cta b{color:#fff}
+.hx .btn.p{background:var(--ox);border-color:var(--ox);color:#fff;font-size:16px;padding:15px 26px}
+.hx .carte{transform:rotate(1.2deg);margin-bottom:6px}
+.file{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.file div{display:flex;align-items:center;gap:10px;background:rgba(241,232,227,.08);border:1px solid rgba(241,232,227,.18);padding:9px 14px 9px 12px;font-size:14px;backdrop-filter:blur(6px)}
+.file i{width:9px;height:9px;border-radius:50%;background:#8a8079;flex:none}
+.file .ok i{background:#5fbf7f;box-shadow:0 0 0 4px rgba(95,191,127,.18)}
+.file .wait i{background:#d8b98a}
+.file b{font-weight:700;color:#fff}.file span{color:rgba(241,232,227,.72)}
+@media(max-width:900px){.hx{min-height:auto}.hx-in{grid-template-columns:1fr;gap:36px;padding-top:180px;padding-bottom:40px}.hx::after{background:linear-gradient(0deg,rgba(18,12,10,.95) 0%,rgba(18,12,10,.8) 55%,rgba(18,12,10,.25) 100%)}.hx h1{font-size:clamp(52px,15vw,80px)!important}}
+@media(prefers-reduced-motion:reduce){.hx-bg{animation:none;transform:none}}
+
+.gmap{display:flex;flex-direction:column;gap:12px}
+.gmap-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.gmap-tabs button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.gmap-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.gmap-f{position:relative;aspect-ratio:4/3;background:#2a211c;overflow:hidden;border:1px solid var(--line)}
+.gmap-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85)}
+.gmap-b{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.gmap-b a{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<header><div class="w hd">
+  <a class="logo" href="#/">Maison <i>Sabri</i></a>
+  <nav id="nav">
+    <a href="#/">Accueil</a><a href="#/tarifs">Tarifs</a><a href="#/reserver">Réserver</a><a href="#/contact">Infos pratiques</a><a href="#/pro">Espace pro</a>
+  </nav>
+  <span class="st"><span class="dot" id="dot"></span><span id="state"></span></span>
+  <a class="btn p" href="#/reserver">Prendre RDV</a>
+  <button class="burger" id="burger" aria-label="Menu">Menu</button>
+</div></header>
+
+<!-- ACCUEIL -->
+<main>
+<section class="page" data-p="/">
+  <div class="hx">
+    <img class="hx-bg" src="images/accueil.jpg" alt="Le salon Maison Sabri : fauteuil de barbier en cuir, mur bordeaux et lampes en laiton">
+    <div class="w hx-in">
+      <div class="hx-txt">
+        <p class="hx-lieu">Barbier à Carvin, du mardi au samedi</p>
+        <h1>Le dégradé qui tient deux semaines.</h1>
+        <p class="hx-intro">Dégradé américain, taper, à blanc ou coupe aux ciseaux. Taille de barbe et rasage à la serviette chaude.</p>
+        <div class="h3-cta"><a class="btn p" href="#/reserver">Réserver</a><p>Prochain créneau libre : <b id="nextSlot">—</b></p></div>
+        <div class="file" id="file" aria-live="polite"></div>
+      </div>
+      <div class="carte">
+        <p class="carte-t">La carte</p>
+        <div class="li"><span>Dégradé</span><i></i><b>18 €</b></div>
+        <div class="li"><span>Coupe + barbe</span><i></i><b>25 €</b></div>
+        <div class="li"><span>Taille de barbe</span><i></i><b>10 €</b></div>
+        <div class="li"><span>Rasage à l'ancienne</span><i></i><b>15 €</b></div>
+        <div class="li"><span>Coupe enfant</span><i></i><b>12 €</b></div>
+        <a class="carte-plus" href="#/tarifs">Toute la carte</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="w temps">
+    <h2>Contours à la lame, serviette chaude pour finir.</h2>
+    <p>Tondeuse sur les côtés, ciseaux sur le dessus. Pour la barbe, tondeuse pour le volume puis rasoir pour une ligne nette. Comptez 30 minutes pour une coupe, 45 avec la barbe.</p>
+  </div>
+  <div class="w duo2">
+    <figure><img src="images/barbe.jpg" alt="Barbier qui taille une barbe au rasoir"><figcaption>Contours au rasoir, toujours.</figcaption></figure>
+    <figure><img src="images/outils.jpg" alt="Outils de barbier sur le comptoir"><figcaption>Lames changées à chaque client.</figcaption></figure>
+  </div>
+
+  <div class="sec band">
+    <div class="w resa2">
+      <div><h2>Réservez, on vous garde le fauteuil.</h2><p>Pas d'appli à télécharger. Vous choisissez la prestation, le barbier et l'heure. Un SMS confirme, un autre vous rappelle la veille.</p></div>
+      <div class="horaires">
+        <p class="carte-t" style="color:var(--brass)">Horaires</p>
+        <div class="li"><span>Mardi au jeudi</span><i></i><b>9h30 – 19h</b></div>
+        <div class="li"><span>Vendredi</span><i></i><b>9h30 – 20h</b></div>
+        <div class="li"><span>Samedi</span><i></i><b>9h – 18h</b></div>
+        <div class="li"><span>Dimanche, lundi</span><i></i><b>Fermé</b></div>
+        <a class="btn p" href="#/reserver" style="margin-top:28px;background:var(--bone);color:var(--ink);border-color:var(--bone)">Choisir un créneau</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec w avis2">
+    <h2>Les avis</h2>
+    <p>Les avis Google du salon s'afficheront ici automatiquement.</p>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="page" data-p="/tarifs">
+  <div class="w ph-h"><p class="k">Tarifs 2026</p><h1 style="margin-top:14px">Les prestations</h1><p>Prix TTC, payables sur place en espèces ou par carte. Le bouton « Réserver » à côté de chaque prestation vous emmène directement au choix du créneau.</p></div>
+  <div class="w" id="cats"></div>
+  <p class="w note">Étudiants : −4 € sur toutes les coupes, sur présentation de la carte, du mardi au jeudi.</p>
+</section>
+
+<!-- RESERVER -->
+<section class="page" data-p="/reserver">
+  <div class="w bk">
+    <div>
+      <div class="prog" id="prog"><span></span><span></span><span></span><span></span></div>
+      <div id="step"></div>
+    </div>
+    <aside class="sum" id="sum"></aside>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" data-p="/contact">
+  <div class="w ph-h"><p class="k">Infos pratiques</p><h1 style="margin-top:14px">Venir au salon</h1></div>
+  <div class="w ct">
+    <div>
+      <p class="k">Adresse</p><p class="big">12 rue de l'Exemple<br>62220 Carvin</p>
+      <p style="margin-top:12px;color:var(--ink2)">Places gratuites devant le salon.</p>
+      <p class="k" style="margin-top:40px">Téléphone</p><p class="big">03 21 00 00 00</p>
+      <p class="k" style="margin-top:40px">Horaires</p>
+      <table class="hours" id="hours"></table>
+    </div>
+    <div class="gmap">
+      <div class="gmap-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-v="plan">Plan</button>
+        <button type="button" role="tab" aria-selected="false" data-v="sat">Vue du ciel</button>
+        
+      </div>
+      <div class="gmap-f"><iframe id="gmapF" allowfullscreen title="Carte Google Maps du salon" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=50.4931,2.9578&z=17&hl=fr&output=embed"></iframe></div>
+      <div class="gmap-b"><a href="https://www.google.com/maps/@?api=1&map_action=map&center=50.4931,2.9578&zoom=18&basemap=satellite" target="_blank" rel="noopener">Ouvrir dans Google Maps</a><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=50.4931,2.9578" target="_blank" rel="noopener">Vue de la rue (Street View)</a><a href="https://www.google.com/maps/dir/?api=1&destination=50.4931,2.9578" target="_blank" rel="noopener">Itinéraire</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRO -->
+<section class="page" data-p="/pro">
+  <div class="w pro">
+    <p class="k">Espace pro · vue du barbier</p>
+    <h1 style="font-size:clamp(40px,5vw,64px);margin-top:14px">Les rendez-vous</h1>
+    <p style="color:var(--ink2);margin-top:12px;max-width:60ch">Chaque réservation faite sur le site arrive ici automatiquement. Faites une réservation test dans l'onglet « Réserver », puis revenez voir.</p>
+    <div class="kpi" id="kpi"></div>
+    <table><thead><tr><th>Date</th><th>Heure</th><th>Client</th><th>Prestation</th><th>Barbier</th><th>Source</th></tr></thead><tbody id="rdv"></tbody></table>
+    <button class="btn" id="reset" style="margin-top:24px">Effacer les réservations de test</button>
+  </div>
+</section>
+</main>
+
+<footer><div class="w"><b>Maison Sabri</b><span>12 rue de l'Exemple, 62220 Carvin · 03 21 00 00 00</span><span>Site et réservation : Nexa Web</span></div></footer>
+<span class="demo">Maquette Nexa Web · données fictives</span>
+<div class="toast" id="toast"></div>
+
+<script>
+const SERVICES=[
+ {c:"Coupes",items:[
+  {id:"deg",n:"Dégradé",d:"Américain, taper ou à blanc. Shampoing compris.",t:30,p:18},
+  {id:"cla",n:"Coupe classique",d:"Ciseaux et tondeuse.",t:25,p:15},
+  {id:"enf",n:"Coupe enfant",d:"Jusqu'à 12 ans.",t:20,p:12},
+  {id:"tond",n:"Tondeuse une hauteur",d:"Rapide, une seule hauteur partout.",t:15,p:10}]},
+ {c:"Barbe",items:[
+  {id:"bar",n:"Taille de barbe",d:"Tondeuse, contours au rasoir, huile.",t:20,p:10},
+  {id:"ras",n:"Rasage traditionnel",d:"Serviette chaude, mousse, rasoir.",t:30,p:15},
+  {id:"con",n:"Contours",d:"Nuque et tempes, entre deux coupes.",t:10,p:5}]},
+ {c:"Formules",items:[
+  {id:"cb",n:"Coupe + barbe",d:"Dégradé et taille de barbe, serviette chaude.",t:45,p:25},
+  {id:"pc",n:"Père + fils",d:"Une coupe adulte et une coupe enfant, à la suite.",t:50,p:27}]}
+];
+const ALL=SERVICES.flatMap(c=>c.items);
+const BARBERS=[{id:"any",n:"Peu importe",s:"Le premier disponible"},{id:"sab",n:"Sabri",s:"Dégradés, barbes"},{id:"yan",n:"Yanis",s:"Coupes enfants, ciseaux"}];
+const HOURS={0:null,1:null,2:[9.5,19],3:[9.5,19],4:[9.5,19],5:[9.5,20],6:[9,18]};
+const JOURS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const $=s=>document.querySelector(s);
+const fmtH=h=>Math.floor(h)+"h"+(h%1?String(Math.round(h%1*60)).padStart(2,"0"):"00");
+const key=d=>d.toISOString().slice(0,10);
+function store(){try{return JSON.parse(localStorage.getItem("ms_rdv")||"[]")}catch(e){return window._mem||[]}}
+function save(a){window._mem=a;try{localStorage.setItem("ms_rdv",JSON.stringify(a))}catch(e){}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
+function seeded(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return()=>((h=(h*1103515245+12345)|0)>>>0)/4294967296}
+
+/* open status */
+(function(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,o=HOURS[n.getDay()];const open=o&&h>=o[0]&&h<o[1];
+ $("#dot").classList.toggle("on",!!open);$("#state").textContent=open?"Ouvert, jusqu'à "+fmtH(o[1]):"Fermé actuellement";
+ let t="";for(const d of [2,3,4,5,6,0,1]){const x=HOURS[d];t+=`<tr class="${d===n.getDay()?"today":""}"><td>${JOURS[d]}</td><td>${x?fmtH(x[0])+" – "+fmtH(x[1]):"Fermé"}</td></tr>`}$("#hours").innerHTML=t})();
+
+/* slots */
+function slotsFor(date,barber){const o=HOURS[date.getDay()];if(!o)return[];const r=seeded(key(date)+barber),now=new Date(),taken=store().filter(b=>b.date===key(date));
+ const out=[];for(let h=o[0];h<=o[1]-.5;h+=.5){let busy=r()<.38;if(key(date)===key(now)&&h<=now.getHours()+now.getMinutes()/60+.5)busy=true;
+  if(taken.some(b=>b.h===h&&(barber==="any"?false:b.b===barber)))busy=true;out.push({h,busy})}return out}
+function nextFree(){const d=new Date();for(let i=0;i<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);const s=slotsFor(x,"sab").find(s=>!s.busy);if(s)return(i===0?"Auj. ":i===1?"Dem. ":JOURS[x.getDay()].slice(0,3)+". ")+fmtH(s.h)}return"—"}
+$("#nextSlot").textContent=nextFree();
+
+/* tarifs */
+$("#cats").innerHTML=SERVICES.map(c=>`<div class="cat"><h2>${c.c}</h2><div>${c.items.map(s=>`<div class="row"><div><h3>${s.n}</h3><p>${s.d}</p></div><span class="t">${s.t} min</span><span class="pr">${s.p} €</span><a class="btn" href="#/reserver" data-s="${s.id}">Réserver</a></div>`).join("")}</div></div>`).join("");
+document.addEventListener("click",e=>{const a=e.target.closest("[data-s]");if(a){B={s:a.dataset.s,step:1}}});
+
+/* booking */
+let B={step:0};
+function render(){
+ document.querySelectorAll("#prog span").forEach((s,i)=>s.classList.toggle("on",i<=Math.min(B.step,3)));
+ const S=ALL.find(x=>x.id===B.s),BA=BARBERS.find(x=>x.id===B.b);let h="";
+ if(B.step===0){h=`<div class="stp"><h2>Quelle prestation ?</h2><p>Étape 1 sur 4</p>${SERVICES.map(c=>`<p class="grp">${c.c}</p><div class="list" style="margin-top:8px">${c.items.map(s=>`<button class="opt ${B.s===s.id?"sel":""}" data-pick="${s.id}"><span><b>${s.n}</b><small>${s.t} min · ${s.d}</small></span><span class="pr">${s.p} €</span></button>`).join("")}</div>`).join("")}</div>`}
+ if(B.step===1){h=`<div class="stp"><h2>Avec qui ?</h2><p>Étape 2 sur 4</p><div class="pros">${BARBERS.map(b=>`<button class="opt ${B.b===b.id?"sel":""}" data-bar="${b.id}"><span class="ava">${b.id==="any"?"✦":b.n[0]}</span><b>${b.n}</b><small>${b.s}</small></button>`).join("")}</div><div class="nav2"><button class="btn" data-go="0">← Retour</button></div></div>`}
+ if(B.step===2){const d0=new Date();d0.setHours(0,0,0,0);let days="";for(let i=0;i<21;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);const cl=!HOURS[d.getDay()];days+=`<button class="day ${B.date===key(d)?"sel":""}" data-day="${key(d)}" ${cl?"disabled":""}><small>${i===0?"Auj.":JOURS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MOIS[d.getMonth()]}</small></button>`}
+  let sl="";if(B.date){const d=new Date(B.date+"T12:00");const s=slotsFor(d,B.b);const g=[["Matin",s.filter(x=>x.h<12)],["Après-midi",s.filter(x=>x.h>=12&&x.h<17)],["Soir",s.filter(x=>x.h>=17)]];
+   sl=g.filter(x=>x[1].length).map(([n,a])=>`<p class="grp">${n}</p><div class="slots" style="margin-top:8px">${a.map(x=>`<button class="slot ${B.h===x.h?"sel":""}" data-h="${x.h}" ${x.busy?"disabled":""}>${fmtH(x.h)}</button>`).join("")}</div>`).join("")||`<p class="grp">Plus de créneau ce jour-là.</p>`}
+  h=`<div class="stp"><h2>Quel jour, quelle heure ?</h2><p>Étape 3 sur 4 · les créneaux barrés sont déjà pris</p><div class="days">${days}</div>${sl}<div class="nav2"><button class="btn" data-go="1">← Retour</button></div></div>`}
+ if(B.step===3){h=`<div class="stp"><h2>Vos coordonnées</h2><p>Étape 4 sur 4 · pas de compte à créer</p><form class="f" id="form"><label>Prénom et nom<input name="n" required autocomplete="name" value="${B.n||""}"></label><label>Téléphone mobile<input name="t" required type="tel" autocomplete="tel" pattern="0[67][0-9 ]{8,12}" placeholder="06 12 34 56 78" value="${B.t||""}"></label><label class="chk"><input type="checkbox" checked name="r"> Recevoir un SMS de rappel la veille</label><div class="nav2"><button class="btn" type="button" data-go="2">← Retour</button><button class="btn p" type="submit">Confirmer le rendez-vous</button></div></form></div>`}
+ if(B.step===4){const d=new Date(B.date+"T12:00");h=`<div class="stp done"><p class="k" style="color:var(--ok)">Rendez-vous confirmé</p><h2 style="margin-top:12px">À ${JOURS[d.getDay()].toLowerCase()}, ${B.n.split(" ")[0]} !</h2><span class="ref">N° ${B.ref}</span><p style="color:var(--ink2)">${S.n} avec ${B.bn}, le ${d.getDate()} ${MOIS[d.getMonth()]} à ${fmtH(B.h)}.</p>
+  <div class="auto"><div><b>✓</b>SMS de confirmation envoyé au ${B.t} <em style="color:var(--muted)">(simulé)</em></div><div><b>✓</b>${B.r?"Rappel programmé la veille à 18h00":"Pas de rappel demandé"}</div><div><b>✓</b>RDV ajouté dans l'agenda du salon (onglet Espace pro)</div></div>
+  <div class="nav2"><button class="btn p" id="ics">Ajouter à mon agenda</button><a class="btn" href="#/pro">Voir côté barbier →</a></div></div>`}
+ $("#step").innerHTML=h;
+ const d=B.date?new Date(B.date+"T12:00"):null;
+ $("#sum").innerHTML=`<h3>Votre rendez-vous</h3><dl><dt>Prestation</dt><dd>${S?S.n:"—"}</dd><dt>Durée</dt><dd>${S?S.t+" min":"—"}</dd><dt>Barbier</dt><dd>${B.bn||(BA?BA.n:"—")}</dd><dt>Date</dt><dd>${d?JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]:"—"}</dd><dt>Heure</dt><dd>${B.h!=null?fmtH(B.h):"—"}</dd></dl><div class="tot"><span>Total</span><span>${S?S.p+" €":"—"}</span></div><small>Paiement sur place. Annulation gratuite jusqu'à 2 h avant.</small>`;
+}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#step"))return;
+ if(t.dataset.pick){B.s=t.dataset.pick;B.step=1}
+ else if(t.dataset.bar){B.b=t.dataset.bar;B.step=2;B.date=null;B.h=null}
+ else if(t.dataset.day){B.date=t.dataset.day;B.h=null}
+ else if(t.dataset.h){B.h=+t.dataset.h;B.step=3}
+ else if(t.dataset.go){B.step=+t.dataset.go}
+ else if(t.id==="ics"){ics();return}
+ render();if(t.dataset.h||t.dataset.pick||t.dataset.bar)window.scrollTo({top:0,behavior:"smooth"})});
+document.addEventListener("submit",e=>{if(e.target.id!=="form")return;e.preventDefault();const f=new FormData(e.target);
+ B.n=f.get("n").trim();B.t=f.get("t").trim();B.r=!!f.get("r");B.ref="MS-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ B.bn=B.b==="any"?(Math.random()<.5?"Sabri":"Yanis"):BARBERS.find(x=>x.id===B.b).n;
+ const a=store();a.push({ref:B.ref,date:B.date,h:B.h,n:B.n,t:B.t,s:B.s,b:B.bn==="Sabri"?"sab":"yan",bn:B.bn,src:"web",at:Date.now()});save(a);
+ B.step=4;render();toast("Rendez-vous enregistré")});
+function ics(){const S=ALL.find(x=>x.id===B.s),d=new Date(B.date+"T00:00");d.setHours(Math.floor(B.h),B.h%1*60);const e=new Date(d.getTime()+S.t*6e4);
+ const f=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+ const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Maison Sabri//FR","BEGIN:VEVENT","UID:"+B.ref+"@maisonsabri","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:"+S.n+" – Maison Sabri","LOCATION:12 rue de l'Exemple\\, 62220 Carvin","BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Rappel","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar"}));a.download="rdv-maison-sabri.ics";a.click();toast("Fichier agenda téléchargé")}
+
+/* pro */
+function renderPro(){const a=store().sort((x,y)=>(x.date+x.h).localeCompare(y.date+y.h)),today=key(new Date());
+ const ca=a.reduce((s,b)=>s+(ALL.find(x=>x.id===b.s)||{p:0}).p,0);
+ $("#kpi").innerHTML=`<div><b>${a.filter(b=>b.date===today).length}</b><span>RDV aujourd'hui</span></div><div><b>${a.length}</b><span>RDV à venir</span></div><div><b>${ca} €</b><span>Chiffre d'affaires prévu</span></div><div><b>${a.filter(b=>b.src==="web").length}</b><span>Réservés via le site</span></div>`;
+ $("#rdv").innerHTML=a.length?a.map(b=>{const d=new Date(b.date+"T12:00");return`<tr><td>${JOURS[d.getDay()].slice(0,3)}. ${d.getDate()} ${MOIS[d.getMonth()]}</td><td>${fmtH(b.h)}</td><td>${b.n}<br><small style="color:var(--muted)">${b.t}</small></td><td>${(ALL.find(x=>x.id===b.s)||{}).n}</td><td>${b.bn}</td><td><span class="tag web">Site web</span></td></tr>`}).join(""):`<tr><td colspan="6" class="empty">Aucun rendez-vous pour l'instant. Faites une réservation test dans « Réserver ».</td></tr>`}
+$("#reset").onclick=()=>{save([]);renderPro();toast("Réservations de test effacées")};
+
+/* router */
+function route(){const p=(location.hash.replace("#","")||"/");document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.p===p));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+p));$("#nav").classList.remove("open");
+ if(p==="/reserver")render();if(p==="/pro")renderPro();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);$("#burger").onclick=()=>$("#nav").classList.toggle("open");
+if(!document.querySelector(`.page[data-p="${location.hash.replace("#","")||"/"}"]`))location.hash="#/";route();
+</script>
+
+<script id="nx-anim-js">
+(function(){
+ var CFG={"heads": "h1, h2", "step": 90, "dur": "1.15s", "ups": "p, figcaption, .li, h3", "imgs": ".h3-ph, .duo2 figure", "skip": "#step,#sum,#kpi,#cats,#hours,.toast,#ics"};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+ var root=document.documentElement;root.classList.add("nx-on");
+ if(CFG.ease)root.style.setProperty("--nx-e",CFG.ease);
+ if(CFG.dur)root.style.setProperty("--nx-d",CFG.dur);
+ if(CFG.clip)root.style.setProperty("--nx-clip",CFG.clip);
+ var skip=CFG.skip||"";
+ function ok(el){if(!el||el.closest(".nx-h"))return false;if(skip&&el.closest(skip))return false;return el.closest("nav,header,footer,form,dialog,details")==null}
+ function split(h){
+  var k=0;
+  (function walk(n){
+   [].slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){
+     var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+     parts.forEach(function(p){
+      if(!p)return;
+      if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+      var w=document.createElement("span");w.className="nx-w";
+      var i=document.createElement("span");i.textContent=p;i.style.transitionDelay=(k++*CFG.step)+"ms";
+      w.appendChild(i);f.appendChild(w)});
+     c.parentNode.replaceChild(f,c);
+    }else if(c.nodeType===1&&c.tagName!=="BR")walk(c);
+   });
+  })(h);
+  h.classList.add("nx-h");if(CFG.h1mode)h.classList.add("nx-"+CFG.h1mode);
+  return k;
+ }
+ var io=new IntersectionObserver(function(es){
+  var i=0;
+  es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);
+   var d=t.classList.contains("nx-h")?0:Math.min(i++,6)*90;
+   (t.__nx||[t]).forEach(function(x,k){setTimeout(function(){x.classList.add("is")},d+k*180)})});
+ },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+ document.querySelectorAll(CFG.heads).forEach(function(h){if(!ok(h))return;
+  if(h.tagName==="H1"&&CFG.line){var em=h.querySelector(CFG.line);if(em)em.classList.add("nx-line")}
+  split(h);io.observe(h)});
+ document.querySelectorAll(CFG.ups).forEach(function(el){if(!ok(el)||el.classList.contains("nx-img"))return;
+  if(el.tagName==="P"&&el.textContent.trim().length<25)return;
+  el.classList.add("nx-up");io.observe(el)});
+ document.querySelectorAll(CFG.imgs).forEach(function(el){if(!ok(el))return;
+  el.classList.add("nx-img");if(CFG.nozoom)el.classList.add("nx-nz");
+  if(el.tagName==="IMG"){var w=el.parentElement;w.__nx=(w.__nx||[]).concat(el);if(!w.__nxo){w.__nxo=1;io.observe(w)}}else io.observe(el)});
+})();
+(function(){const c=document.querySelector('.carte');if(!c)return;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){c.classList.add('ecrit');io.disconnect()}},{threshold:.3});io.observe(c)})();
+</script>
+<script id="file-js">
+(function(){const el=document.getElementById("file");if(!el)return;
+ const H={0:null,1:null,2:[9.5,19],3:[9.5,19],4:[9.5,19],5:[9.5,20],6:[9,18]},J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+ function draw(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,o=H[n.getDay()];
+  if(!o||h<o[0]||h>=o[1]-.25){let d=n.getDay(),k=0;do{d=(d+1)%7;k++}while(!H[d]&&k<8);if(o&&h<o[0])d=n.getDay();
+   const x=H[d],hh=Math.floor(x[0])+"h"+(x[0]%1?"30":"");el.innerHTML=`<div><i></i><span>Sans rendez-vous :</span> <b>on rouvre ${d===n.getDay()?"aujourd'hui":J[d]} à ${hh}</b></div>`;return}
+  const m=n.getMinutes(),a=(m*7+n.getHours()*3)%35,b=(m*3+n.getHours()*11+12)%40;
+  const t=(nom,w)=>w<8?`<div class="ok"><i></i><b>${nom}</b><span>libre maintenant</span></div>`:`<div class="wait"><i></i><b>${nom}</b><span>libre dans ${Math.ceil(w/5)*5} min</span></div>`;
+  el.innerHTML=t("Sabri",a)+t("Yanis",b)}
+ draw();setInterval(draw,60000)})();
+</script>
+<script id="gmap-js">
+(function(){const f=document.getElementById("gmapF");if(!f)return;const U={
+ plan:"https://www.google.com/maps?q=50.4931,2.9578&z=17&hl=fr&output=embed",
+ sat:"https://www.google.com/maps?q=50.4931,2.9578&t=k&z=18&hl=fr&output=embed"};
+ document.querySelectorAll(".gmap-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".gmap-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));f.src=U[b.dataset.v]}));})();
+</script>
+<a href="/" id="nx-retour" style="position:fixed;left:14px;bottom:14px;z-index:250;background:#121214;color:#F7F5F0;font:700 13px/1 Arial,sans-serif;padding:11px 14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&larr; Retour à Nexa Web</a></body>
+</html>
